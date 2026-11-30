@@ -129,7 +129,7 @@ This does restrict us in certain parts of the world. *(Update, November 2026: th
 
 Down the road, do I see this position changing? Unfortunately and transparently, it is likely, but we are unwilling participants. The current track record of government support for online ID tracking and verification is growing, and it has become a major concern of ours as we continue to develop ways that are minimally invasive of privacy and work around storing PII and other data on our hosted servers, specifically.
 
-It’s not our goal to regulate access to the platform or collect a whole bunch of data, especially PII. In this particular stage, what all of this is, is more of an enforcement/mandate, lest we just get completely screwed. Worst case, the business side of things will cease to exist, but the project doesn’t die with us: Concord Voice is source-available today, and under the [CVSL 1.0 license](/license) it converts to AGPL-3.0 automatically, so the community has clear terms to audit and preserve the project if it ever does go nuclear, of course.
+It’s not our goal to regulate access to the platform or collect a whole bunch of data, especially PII. In this particular stage, what all of this is, is more of an enforcement/mandate, lest we just get completely screwed. Worst case, the business side of things will cease to exist, but the project doesn’t die with us: Concord Voice is source-available today, and under the [CVSL license](/license) it converts to AGPL-3.0 automatically, so the community has clear terms to audit and preserve the project if it ever does go nuclear, of course.
 
 The last thing we want is for this app to end up in the hands of malicious companies that use these verification laws to make more money…
 

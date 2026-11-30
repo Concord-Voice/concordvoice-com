@@ -1,16 +1,22 @@
 # Terms of Service
 
-**Last Updated:** October 28, 2026
+**Effective Date:** November 30, 2026
+
+**Last Updated:** November 30, 2026
+
+**Version:** 1.0
+
+**Approved by:** Mark Rogers, Co-Founder, Concord Voice LLC, on November 30, 2026
 
 ---
 
 ## Agreement to Our Legal Terms
 
 We are **Concord Voice LLC** ("Company," "we," "us," "our"), a company
-registered in Virginia, United States, at 2008 Bremo Road, Suite 110,
-Richmond, VA 23226.
+registered in Virginia, United States, at 215 N Payne St, STE 75589,
+Alexandria, VA 22314.
 
-We operate the website [https://www.concordvoice.com](https://www.concordvoice.com)
+We operate the website [https://concordvoice.com](https://concordvoice.com)
 (the "Site") and any other related products and services that refer or link
 to these legal terms (the "Legal Terms") (collectively, the "Services").
 
@@ -20,7 +26,7 @@ encryption and a low-telemetry architecture.
 
 You can contact us by email at
 [contact-us@concordvoice.com](mailto:contact-us@concordvoice.com) or by mail
-to 2008 Bremo Road, Suite 110, Richmond, VA 23226, United States.
+to 215 N Payne St, STE 75589, Alexandria, VA 22314, United States.
 
 These Legal Terms constitute a legally binding agreement made between you,
 whether personally or on behalf of an entity ("you"), and Concord Voice LLC,
@@ -30,12 +36,17 @@ all of these Legal Terms. **IF YOU DO NOT AGREE WITH ALL OF THESE LEGAL
 TERMS, THEN YOU ARE EXPRESSLY PROHIBITED FROM USING THE SERVICES AND YOU
 MUST DISCONTINUE USE IMMEDIATELY.**
 
-We will provide you with prior notice of any scheduled changes to the
-Services you are using. The modified Legal Terms will become effective upon
-posting or notifying you by
-[noreply@concordvoice.com](mailto:noreply@concordvoice.com), as stated in
-the email message. By continuing to use the Services after the effective
-date of any changes, you agree to be bound by the modified terms.
+We may update these Legal Terms from time to time. If we make a material
+change, we will give you at least thirty (30) days' notice before it takes
+effect, by email from
+[noreply@concordvoice.com](mailto:noreply@concordvoice.com) to the address
+on your account or by a notice in the Services, unless a shorter period is
+needed to comply with the law or to address a security risk. The dates at
+the top of these Legal Terms show when they last changed. By continuing to
+use the Services after the effective date of a change, you agree to be
+bound by the modified terms. If you do not agree, you must stop using the
+Services, and you can cancel any paid subscription as described in
+Section 7.
 
 We recommend that you print a copy of these Legal Terms for your records.
 
@@ -56,15 +67,15 @@ We recommend that you print a copy of these Legal Terms for your records.
 11. [Mobile Application License](#11-mobile-application-license)
 12. [Communications: Transactional and SMS](#12-communications-transactional-and-sms)
 13. [Privacy Policy](#13-privacy-policy)
-14. [Cross-Border Data Transfers](#14-cross-border-data-transfers)
-15. [GDPR and UK Data Protection](#15-gdpr-and-uk-data-protection)
+14. [Where Your Data Is Processed](#14-where-your-data-is-processed)
+15. [Your Privacy Choices](#15-your-privacy-choices)
 16. [California Users and Residents (CCPA/CPRA)](#16-california-users-and-residents-ccpacpra)
 17. [DMCA Notice and Policy](#17-dmca-notice-and-policy)
 18. [Law Enforcement and Legal Process](#18-law-enforcement-and-legal-process)
 19. [Regulated Industries Disclaimer](#19-regulated-industries-disclaimer)
 20. [HIPAA: No Business Associate Agreement](#20-hipaa-no-business-associate-agreement)
 21. [Export Controls and Sanctions](#21-export-controls-and-sanctions)
-22. [Third-Party Websites and Content](#22-third-party-websites-and-content)
+22. [Third-Party Websites, Content, and Add-ons](#22-third-party-websites-content-and-add-ons)
 23. [Services Management](#23-services-management)
 24. [Term and Termination](#24-term-and-termination)
 25. [Modifications and Interruptions](#25-modifications-and-interruptions)
@@ -83,10 +94,8 @@ We recommend that you print a copy of these Legal Terms for your records.
 ## 1. Eligibility and Minimum Age
 
 **1.1** You must be at least 16 years of age to create an account or use the
-Concord Voice platform. If you are located in the European Economic Area,
-the United Kingdom, or any jurisdiction that sets a higher minimum age for
-digital services, you must be at least 16 years of age or the applicable
-minimum age in your jurisdiction, whichever is greater.
+Concord Voice platform. If the law where you live sets a higher minimum
+age for digital services, you must be at least that age.
 
 **1.2** By creating an account, you represent and warrant that you meet the
 applicable age requirement. If we become aware that an account belongs to
@@ -101,11 +110,16 @@ and agreed to these Terms on your behalf.
 
 ## 2. Our Services
 
-The information provided when using the Services is not intended for
+The Services are operated from the United States and are directed to
+people in the United States. We offer the Hosted Service in English, we
+charge in US dollars only, and we host it on servers in the United
+States. We do not direct the Services to, or market them in, any other
+country. We make no statement that the Services are appropriate or
+lawful to use in other places. The Services are not intended for
 distribution to or use by any person or entity in any jurisdiction or
 country where such distribution or use would be contrary to law or
 regulation or which would subject us to any registration requirement
-within such jurisdiction or country. Accordingly, those persons who choose
+within such jurisdiction or country. Those persons who choose
 to access the Services from other locations do so on their own initiative
 and are solely responsible for compliance with local laws, if and to the
 extent local laws are applicable.
@@ -116,8 +130,8 @@ extent local laws are applicable.
 
 **3.1** Concord Voice employs end-to-end encryption ("E2EE") for
 user-to-user communications, including messages transmitted in
-channels and direct messages, and voice and video streams in
-server-channel voice rooms and direct-message 1:1 calls. Messages are
+channels and direct messages, file attachments, and voice and video streams in server-channel voice
+rooms and in direct-message and group direct-message calls. Messages are
 encrypted on your device before transmission using AES-256-GCM, with
 encryption keys wrapped using RSA-OAEP 4096-bit encryption. Voice and
 video media frames are encrypted on your device using AES-256-GCM via
@@ -127,12 +141,11 @@ messages; the media server (a mediasoup Selective Forwarding Unit)
 forwards the encrypted RTP payloads without seeing plaintext audio or
 video content.
 
-**3.2** Concord Voice does not hold, store, or have access to the plaintext
-content of end-to-end encrypted communications. We are technically unable
-to read, scan, analyze, moderate, or disclose the content of encrypted
-messages, whether for internal purposes, advertising, machine learning,
-or in response to third-party requests, because we do not possess the
-decryption keys.
+**3.2** Concord Voice does not hold the decryption keys for end-to-end
+encrypted communications. What we store and relay is ciphertext. We have
+no readable copy of that content to read, scan, analyze, or moderate, to
+use for advertising or machine learning, or to disclose in response to a
+third-party request.
 
 **3.3** Unencrypted metadata necessary for service operation, including
 but not limited to account registration information, timestamps, IP
@@ -144,6 +157,13 @@ rest on our servers. It does not prevent a recipient from copying,
 screenshotting, or otherwise sharing decrypted content on their own
 device. Concord Voice is not responsible for actions taken by other users
 with content you share.
+
+**3.5** This protection depends on the Official Client and the server
+software running as we publish them, and on you keeping your password and
+your devices secure. Some things are not end-to-end encrypted because
+other people must be able to see them without holding your keys. These
+include your username, profile picture and banner, server names and
+icons, and the metadata described in Section 3.3.
 
 ---
 
@@ -165,7 +185,9 @@ Official Clients are limited to:
 
 **4.2** You may not access, attempt to access, or facilitate access to the
 Hosted Service using any custom, modified, third-party, automated, or
-unofficial client software, regardless of the source of such software.
+unofficial client software, regardless of the source of such software. This restriction does not
+apply to a bot, integration, or other add-on that connects through an
+interface we expressly make available for that purpose (see Section 22).
 Any access to the Hosted Service using a non-Official Client may, at our
 sole discretion, result in immediate suspension or termination of your
 account.
@@ -173,7 +195,7 @@ account.
 **4.3** This Section 4 governs only the Hosted Service operated by Concord
 Voice at concordvoice.chat. **It does not apply to self-hosted deployments
 of the Concord Voice source code under the Concord Voice Source License
-1.0.** Operators of self-hosted Concord Voice instances may permit any
+1.1.** Operators of self-hosted Concord Voice instances may permit any
 client of their choosing to connect to their own instances; the Official
 Client restriction applies solely to the Hosted Service operated by
 Concord Voice.
@@ -217,7 +239,8 @@ By using the Services, you represent and warrant that:
 4. you are not under the age of 16, or if a minor, you have received
    parental permission to use the Services;
 5. you will not access the Services through automated or non-human means,
-   whether through a bot, script, or otherwise;
+   whether through a bot, script, or otherwise, except through an interface
+   we expressly make available for that purpose (see Section 22);
 6. you will not use the Services for any illegal or unauthorized purpose;
    and
 7. your use of the Services will not violate any applicable law or
@@ -277,10 +300,12 @@ not to:
 - attempt to bypass any measures of the Services designed to prevent or
   restrict access to the Services, including without limitation the
   Official Client restriction in Section 4;
-- except as permitted by applicable law (including without limitation
-  17 U.S.C. § 1201(f) for interoperability), decipher, decompile,
-  disassemble, or reverse engineer any of the software comprising or in
-  any way making up a part of the Services;
+- decipher, decompile, disassemble, or reverse engineer any software
+  in the Services that we have not published as source code, except as
+  permitted by applicable law (including without limitation
+  17 U.S.C. § 1201(f) for interoperability). Source code that we publish
+  is governed by the CVSL (Section 9), and reading or studying it does
+  not breach these Legal Terms;
 - except as may be the result of standard search engine or Internet
   browser usage, use, launch, develop, or distribute any automated
   system, including without limitation, any spider, robot, cheat utility,
@@ -305,58 +330,123 @@ suspension of your rights to use the Services.
 
 ## 7. Subscriptions, Payment, and Free Trial
 
-### 7.1 Payment Methods
+### 7.1 Plans and Payment
 
-We accept the following form of payment:
+Some features of the Hosted Service are free. Others require a paid
+subscription plan. The plans we currently offer, and their prices, are
+shown at
+[https://concordvoice.com/pricing](https://concordvoice.com/pricing)
+and in the Official Client at the time you subscribe. Paid plans apply
+only to the Hosted Service (see Section 9.5 for self-hosted deployments).
 
-- Stripe
+Payments are processed by our payment processor, Stripe. All prices are
+stated, and all payments are charged, in US dollars (USD) only. Paid plans are available only to
+customers who pay with a card issued in, and have a billing address in,
+the United States or a US territory. Your bank
+or card issuer may apply currency conversion or foreign transaction fees,
+which we do not control. Prices do not include taxes unless we say so.
+Sales tax and similar taxes are added where we are required to collect
+them.
 
 You agree to provide current, complete, and accurate purchase and account
 information for all purchases made via the Services. You further agree to
 promptly update account and payment information, including email address,
 payment method, and payment card expiration date, so that we can complete
-your transactions and contact you as needed. Sales tax will be added to
-the price of purchases as deemed required by us. We may change prices at
-any time. All payments shall be in US dollars.
+your transactions and contact you as needed.
 
-You agree to pay all charges at the prices then in effect for your
-purchases and any applicable fees, and you authorize us to charge your
-chosen payment provider for any such amounts upon placing your order. We
-reserve the right to correct any errors or mistakes in pricing, even if
-we have already requested or received payment.
+You agree to pay all charges at the prices in effect for your plan when
+each charge is made, and any applicable taxes, and you authorize us to
+charge your chosen payment method for those amounts. We reserve the right
+to correct any errors or mistakes in pricing, even if we have already
+requested or received payment. We reserve the right to refuse any order
+placed through the Services.
 
-We reserve the right to refuse any order placed through the Services. We
-may, in our sole discretion, limit or cancel quantities purchased per
-person, per household, or per order.
+### 7.2 Billing and Automatic Renewal
 
-### 7.2 Billing and Renewal
+You pay for each billing period in advance. The billing period is monthly
+or annual, depending on the plan you select.
 
-Your subscription will continue and automatically renew unless cancelled.
-You consent to our charging your payment method on a recurring basis
-without requiring your prior approval for each recurring charge, until
-such time as you cancel the applicable order. The length of your billing
-cycle is monthly or annually, depending on the plan you select.
+**YOUR SUBSCRIPTION RENEWS AUTOMATICALLY AT THE END OF EACH BILLING PERIOD
+FOR ANOTHER PERIOD OF THE SAME LENGTH, AND WE CHARGE YOUR PAYMENT METHOD
+THE PRICE THEN IN EFFECT FOR YOUR PLAN, UNTIL YOU CANCEL.** You consent to
+these recurring charges without our asking for your approval before each
+one. You can cancel at any time as described in Section 7.5.
 
 ### 7.3 Free Trial
 
 We offer a 30-day free trial of the Supersonic plan to new users who
-register with the Services. An account may receive one free trial. The
-account will be charged for the Supersonic plan at the end of the free
-trial unless the user cancels before then. Other plans, including Wing,
-do not include a free trial and are charged when purchased.
+register with the Services. An account may receive one free trial. We ask
+for a payment method when the trial starts. **Unless you cancel before the
+trial ends, the trial converts to a paid Supersonic subscription and we
+charge your payment method the price shown when you started the trial.**
+If you cancel before the trial ends, you are not charged, and you keep the
+trial features until the trial ends. Other plans,
+including Wing, do not include a free trial and are charged when
+purchased.
 
-### 7.4 Cancellation
+### 7.4 Changing Your Plan
 
-All purchases are non-refundable. You can cancel your subscription at any
-time by logging into your account. Your cancellation will take effect at
-the end of the current paid term. If you have any questions or are
-unsatisfied with our Services, please email us at
-[contact-us@concordvoice.com](mailto:contact-us@concordvoice.com).
+If you move to a higher-priced plan, or from monthly to annual billing,
+the change takes effect immediately. We charge a prorated amount for the
+rest of the billing period, after crediting the unused part of what you
+already paid. We show you the amount before you confirm.
 
-### 7.5 Fee Changes
+If you move to a lower-priced plan, or from annual to monthly billing,
+the change takes effect at your next renewal. There is no charge or
+refund for the current billing period.
 
-We may, from time to time, make changes to the subscription fee and will
-communicate any price changes to you in accordance with applicable law.
+### 7.5 Cancellation and Refunds
+
+You can cancel your subscription at any time in your account settings.
+Your cancellation takes effect at the end of the current paid term. You
+keep your paid features until then, and you are not charged again.
+
+Except as stated in these Legal Terms (see Section 24) or as required by
+law, payments are
+non-refundable, and we do not give refunds or credits for a partly used
+billing period. Nothing in this Section 7 limits a right to cancel, to
+withdraw, or to receive a refund that the law of your place of residence
+gives you and that cannot be waived by contract.
+
+If you have any questions or are unsatisfied with our Services, please
+email us at
+[billing@concordvoice.com](mailto:billing@concordvoice.com).
+
+### 7.6 Discounts and Founders Pricing
+
+When a percentage discount applies, the discounted price is rounded down
+to the nearest whole cent. Promotional codes and account credits have no
+cash value and cannot be exchanged for money.
+
+**Founders pricing.** A subscription to an eligible plan that starts
+before July 1, 2027 receives founders pricing: 50% off the regular price
+of that plan. The pricing page shows which plans are eligible. The
+founders price stays locked for as long as that subscription remains
+continuously active and your account remains in good standing. It stays
+with that subscription when you change plan or billing period. While the
+lock applies, the fee changes described in Section 7.7 do not raise the
+price of that subscription. Taxes may still change.
+
+If a renewal payment fails, you have 28 days to fix it and keep your
+founders price. The founders price ends, and does not come back, if:
+
+- your subscription ends, including after you cancel it;
+- a failed payment is still unresolved 28 days after it was due; or
+- your account is deleted, or we suspend or terminate it for a breach of
+  these Legal Terms.
+
+Founders pricing belongs to the subscription that earned it. It cannot be
+transferred to another account. Prices shown for plans that are not yet
+available are estimates. They are not an offer and do not reserve
+founders pricing.
+
+### 7.7 Fee Changes
+
+We may change the price of a plan. Subject to Section 7.6, if the price
+of your subscription will change, we will tell you by email at least
+thirty (30) days before the change applies to you. A price change takes
+effect at the start of your next billing period after that notice. If you
+do not agree to the new price, you can cancel before it takes effect.
 
 ---
 
@@ -366,7 +456,7 @@ communicate any price changes to you in accordance with applicable law.
 
 We are the owner or licensee of all intellectual property rights in the
 Hosted Service, including the Services' source code (subject to the
-Concord Voice Source License 1.0, see Section 9), databases,
+Concord Voice Source License 1.1, see Section 9), databases,
 functionality, software, website designs, audio, video, text,
 photographs, and graphics in the Services (collectively, the "Content"),
 as well as the trademarks, service marks, and logos contained therein
@@ -379,11 +469,11 @@ and treaties in the United States and around the world.
 Subject to your compliance with these Legal Terms, including the
 Prohibited Activities section above, we grant you a non-exclusive,
 non-transferable, revocable license to access the Services and to view
-the Content on the Site or in the Official Client. This license is for
-your personal use of the Services consistent with these Terms.
+the Content on the Site or in the Official Client. This license is for your personal or internal use of the Services
+consistent with these Terms.
 
 Use of the Concord Voice source code is separately governed by the
-Concord Voice Source License 1.0 (see Section 9) and is not subject to
+Concord Voice Source License 1.1 (see Section 9) and is not subject to
 this Section 8.
 
 ### 8.2 User Contributions
@@ -423,8 +513,9 @@ royalty-free license to use, store, transmit, display, and process such
 Contributions and metadata solely to the extent necessary to operate and
 provide the Services to you and other users.
 
-This license is limited to operation of the Services. It does NOT
-include:
+This license is limited to operation of the Services.
+
+**The limited license does NOT include:**
 
 - use of your Contributions for advertising or marketing;
 - use of your Contributions for training of machine-learning or
@@ -464,6 +555,35 @@ Contribution that violates these Legal Terms, where we are technically
 able to do so consistent with the Service's end-to-end encryption
 properties.
 
+### 8.7 Live Streaming and Screen Sharing
+
+The Services let you share live video, live audio, and your screen with
+other users ("Streams"). Streams are Contributions, and everything in
+this Section 8 and in Section 17 applies to them.
+
+You alone are responsible for what you stream. That includes any music,
+video, game, software, broadcast, or other material owned by someone else
+that can be seen or heard in your Stream. You must hold the rights and
+permissions needed to share that material with your audience. Do not
+stream material that you have no right to share.
+
+We do not choose, pre-screen, or control Streams. Where a Stream is
+end-to-end encrypted as described in Section 3, we cannot see or hear it.
+
+### 8.8 Upload and Storage Limits
+
+The size of a file you can upload, and the storage available to a server,
+depend on the plan that applies to you or to that server. The current
+limits are shown at
+[https://concordvoice.com/pricing](https://concordvoice.com/pricing)
+and in the Official Client. The Services refuse an upload that is over the
+limit. We may change these limits for future billing periods. We may also
+move files that have not been opened recently to slower storage, so an
+older file can take longer to open.
+
+The Services are not a backup or archive service. Keep your own copy of
+any file you need (see Section 29).
+
 ---
 
 ## 9. Source Code License and Self-Hosting
@@ -475,10 +595,10 @@ Service** — the servers, infrastructure, and services operated by
 Concord Voice at concordvoice.chat and associated domains.
 
 The Concord Voice **source code** is separately licensed under the
-**Concord Voice Source License 1.0** ("CVSL"), the full text of which
+**Concord Voice Source License 1.1** ("CVSL"), the full text of which
 is available at
-[https://github.com/Concord-Voice/Concord-Voice-Alpha/blob/main/LICENSE](https://github.com/Concord-Voice/Concord-Voice-Alpha/blob/main/LICENSE)
-and reproduced in the Concord Voice repository. The CVSL governs your
+[https://concordvoice.com/license](https://concordvoice.com/license)
+and reproduced in the Concord Voice source repositories. The CVSL governs your
 right to download, modify, self-host, and distribute the Concord Voice
 software. These Terms of Service do not modify, supersede, or replace
 the CVSL.
@@ -508,9 +628,16 @@ The CVSL grants free self-hosting rights only for personal use and
 non-profit use. For-profit entities and governmental entities require a
 commercial license to self-host the Concord Voice source code.
 Information regarding commercial licensing is available at
-[https://concordvoice.com/commercial-license](https://concordvoice.com/commercial-license)
-and at [docs/legal/commercial-license.md](commercial-license.md) in the
-repository.
+[https://concordvoice.com/commercial-license](https://concordvoice.com/commercial-license).
+
+### 9.5 No Subscription Fees for Self-Hosted Deployments
+
+The paid plans in Section 7 apply only to the Hosted Service. We do not
+charge subscription fees for a self-hosted deployment, and features that
+need a paid plan on the Hosted Service are available in the self-hosted
+software at no charge. This Section 9.5 does not change the CVSL: a
+for-profit or governmental entity still needs a commercial license to
+self-host (Section 9.4).
 
 ---
 
@@ -546,9 +673,10 @@ controlled by you, and to access and use the App on such devices strictly
 in accordance with the terms and conditions of this mobile application
 license. You shall not:
 
-1. except as permitted by applicable law (including 17 U.S.C. § 1201(f)),
-   decompile, reverse engineer, disassemble, attempt to derive the source
-   code of, or decrypt the App;
+1. circumvent, disable, or interfere with the security features of the
+   App or the Services, including client attestation (reading, studying,
+   or modifying the App's source code as the CVSL permits does not breach
+   this item);
 2. make any modification, adaptation, improvement, enhancement,
    translation, or derivative work from the App (other than as expressly
    permitted by the CVSL for source-code modifications);
@@ -558,19 +686,19 @@ license. You shall not:
    of copyright or trademark) posted by us or the licensors of the App;
 5. use the App for any revenue-generating endeavor, commercial
    enterprise, or other purpose for which it is not designed or intended,
-   except as authorized under a commercial license under the CVSL;
-6. make the App available over a network or other environment permitting
-   access or use by multiple devices or users at the same time, except as
-   inherent in normal operation of the App;
-7. use the App for creating a product, service, or software that is,
+   except as the CVSL permits (including use of the unmodified App to
+   reach the Services) or as authorized under a commercial license under
+   the CVSL;
+6. use the App for creating a product, service, or software that is,
    directly or indirectly, competitive with or in any way a substitute
    for the App (a Competing Use under Section 6);
-8. use the App to send automated queries to any website or to send any
+7. use the App to send automated queries to any website or to send any
    unsolicited commercial email; or
-9. use any proprietary information or any of our interfaces or our other
+8. use any proprietary information or any of our interfaces or our other
    intellectual property in the design, development, manufacture,
    licensing, or distribution of any applications, accessories, or
-   devices for use with the App.
+   devices for use with the App, except as the CVSL or our published
+   terms for bots and add-ons permit (see Section 22).
 
 ### Apple and Android Devices
 
@@ -600,13 +728,27 @@ App Store or Google Play Store (each an "App Distributor"):
    and (ii) you are not listed on any US government list of prohibited
    or restricted parties;
 5. you must comply with applicable third-party terms of agreement when
-   using the App; and
+   using the App;
 6. you acknowledge and agree that the App Distributors are third-party
    beneficiaries of the terms and conditions in this mobile application
    license, and that each App Distributor will have the right (and will
    be deemed to have accepted the right) to enforce the terms and
    conditions in this mobile application license against you as a
-   third-party beneficiary thereof.
+   third-party beneficiary thereof;
+7. these Legal Terms are concluded between you and Concord Voice LLC only,
+   and not with the App Distributor, and we, not the App Distributor, are
+   solely responsible for the App and its content;
+8. we, not the App Distributor, are responsible for addressing any claims
+   by you or a third party relating to the App or your possession or use
+   of the App, including product liability claims, any claim that the App
+   fails to conform to an applicable legal or regulatory requirement, and
+   claims arising under consumer protection, privacy, or similar
+   legislation, in each case subject to these Legal Terms and only to the
+   extent that applicable law permits us to limit our liability; and
+9. if a third party claims that the App, or your possession and use of
+   the App, infringes its intellectual property rights, we, not the App
+   Distributor, are solely responsible for the investigation, defense,
+   settlement, and discharge of that claim, subject to these Legal Terms.
 
 ---
 
@@ -633,34 +775,22 @@ you may unsubscribe at any time.
 Concord Voice will never sell, rent, or share your email address or
 contact information with third parties for their marketing purposes.
 
-### 12.3 SMS Text Messaging
+### 12.3 Verification Codes by Text Message, WhatsApp and Voice Call
 
-**Program description.** By opting in to receive text messages, you
-expressly consent to receive text messages (SMS) to your mobile number.
-SMS use within Concord Voice is currently limited to multi-factor
-authentication codes. When you opt in to receiving text messages, it is
-associated with multi-factor authentication. You will receive as many
-text messages as there are authentication requests for your account in
-which SMS is explicitly selected as the method of authentication.
+Where the Services offer one-time verification codes by text message, by
+WhatsApp or by voice call, the codes are optional. The
+[Mobile Verification Terms](https://concordvoice.com/mobile-terms) apply
+to those codes and form part of these Legal Terms. We send a code to your
+phone number only after you opt in to that method on the screen where you
+add the number. Accepting these Legal Terms alone is not consent to
+receive text messages, WhatsApp messages or calls from us.
 
-**Opting out.** If at any time you wish to stop receiving text messages
-from us, go to your user account and disable features associated with
-SMS, including multi-factor authentication via SMS. We strongly recommend
-configuring an alternative multi-factor authentication method (such as a
-hardware security key, authenticator app, or passkey) before disabling
-SMS multi-factor authentication.
+These methods are not available in every application, country or account.
+If no such method is shown in your account settings, we do not send you
+verification codes by text message, WhatsApp or voice call.
 
-**Message and data rates.** Please be aware that message and data rates
-may apply to any SMS messages sent or received. The rates are determined
-by your carrier and the specifics of your mobile plan. Carriers are not
-liable for delayed or undelivered messages. If you have any questions
-about your text plan or data plan, contact your wireless provider.
-
-**Support.** If you have any questions or need assistance regarding our
-SMS communications, you can email us at
-[contact-us@concordvoice.com](mailto:contact-us@concordvoice.com). If you
-have any questions regarding privacy, please read our Privacy Policy at
-[http://www.concordvoice.com/privacy-policy](http://www.concordvoice.com/privacy-policy).
+We do not send marketing by text message or by WhatsApp, and we do not
+make marketing calls.
 
 ---
 
@@ -668,7 +798,7 @@ have any questions regarding privacy, please read our Privacy Policy at
 
 We care about data privacy and security. Please review our Privacy Policy
 at
-[http://www.concordvoice.com/privacy-policy](http://www.concordvoice.com/privacy-policy).
+[https://concordvoice.com/privacy-policy](https://concordvoice.com/privacy-policy).
 By using the Services, you agree to be bound by our Privacy Policy, which
 is incorporated into these Legal Terms.
 
@@ -678,8 +808,7 @@ governing personal data collection, use, or disclosure that differ from
 applicable laws in the United States, then through your continued use of
 the Services, you are transferring your data to the United States, and
 you expressly consent to have your data transferred to and processed in
-the United States, subject to the safeguards described in Section 14
-and Section 15.
+the United States (see Section 14).
 
 We do not knowingly accept, request, or solicit information from children
 under 13 or knowingly market to children under 13. In accordance with the
@@ -690,85 +819,57 @@ that information from the Services as quickly as is reasonably practical.
 
 ---
 
-## 14. Cross-Border Data Transfers
+## 14. Where Your Data Is Processed
 
-**14.1** Concord Voice operates infrastructure that may be located in
-multiple jurisdictions. By using the Services, you acknowledge that your
-data may be processed and stored in countries other than your country of
-residence.
+**14.1** The Hosted Service runs on infrastructure in the United States.
+If you use the Services from outside the United States, you understand
+that your information is sent to, stored in and processed in the United
+States, where the law may differ from the law where you live.
 
-**14.2** Concord Voice will not transfer personal data to any jurisdiction
-that does not provide an adequate level of data protection without
-implementing appropriate safeguards, including Standard Contractual
-Clauses approved by the European Commission or equivalent mechanisms
-recognized under applicable law.
+**14.2** Some of our service providers may process limited information
+in other countries to deliver their service to us. Our Privacy Policy
+lists those providers.
 
 **14.3** **Self-hosted servers.** Self-hosted Concord Voice servers are
 deployed and operated by the user or organization that maintains them.
 Concord Voice has no access to, control over, or responsibility for data
 stored on self-hosted infrastructure. The operator of a self-hosted
-server is the data controller for all data processed on that server and
+server is the party responsible for all data processed on that server and
 is solely responsible for compliance with applicable data protection
 laws.
 
 ---
 
-## 15. GDPR and UK Data Protection
+## 15. Your Privacy Choices
 
-**15.1 Data Controller.** For users in the European Economic Area (EEA)
-and the United Kingdom, Concord Voice acts as the data controller for
-personal data processed in connection with your use of the Hosted
-Service, as defined under the General Data Protection Regulation (EU
-2016/679) and the UK Data Protection Act 2018.
+**15.1** Our Privacy Policy explains what information we collect and how
+we use it. This Section 15 summarizes the choices we give every user of
+the Hosted Service, wherever they live. We offer them as our own policy.
 
-**15.2 Legal Basis for Processing.** Concord processes personal data
-under the following legal bases:
+**15.2** You may ask us to:
 
-- **Contractual necessity** — processing required to provide the Concord
-  Voice service, including account creation, authentication, message
-  delivery, and voice/video connectivity;
-- **Legitimate interest** — processing necessary for platform security,
-  abuse prevention, rate limiting, and service improvement, where such
-  interests are not overridden by your rights and freedoms;
-- **Consent** — processing for optional features, marketing
-  communications, and any data collection not covered by contractual
-  necessity or legitimate interest. Consent may be withdrawn at any
-  time.
+- give you a copy of the personal information we hold about you;
+- correct personal information that is wrong;
+- delete your personal information;
+- give you your personal information in a machine-readable form; and
+- stop sending you optional communications.
 
-**15.3 Your Rights.** Under applicable data protection law, you have the
-right to:
-
-- **Access** — request a copy of the personal data Concord Voice holds
-  about you;
-- **Rectification** — request correction of inaccurate personal data;
-- **Erasure** — request deletion of your personal data ("right to be
-  forgotten");
-- **Restriction** — request that Concord Voice restrict processing of
-  your personal data in certain circumstances;
-- **Portability** — request a machine-readable copy of your personal
-  data for transfer to another service;
-- **Objection** — object to processing based on legitimate interest;
-- **Withdraw consent** — withdraw previously granted consent at any
-  time, without affecting the lawfulness of processing prior to
-  withdrawal.
-
-**15.4** To exercise any of these rights, contact us at
-[privacy@concordvoice.com](mailto:privacy@concordvoice.com), or use our
-self-serve data-subject-request portal at
+**15.3** To make a request, contact us at
+[privacy+policy@concordvoice.com](mailto:privacy+policy@concordvoice.com),
+or use our self-serve request portal at
 [https://app.termly.io/dsar/ca286c6c-69cc-471c-8d5b-0e52ce73b3ce](https://app.termly.io/dsar/ca286c6c-69cc-471c-8d5b-0e52ce73b3ce).
-We will respond within 30 days. If we require additional time, we will
-notify you of the reason and extension period as permitted by law.
+We will respond within 30 days. If we need more time, we will tell you
+why and how long.
 
-**15.5 Data Retention.** Concord retains personal data only for as long
-as necessary to provide the service and fulfill the purposes described
-in our Privacy Policy. Account data is deleted within 30 days of account
-deletion, except where retention is required by law.
+**15.4 Data Retention.** Concord Voice retains personal information only
+for as long as necessary to provide the service and fulfill the purposes
+described in our Privacy Policy. Account data is deleted from the active
+database within 30 days of account deletion, except where retention is
+required by law. Backup copies are kept and deleted as described in our
+Privacy Policy.
 
-**15.6 Supervisory Authority.** If you believe Concord Voice has
-violated your data protection rights, you have the right to lodge a
-complaint with your local supervisory authority. A list of EEA
-supervisory authorities is available at the European Data Protection
-Board website.
+**15.5** Some US states give their residents additional privacy rights.
+Section 16 and our Privacy Policy describe them.
 
 ---
 
@@ -787,7 +888,7 @@ Consumer Privacy Act, as amended by the California Privacy Rights Act
 - limit the use of your sensitive personal information.
 
 To exercise any of these rights, contact us at
-[privacy@concordvoice.com](mailto:privacy@concordvoice.com) or use our
+[privacy+policy@concordvoice.com](mailto:privacy+policy@concordvoice.com) or use our
 self-serve data-subject-request portal at
 [https://app.termly.io/dsar/ca286c6c-69cc-471c-8d5b-0e52ce73b3ce](https://app.termly.io/dsar/ca286c6c-69cc-471c-8d5b-0e52ce73b3ce).
 We will respond as required under applicable law.
@@ -806,13 +907,16 @@ at (800) 952-5210 or (916) 445-1254.
 
 Concord Voice has designated an agent to receive notifications of
 claimed copyright infringement in accordance with the Digital Millennium
-Copyright Act, 17 U.S.C. § 512:
+Copyright Act, 17 U.S.C. § 512, and has registered that agent with the
+U.S. Copyright Office:
 
-> General Counsel — Copyright
+> Concord Voice LLC
 > Attn: Copyright Agent
-> 2008 Bremo Road, Suite 110
-> Richmond, VA 23226
+> 215 N Payne St
+> STE 75589
+> Alexandria, VA 22314
 > United States
+> Phone: +1 571-609-0614
 > Email:
 > [copyright-claims@concordvoice.com](mailto:copyright-claims@concordvoice.com)
 
@@ -868,8 +972,8 @@ engaging in infringing activity related to the material in question.
 
 ### 17.5 Repeat Infringers
 
-Concord Voice reserves the right to terminate the accounts of users who
-are determined to be repeat infringers.
+Concord Voice will terminate, in appropriate circumstances, the accounts
+of users who are repeat infringers.
 
 ---
 
@@ -880,9 +984,8 @@ accordance with applicable law, including subpoenas, court orders, and
 search warrants issued by courts of competent jurisdiction.
 
 **18.2** Due to the end-to-end encrypted architecture of the platform,
-Concord Voice does not possess and cannot provide the plaintext content
-of encrypted communications. This is a technical limitation, not a
-policy choice.
+Concord Voice does not hold the decryption keys and has only ciphertext
+of encrypted communications to provide.
 
 **18.3** Information that Concord Voice may be able to provide in
 response to valid legal process includes, where available and applicable:
@@ -905,11 +1008,8 @@ cases involving an imminent threat to life or the physical safety of an
 individual, in which case Concord Voice may disclose information
 necessary to prevent harm at its discretion.
 
-**18.6** Concord Voice publishes a transparency report annually
-disclosing the number and type of legal process requests received,
-complied with, and challenged. This report does not include information
-that would identify individual users or compromise ongoing legal
-proceedings.
+**18.6** If we publish a transparency report about legal process
+requests, our Privacy Policy says where to find it.
 
 ---
 
@@ -1004,7 +1104,7 @@ every jurisdiction.
 
 ---
 
-## 22. Third-Party Websites and Content
+## 22. Third-Party Websites, Content, and Add-ons
 
 **22.1** Concord Voice allows users to share links to external websites,
 services, and resources in messages, channels, and direct messages.
@@ -1038,6 +1138,32 @@ Third-Party Content posted on, available through, or installed from the
 Services. Inclusion of, linking to, or permitting the use or
 installation of any Third-Party Websites or any Third-Party Content does
 not imply approval or endorsement thereof by us.
+
+**22.6 Third-Party Add-ons.** Where the Services make it available, you
+or a server administrator may add bots, integrations, themes, sound
+packs, and other add-ons that are made by someone other than Concord
+Voice, including through any add-on catalog that we operate
+("Third-Party Add-ons").
+
+**22.7** Each Third-Party Add-on is provided by its developer, not by
+us. The developer alone is responsible for the add-on, including what it
+does, its content, its security, its support, and how it handles data.
+Your use of a Third-Party Add-on is governed by the developer's own
+terms and privacy policy. If we review, sign, or list a Third-Party
+Add-on, that is a limited technical check. It is not an endorsement or a
+warranty.
+
+**22.8** When you add a Third-Party Add-on to a server or conversation,
+you direct us to give it the access it asks for. A bot that is a member
+of a channel can read what other members of that channel can read,
+including end-to-end encrypted content that it is given the keys to
+decrypt. Add only the Third-Party Add-ons you trust. The person who adds
+one is responsible for that choice.
+
+**22.9** To the fullest extent permitted by law, we are not responsible
+or liable for any Third-Party Add-on or for anything its developer does
+or fails to do. We may remove or disable any Third-Party Add-on at any
+time.
 
 ---
 
@@ -1085,6 +1211,11 @@ suspending your account, we reserve the right to take appropriate legal
 action, including without limitation pursuing civil, criminal, and
 injunctive redress.
 
+If we end a paid subscription and you have not breached these Legal
+Terms, we refund the part of your payment that covers the unused rest of
+the current billing period. If we end it because you breached these Legal
+Terms, we give no refund, except where the law requires one.
+
 ---
 
 ## 25. Modifications and Interruptions
@@ -1092,9 +1223,9 @@ injunctive redress.
 We reserve the right to change, modify, or remove the contents of the
 Services at any time or for any reason at our sole discretion without
 notice. However, we have no obligation to update any information on our
-Services. We will not be liable to you or any third party for any
-modification, price change, suspension, or discontinuance of the
-Services.
+Services. We will not be liable to you or any third party for any modification,
+suspension, or discontinuance of the Services. Price changes are covered
+by Section 7.
 
 We cannot guarantee the Services will be available at all times. We may
 experience hardware, software, or other problems or need to perform
@@ -1137,18 +1268,22 @@ OR OTHERWISE MADE AVAILABLE VIA THE SERVICES.
 
 ## 27. Limitation of Liability
 
-IN NO EVENT WILL WE OR OUR DIRECTORS, EMPLOYEES, OR AGENTS BE LIABLE TO
-YOU OR ANY THIRD PARTY FOR ANY DIRECT, INDIRECT, CONSEQUENTIAL,
-EXEMPLARY, INCIDENTAL, SPECIAL, OR PUNITIVE DAMAGES, INCLUDING LOST
-PROFIT, LOST REVENUE, LOSS OF DATA, OR OTHER DAMAGES ARISING FROM YOUR
-USE OF THE SERVICES, EVEN IF WE HAVE BEEN ADVISED OF THE POSSIBILITY OF
-SUCH DAMAGES.
+TO THE FULLEST EXTENT PERMITTED BY LAW, IN NO EVENT WILL WE OR OUR
+DIRECTORS, EMPLOYEES, OR AGENTS BE LIABLE TO YOU OR ANY THIRD PARTY FOR
+ANY INDIRECT, CONSEQUENTIAL, EXEMPLARY, INCIDENTAL, SPECIAL, OR PUNITIVE
+DAMAGES, INCLUDING LOST PROFIT, LOST REVENUE, LOSS OF DATA, OR OTHER
+DAMAGES ARISING FROM YOUR USE OF THE SERVICES, EVEN IF WE HAVE BEEN
+ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
 
-NOTWITHSTANDING ANYTHING TO THE CONTRARY CONTAINED HEREIN, OUR LIABILITY
-TO YOU FOR ANY CAUSE WHATSOEVER AND REGARDLESS OF THE FORM OF THE
-ACTION, WILL AT ALL TIMES BE LIMITED TO THE AMOUNT PAID, IF ANY, BY YOU
-TO US DURING THE SIX (6) MONTH PERIOD PRIOR TO ANY CAUSE OF ACTION
-ARISING.
+NOTWITHSTANDING ANYTHING TO THE CONTRARY CONTAINED HEREIN, OUR TOTAL
+LIABILITY TO YOU FOR ANY CAUSE WHATSOEVER AND REGARDLESS OF THE FORM OF
+THE ACTION WILL AT ALL TIMES BE LIMITED TO THE GREATER OF (A) THE AMOUNT
+PAID BY YOU TO US DURING THE TWELVE (12) MONTHS BEFORE THE EVENT THAT
+GAVE RISE TO THE CLAIM AND (B) FIFTY US DOLLARS (US $50).
+
+NOTHING IN THESE LEGAL TERMS EXCLUDES OR LIMITS LIABILITY THAT CANNOT BE
+EXCLUDED OR LIMITED UNDER THE LAW THAT APPLIES TO YOU, INCLUDING
+LIABILITY FOR FRAUD.
 
 CERTAIN US STATE LAWS AND INTERNATIONAL LAWS DO NOT ALLOW LIMITATIONS ON
 IMPLIED WARRANTIES OR THE EXCLUSION OR LIMITATION OF CERTAIN DAMAGES. IF
@@ -1238,97 +1373,101 @@ applicable to agreements made and to be entirely performed within the
 Commonwealth of Virginia, without regard to its conflict-of-laws
 principles.
 
-### 32.2 Informal Negotiations
+### 32.2 Informal Resolution First
 
-To expedite resolution and control the cost of any dispute, controversy,
-or claim related to these Legal Terms (each a "Dispute" and collectively
-the "Disputes") brought by either you or us (individually, a "Party" and
-collectively the "Parties"), the Parties agree to first attempt to
-negotiate any Dispute (except those Disputes expressly excluded below)
-informally for at least thirty (30) days before initiating arbitration.
-Such informal negotiations commence upon written notice from one Party
-to the other Party.
+A "Dispute" is any dispute, controversy, or claim between you and us that
+relates to these Legal Terms or the Services. Before either of us starts
+an arbitration or a court case, the one with the Dispute must send the
+other a written notice that describes the claim and the outcome wanted.
+Send your notice to
+[contact-us@concordvoice.com](mailto:contact-us@concordvoice.com) with
+"Dispute Notice" in the subject line. We send ours to the email address
+on your account. We will both try in good faith to resolve the Dispute
+for thirty (30) days after the notice is received. Any time limit for
+bringing the claim is paused during those thirty (30) days.
 
-### 32.3 Binding Arbitration
+### 32.3 Agreement to Arbitrate
 
-If the Parties are unable to resolve a Dispute through informal
-negotiations, the Dispute (except those Disputes expressly excluded
-below) will be finally and exclusively resolved by binding arbitration.
-**YOU UNDERSTAND THAT WITHOUT THIS PROVISION, YOU WOULD HAVE THE RIGHT
-TO SUE IN COURT AND HAVE A JURY TRIAL.** The arbitration shall be
-commenced and conducted under the Commercial Arbitration Rules of the
-American Arbitration Association ("AAA") and, where appropriate, the
-AAA's Supplementary Procedures for Consumer Related Disputes ("AAA
-Consumer Rules"), both of which are available at the American
-Arbitration Association website at
-[http://www.adr.org](http://www.adr.org). Your arbitration fees and your
-share of arbitrator compensation shall be governed by the AAA Consumer
-Rules and, where appropriate, limited by the AAA Consumer Rules. If
-such costs are determined by the arbitrator to be excessive, we will
-pay all arbitration fees and expenses. The arbitration may be conducted
-in person, through the submission of documents, by phone, or online.
-The arbitrator will make a decision in writing, but need not provide a
-statement of reasons unless requested by either Party. The arbitrator
-must follow applicable law, and any award may be challenged if the
-arbitrator fails to do so. Except where otherwise required by the
-applicable AAA rules or applicable law, the arbitration will take place
-in Fairfax County, Virginia. Except as otherwise provided herein, the
-Parties may litigate in court to compel arbitration, stay proceedings
-pending arbitration, or to confirm, modify, vacate, or enter judgment on
-the award entered by the arbitrator.
+If the Dispute is not resolved in that time, either of us may start
+arbitration. **EXCEPT AS STATED IN SECTIONS 32.5, 32.6, AND 32.9, ALL
+DISPUTES WILL BE RESOLVED BY BINDING INDIVIDUAL ARBITRATION AND NOT IN
+COURT. YOU AND WE EACH GIVE UP THE RIGHT TO SUE IN COURT AND TO HAVE A
+JURY TRIAL.**
 
-### 32.4 Court Litigation
+The American Arbitration Association ("AAA") will administer the
+arbitration under its Consumer Arbitration Rules in effect when the
+arbitration starts, available at
+[https://www.adr.org](https://www.adr.org). The Federal Arbitration Act
+governs how this agreement to arbitrate is read and enforced.
 
-If for any reason a Dispute proceeds in court rather than arbitration,
-the Dispute shall be commenced or prosecuted in the state and federal
-courts located in Fairfax County, Virginia, and the Parties hereby
-consent to, and waive all defenses of lack of personal jurisdiction and
-forum non conveniens with respect to venue and jurisdiction in such
-state and federal courts. Application of the United Nations Convention
-on Contracts for the International Sale of Goods and the Uniform
-Computer Information Transaction Act ("UCITA") are excluded from these
-Legal Terms.
+Fees are set by the AAA rules. If the arbitrator decides that the fees
+you would have to pay are excessive, we will pay them. The arbitration is
+held by video, by phone, or on written submissions. If an in-person
+hearing is needed, it takes place in the county where you live or in
+the City of Alexandria, Virginia, as you choose. The arbitrator must follow the
+law, may award any relief that a court could award to you individually,
+and will give a written decision with reasons. A court with jurisdiction
+may enter judgment on the award.
 
-### 32.5 Statute of Limitations
+### 32.4 No Class or Representative Actions
 
-In no event shall any Dispute brought by either Party related in any
-way to the Services be commenced more than two (2) years after the
-cause of action arose. If this provision is found to be illegal or
-unenforceable, then neither Party will elect to arbitrate any Dispute
-falling within that portion of this provision found to be illegal or
-unenforceable and such Dispute shall be decided by a court of competent
-jurisdiction within the courts listed for jurisdiction above, and the
-Parties agree to submit to the personal jurisdiction of that court.
+**YOU AND WE MAY BRING A DISPUTE ONLY IN AN INDIVIDUAL CAPACITY.** To the
+fullest extent permitted by law, neither of us may bring or take part in
+a class, collective, consolidated, or representative action or
+arbitration, and the arbitrator may not combine more than one person's
+claims. If a court decides that this Section 32.4 cannot be enforced for
+a particular claim or remedy, that claim or remedy alone will be decided
+in court under Section 32.7 after the arbitration of everything else is
+finished.
 
-### 32.6 Restrictions
+### 32.5 Exceptions
 
-The Parties agree that any arbitration shall be limited to the Dispute
-between the Parties individually. To the full extent permitted by law,
-(a) no arbitration shall be joined with any other proceeding; (b) there
-is no right or authority for any Dispute to be arbitrated on a
-class-action basis or to utilize class-action procedures; and (c) there
-is no right or authority for any Dispute to be brought in a purported
-representative capacity on behalf of the general public or any other
-persons.
+The agreement to arbitrate does not apply to:
 
-### 32.7 Exceptions to Informal Negotiations and Arbitration
+- an individual claim brought in small claims court, if the claim
+  qualifies and stays in that court;
+- a Dispute that seeks to enforce or protect, or that concerns the
+  validity of, the intellectual property rights of either of us;
+- a Dispute that arises from allegations of theft, piracy, invasion of
+  privacy, or unauthorized use; and
+- a claim for injunctive relief.
 
-The Parties agree that the following Disputes are not subject to the
-above provisions concerning informal negotiations and binding
-arbitration:
+### 32.6 Your Right to Opt Out of Arbitration
 
-- any Disputes seeking to enforce or protect, or concerning the
-  validity of, any of the intellectual property rights of a Party;
-- any Dispute related to, or arising from, allegations of theft,
-  piracy, invasion of privacy, or unauthorized use; and
-- any claim for injunctive relief.
+You can opt out of Sections 32.3 and 32.4. To do so, email
+[contact-us@concordvoice.com](mailto:contact-us@concordvoice.com) with
+"Arbitration Opt-Out" in the subject line, and give your name, your
+username, and the email address on your account. You must send it within
+thirty (30) days after you first accept these Legal Terms, or within
+thirty (30) days after the Effective Date above if you already had an
+account on that date. If you opt out, the rest of these Legal Terms
+still applies, and Disputes are decided in court under Section 32.7.
 
-If this provision is found to be illegal or unenforceable, then neither
-Party will elect to arbitrate any Dispute falling within that portion of
-this provision found to be illegal or unenforceable and such Dispute
-shall be decided by a court of competent jurisdiction within the courts
-listed for jurisdiction above, and the Parties agree to submit to the
-personal jurisdiction of that court.
+### 32.7 Court Litigation
+
+A Dispute that proceeds in court rather than in arbitration must be
+brought in the state courts located in the City of Alexandria, Virginia,
+or in
+the United States District Court for the Eastern District of Virginia,
+Alexandria Division. You and we consent to personal jurisdiction and
+venue in those courts and waive any objection of forum non conveniens.
+To the extent the law allows, you and we each waive a jury trial.
+Application of the United Nations Convention on Contracts for the
+International Sale of Goods and the Uniform Computer Information
+Transaction Act ("UCITA") are excluded from these Legal Terms.
+
+### 32.8 Time Limit for Claims
+
+To the extent the law allows, a Dispute must be started within two (2)
+years after the cause of action arose.
+
+### 32.9 Mandatory Local Law
+
+If the law where you live gives you rights that cannot be limited by
+contract, or does not allow Sections 32.3, 32.4, 32.6, 32.7, or 32.8 to
+be applied to you, those Sections apply to you only to the extent that
+law allows. Nothing in these Legal Terms takes away a right that the law
+gives you and that cannot be waived.
 
 ---
 
@@ -1363,14 +1502,18 @@ In order to resolve a complaint regarding the Services or to receive
 further information regarding use of the Services, please contact us at:
 
 > **Concord Voice LLC**
-> 2008 Bremo Road, Suite 110
-> Richmond, VA 23226
+> 215 N Payne St
+> STE 75589
+> Alexandria, VA 22314
 > United States
 > Email:
 > [contact-us@concordvoice.com](mailto:contact-us@concordvoice.com)
 
+For billing and subscription questions:
+[billing@concordvoice.com](mailto:billing@concordvoice.com)
+
 For privacy-specific inquiries:
-[privacy@concordvoice.com](mailto:privacy@concordvoice.com)
+[privacy+policy@concordvoice.com](mailto:privacy+policy@concordvoice.com)
 
 For security-specific inquiries:
 [security@concordvoice.com](mailto:security@concordvoice.com)

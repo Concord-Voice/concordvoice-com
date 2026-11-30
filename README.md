@@ -15,7 +15,7 @@
 
 The source of the public Concord Voice website.
 
-**Website:** [www.concordvoice.com](https://www.concordvoice.com) | **Wiki:** [concordvoice-com wiki](https://github.com/Concord-Voice/concordvoice-com/wiki) | **Security:** security@concordvoice.com
+**Website:** [concordvoice.com](https://concordvoice.com) | **Wiki:** [concordvoice-com wiki](https://github.com/Concord-Voice/concordvoice-com/wiki) | **Security:** security@concordvoice.com
 
 ---
 
@@ -23,7 +23,7 @@ The source of the public Concord Voice website.
 
 Concord Voice is a privacy-first place to talk with your friends, your community, or your team. It gives you voice calls, video, screen sharing, and chat. Your device encrypts each message before it leaves, so our servers store your messages only as scrambled data that we cannot read. You can use our hosted service, or you can run the same software on your own hardware.
 
-This repository builds the website at [concordvoice.com](https://www.concordvoice.com).
+This repository builds the website at [concordvoice.com](https://concordvoice.com).
 The site is static, and it has no third-party trackers, so a visit stays between you and us.
 
 The terms of service and the privacy policy on the site come from the same Markdown files that we keep in source control.
@@ -116,7 +116,7 @@ This repository has no license file yet. Concord Voice LLC keeps all rights to i
 
 ## Contact
 
-- **Website:** [www.concordvoice.com](https://www.concordvoice.com)
+- **Website:** [concordvoice.com](https://concordvoice.com)
 - **Security:** security@concordvoice.com
 - **Privacy:** privacy@concordvoice.com
 - **General:** contact-us@concordvoice.com
