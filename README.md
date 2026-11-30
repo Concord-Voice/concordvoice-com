@@ -74,7 +74,9 @@ npx wrangler pages deploy dist
 
 ### Legal docs are rendered from canonical Markdown
 
-`/terms` and `/privacy-policy` are generated from `src/legal/*.md`. In the canonical
+The legal pages (`/terms`, `/privacy-policy`, `/license`, `/contributor-agreement`,
+`/add-on-permission`, `/mobile-terms` and `/transparency`) are generated from
+`src/legal/*.md`, and `/license` from `src/legal/license.txt`. In the canonical
 setup these are the same Markdown files maintained in the Concord repo (synced or
 symlinked), so the published pages can never drift from source — no copy-paste, no Termly.
 
@@ -88,7 +90,8 @@ src/
   pages/index.astro          # the landing page
   pages/terms.astro          # renders src/legal/terms-of-service.md
   pages/privacy-policy.astro # renders src/legal/privacy-policy.md
-  legal/*.md                 # canonical legal source
+  pages/<legal page>.astro   # one per legal page, each renders its src/legal file
+  legal/*.md, license.txt    # canonical legal source
   styles/global.css          # design system (brand tokens, components, motion)
 public/brand/                # logos + moon-and-two-stars symbol
 public/fonts/Droidiga.otf    # display font (freeware, commercial-OK)
