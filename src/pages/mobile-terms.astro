@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+// Canonical repo markdown rendered directly, same pattern as /terms.
+import { Content } from '../legal/mobile-terms.md';
+---
+
+<Layout title="Mobile Verification Terms | Concord Voice" description="Draft Mobile Verification Terms for phone verification codes. Not final and not in use." noindex>
+  <Header />
+  <main class="mx-auto max-w-3xl px-6 py-16">
+    <article class="legal">
+      <Content />
+    </article>
+    <p class="mt-12 text-sm text-mist">
+      ← <a href="/" class="text-coral hover:text-gold">Back to home</a>
+    </p>
+  </main>
+  <Footer />
+</Layout>
