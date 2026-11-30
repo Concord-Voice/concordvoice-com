@@ -6,18 +6,18 @@ import '@styles/marketing.css';
 
 const planes = [
   {
-    title: 'Desktop client',
-    detail: 'Electron 43 wraps a React 19 renderer. A narrow preload bridge keeps the renderer away from Node, while Web Crypto encrypts content before it leaves the device.',
-    stack: 'Electron · React · TypeScript · Web Crypto',
+    title: 'Client devices',
+    detail: 'The Electron desktop app runs React in a sandboxed renderer. A small preload bridge connects it to the operating system. The React Native mobile app uses native code for message encryption.',
+    stack: 'Electron · React · Web Crypto · React Native',
   },
   {
     title: 'Control plane',
-    detail: 'Go and Gin own authentication, permissions, community state, and the WebSocket hub. It persists application state and relays ciphertext; it does not need message plaintext to do its job.',
+    detail: 'The Go service checks identity and permissions, stores messages in PostgreSQL, and delivers events over WebSocket. It uses NATS to send voice moderation commands to the media plane.',
     stack: 'Go · Gin · PostgreSQL · Redis · NATS',
   },
   {
     title: 'Media plane',
-    detail: 'Node.js and mediasoup negotiate and route live media. RoomManager owns the transport lifecycle, with one router per room and encrypted frames kept opaque to the SFU.',
+    detail: 'The media plane uses Socket.IO to set up calls. A mediasoup router forwards each room’s audio and video to subscribers. It can route the packets without decrypting their frame content.',
     stack: 'Node.js · mediasoup · Socket.IO · WebRTC',
   },
 ];
@@ -26,69 +26,69 @@ const flowPanels = [
   {
     id: 'sign-in',
     label: 'Sign in',
-    title: 'A short-lived session, then a narrowly scoped real-time connection.',
-    summary: 'Authentication establishes identity before the client asks for access to real-time services.',
+    title: 'From a desktop sign-in to a live connection.',
+    summary: 'A password sign-in establishes a session. The desktop then asks for a ticket to open its event stream.',
     steps: [
-      ['Desktop client', 'Sends credentials to the control plane over TLS.'],
-      ['Control plane', 'Verifies the password with Argon2id and completes MFA when required.'],
-      ['Session', 'Returns a memory-only access token; Remember Me uses OS-backed secure storage for refresh material.'],
-      ['WebSocket', 'The client requests a 30-second, single-use ticket before opening its real-time connection.'],
+      ['Desktop client', 'Sends sign-in credentials to the control plane over TLS.'],
+      ['Control plane', 'Verifies the password with Argon2id and checks the second factor when required.'],
+      ['Session', 'The desktop keeps the access token in memory. Remember Me protects the saved refresh token with the OS key store.'],
+      ['WebSocket', 'The client opens the connection with a single-use ticket. The ticket expires within 30 seconds.'],
     ],
-    boundary: 'The renderer does not receive broad operating-system access, and the access token is not written to disk.',
+    boundary: 'The renderer uses the preload bridge to request privileged operations. The main process manages saved credentials.',
   },
   {
     id: 'messages',
     label: 'Messages',
     title: 'The hub routes ciphertext. The recipient decrypts it.',
-    summary: 'Message encryption happens before the WebSocket envelope is sent; the server validates and stores the encrypted result.',
+    summary: 'Follow a text message from the desktop composer to another member of the channel.',
     steps: [
-      ['Sender device', 'encryptForChannel encrypts plaintext with AES-256-GCM before it enters the network path.'],
-      ['WebSocket hub', 'Checks membership, the key epoch, and envelope limits without inspecting message content.'],
-      ['PostgreSQL', 'Stores ciphertext verbatim alongside the metadata needed to deliver and order it.'],
-      ['Recipient device', 'Validates the inbound event, then decrypts locally with the channel key.'],
+      ['Sender device', 'Encrypts the text with the current AES-256-GCM channel key and includes the key version with the ciphertext.'],
+      ['WebSocket hub', 'Checks the sender’s access, the key version, and the size of the message.'],
+      ['PostgreSQL', 'Stores the encrypted message with the sender, channel, and ordering information.'],
+      ['Recipient device', 'Checks the event, then decrypts the text with the matching channel key.'],
     ],
-    boundary: 'The control plane has the routing and authorization context it needs, but not the plaintext it would need to read a conversation.',
+    boundary: 'Members can read the text. The service can see who sent the message and where to deliver it.',
   },
   {
     id: 'calls',
     label: 'Calls',
-    title: 'The SFU routes live media without becoming a media reader.',
-    summary: 'Signaling and media routing are separate from the client-side transform that encrypts each frame.',
+    title: 'How desktop calls pass through the media server.',
+    summary: 'The selective forwarding unit (SFU) sends each stream to the participants who subscribe to it.',
     steps: [
-      ['Desktop client', 'Attaches the E2EE transform before publishing audio or video.'],
-      ['Socket.IO', 'Negotiates WebRTC transports with the mediasoup media plane.'],
-      ['Media plane', 'RoomManager owns transport lifecycle; the SFU forwards opaque encrypted RTP frames.'],
-      ['Other devices', 'Decrypt frames locally; missing transforms or keys fail closed instead of exposing media.'],
+      ['Desktop client', 'Attaches the frame encryptor before publishing audio or video.'],
+      ['Socket.IO', 'Carries the signaling that sets up the WebRTC transports.'],
+      ['Media plane', 'Forwards the packets to subscribers. Routing and codec headers remain available to the SFU.'],
+      ['Receiving desktop', 'Decrypts the frame content locally. If it cannot authenticate a frame, it drops it.'],
     ],
-    boundary: 'DTLS-SRTP protects transport to the SFU, while application-layer E2EE keeps frame content and frame keys out of the SFU.',
+    boundary: 'DTLS-SRTP protects each connection to the SFU. Frame encryption protects call content between the participants’ devices.',
   },
   {
     id: 'keys',
     label: 'Key rotation',
-    title: 'Membership changes are also encryption-boundary changes.',
-    summary: 'Channels and DMs keep parallel epoch ledgers so removed members cannot keep using a superseded key.',
+    title: 'Who gets the next channel key?',
+    summary: 'A key epoch identifies one generation of a channel key. Clients include this version when they send a message.',
     steps: [
-      ['Channel creator', 'Generates an AES-256-GCM channel key on the client.'],
-      ['Per-member wrapping', 'Wraps that channel key with each recipient public key using RSA-OAEP.'],
-      ['Control plane', 'Stores wrapped keys and tracks the key epoch plus revocation records.'],
-      ['Join or removal', 'Existing members re-wrap or rotate key material for the current membership set.'],
+      ['Channel creator', 'Generates the first channel key and wraps a copy for each eligible recipient using their RSA public key.'],
+      ['New member', 'An eligible device can wrap the current key for someone who gains access.'],
+      ['Access revoked', 'The control plane records a successor epoch and tells the remaining members to rotate the key.'],
+      ['Remaining devices', 'A client generates the new key and sends wrapped copies for the members who still have access.'],
     ],
-    boundary: 'The service can store and distribute wrapped key material and enforce epochs, but private keys are generated and unwrapped only on client devices.',
+    boundary: 'A removed member’s old key cannot decrypt messages sent under the new key. Direct messages have their own key epochs.',
   },
 ];
 
 const boundaries = [
   {
-    title: 'Encryption is structural',
-    detail: 'There is no server-side plaintext message store to switch off later. The service handles encrypted content, while recipients decrypt on their own devices.',
+    title: 'What stays private',
+    detail: 'Clients encrypt message text and chat attachments. The service can read public-facing images, such as avatars and banners, and the metadata needed to deliver messages.',
   },
   {
-    title: 'Privilege stays narrow',
-    detail: 'Electron isolates the renderer from privileged APIs, and the control and media planes each have a focused job instead of sharing a single all-powerful process.',
+    title: 'Who can do what',
+    detail: 'The control plane checks membership and permissions. The media plane enforces voice permissions in the call, including server mute and deafen.',
   },
   {
-    title: 'Operations are deliberately low-detail',
-    detail: 'Optional operational metrics are signed, fixed scalar snapshots. They exclude user identifiers and user-level data, room and server names, addresses, hostnames, and free-form Docker metadata.',
+    title: 'What operators can measure',
+    detail: 'Optional signed snapshots report aggregate metrics to the admin console. They use a fixed list of numbers and exclude user IDs, room names, hostnames, and IP addresses.',
   },
 ];
 
@@ -96,17 +96,17 @@ const boundaries = [
 
 <Layout
   title="Architecture | Concord Voice"
-  description="A technical overview of Concord Voice: its Electron desktop client, Go control plane, mediasoup media plane, and end-to-end encrypted data paths."
+  description="How Concord Voice clients, the Go control plane, and the mediasoup media plane handle sign-in, encrypted messages, calls, and channel keys."
 >
   <Header />
 
   <main class="mx-auto w-full max-w-6xl px-6 pb-24 pt-10">
     <section class="mkt-hero">
       <p class="eyebrow text-gold">Technical architecture</p>
-      <h1 class="display mkt-hero__title">Three service planes. One privacy boundary.</h1>
+      <h1 class="display mkt-hero__title">How a message or call reaches you.</h1>
       <p class="mkt-lead">
-        Concord Voice is a desktop-first communications system designed so that messages and media are
-        encrypted on the client, then routed by services that do not need to see their plaintext.
+        Your device encrypts your messages. Two server components do the delivery work.
+        The control plane routes messages, and the media plane forwards desktop calls.
       </p>
       <nav class="anchor-nav" aria-label="Architecture sections">
         <a href="#system" class="pill">System</a>
@@ -118,11 +118,11 @@ const boundaries = [
 
     <section class="mkt-section" id="system">
       <p class="mkt-label eyebrow text-gold">System at a glance</p>
-      <pre class="architecture-map" aria-label="Desktop client communicates with the control and media planes; the control plane uses PostgreSQL, Redis, NATS and object storage, while the media plane uses Redis and NATS."><code>Desktop client
-  ├── HTTP + WebSocket ──&gt; Control plane ──&gt; PostgreSQL · Redis · object storage
-  └── Socket.IO + WebRTC ─&gt; Media plane ────&gt; Redis
-                                      │
-                                    NATS</code></pre>
+      <pre class="architecture-map" aria-label="Desktop and mobile clients use the control plane for messages. Desktop calls use the media plane. NATS connects the two services."><code>Desktop and mobile ── HTTPS / WebSocket ──&gt; Control plane ──&gt; PostgreSQL · Redis · object storage
+                                                │
+                                               NATS
+                                                │
+Desktop calls ────── Socket.IO / WebRTC ──&gt; Media plane ───&gt; Redis</code></pre>
       <div class="mkt-grid mkt-grid--3" style="margin-top:1rem;">
         {planes.map((plane) => (
           <article class="feat reveal">
@@ -194,37 +194,42 @@ const boundaries = [
 
     <section class="mkt-section" id="deployment">
       <p class="mkt-label eyebrow text-gold">Deployment</p>
-      <h2 class="display mkt-section__title">A hosted architecture built for privacy.</h2>
+      <h2 class="display mkt-section__title">One desktop app, two ways to connect.</h2>
       <div class="mkt-prose">
         <p>
-          The hosted service uses the desktop client with Cloudflare-delivered renderer updates and a
-          bundled <code>app://</code> fallback. Its service planes include PostgreSQL, Redis, NATS,
-          object storage, and TURN where needed.
+          When connected to the hosted service, the desktop can load a compatible renderer update.
+          The app also ships its own renderer at <code>app://</code>. It uses that bundled renderer
+          for self-hosted connections, so a server you add cannot choose the code your desktop runs.
         </p>
         <p>
-          The same server stack is published for self-hosting, and supported installation opens once fresh-host
-          install testing passes. See <a href="/self-hosting">where self-hosting stands</a>. Commercial self-hosting requires a
-          <a href="/commercial-license">Concord Voice commercial license</a>.
+          Self-hosted servers run the control and media planes with Docker Compose. Operators can use
+          the bundled object store or their own S3-compatible storage.
+        </p>
+        <p>
+          The <a href="https://github.com/Concord-Voice/Self-Hosted/releases/tag/v0.3.0">published v0.3.0 bundle</a> has no supported install procedure.
+          The installer in the tagged v0.4.0 archive ran on a fresh host, but startup checks failed. The <a href="https://github.com/Concord-Voice/Self-Hosted/blob/main/docs/runbooks/selfhost-release.md#v040-publication-decision">release decision</a> records that result.
+          A separate archive with the <a href="https://github.com/Concord-Voice/Self-Hosted/pull/471">startup fixes</a> started on a fresh Ubuntu host and passed the operator health check.
+          For current availability, see the <a href="/self-hosting">self-hosting overview</a>. Commercial self-hosting requires a <a href="/commercial-license">Concord Voice commercial license</a>.
         </p>
       </div>
     </section>
 
     <section class="mkt-section">
-      <p class="mkt-label eyebrow text-gold">What is next</p>
-      <h2 class="display mkt-section__title">More places to use Concord. More ways to run it.</h2>
+      <p class="mkt-label eyebrow text-gold">Client availability</p>
+      <h2 class="display mkt-section__title">Where you can use Concord.</h2>
       <ul class="checklist checklist--arrow mkt-prose" style="max-width:46rem;">
-        <li>Desktop is live today.</li>
-        <li>Browser and mobile clients are on the way.</li>
-        <li>Further deployment options, including Kubernetes and multi-region operation, remain future work.</li>
+        <li>Desktop beta builds are available for macOS, Windows, and Linux.</li>
+        <li>The <a href="https://github.com/Concord-Voice/Mobile">iOS and Android app</a> can open existing direct messages, read replies, and send encrypted text. It is in development.</li>
+        <li>Calls and community channels are available on desktop. The mobile app has no public App Store or Google Play release yet.</li>
       </ul>
     </section>
 
     <section class="mkt-cta reveal">
       <p class="eyebrow text-gold">Read the implementation</p>
       <h2 class="display mkt-cta__title">Start with the design. Verify it in the source.</h2>
-      <p class="mkt-cta__sub">The architecture document is maintained beside the implementation and names the responsible paths and components.</p>
+      <p class="mkt-cta__sub">The full architecture guide links the server, desktop, and mobile designs to the code that implements them.</p>
       <div class="mkt-cta-row">
-        <a href="https://github.com/Concord-Voice/Self-Hosted/blob/main/docs/architecture.md" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Read the full architecture</a>
+        <a href="https://github.com/Concord-Voice/.github/blob/main/docs/architecture.md" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Read the full architecture</a>
         <a href="https://github.com/Concord-Voice" target="_blank" rel="noopener noreferrer" class="btn border border-white/20 hover:border-coral">Browse GitHub</a>
         <a href="/download" class="btn border border-white/20 hover:border-coral">Download the Beta</a>
       </div>
