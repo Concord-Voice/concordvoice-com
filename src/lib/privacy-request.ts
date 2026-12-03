@@ -107,7 +107,7 @@ export function inboxText(r: PrivacyRequest, ref: string, receivedAt: Date): str
     `Account email: ${r.email}`,
     `Username: ${r.username || '(not given)'}`,
     `US state or territory: ${r.state || '(not given)'}`,
-    `Authorized agent: ${r.agentFor ? `yes, acting for ${r.agentFor}` : 'no'}`,
+    'Authorized agent: ' + (r.agentFor ? `yes, acting for ${r.agentFor}` : 'no'),
     '',
     'Details:',
     r.details || '(none)',
