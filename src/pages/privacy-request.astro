@@ -23,7 +23,7 @@ const label = 'block text-sm font-semibold';
       <p>You can also email <a href="mailto:privacy@concordvoice.com" class="text-coral hover:text-gold">privacy@concordvoice.com</a>.</p>
     </div>
 
-    <form id="privacy-request" class="mt-10 space-y-6" novalidate>
+    <form id="privacy-request" method="post" action="/api/privacy-request" class="mt-10 space-y-6" novalidate>
       <div>
         <label for="pr-name" class={label}>Full name</label>
         <input id="pr-name" name="name" required maxlength="100" autocomplete="name" class={input} />

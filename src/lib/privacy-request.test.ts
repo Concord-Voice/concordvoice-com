@@ -126,3 +126,20 @@ test('oversized body and missing config are refused', async () => {
   assert.equal(unconfigured.status, 503);
   assert.equal(calls.length, 0);
 });
+
+test('streamed body without Content-Length stops at the cap', async () => {
+  const { fn, calls } = fakeFetch();
+  let pulled = 0;
+  const body = new ReadableStream<Uint8Array>({
+    pull(c) {
+      pulled++;
+      c.enqueue(new Uint8Array(8192));
+      if (pulled > 200) c.close();
+    },
+  });
+  const req = new Request('https://concordvoice.com/api/privacy-request', { method: 'POST', body, duplex: 'half' } as RequestInit);
+  const res = await handlePrivacyRequest(req, env, fn, now);
+  assert.equal(res.status, 413);
+  assert.ok(pulled < 10, `read ${pulled} chunks`);
+  assert.equal(calls.length, 0);
+});

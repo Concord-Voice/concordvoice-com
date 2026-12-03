@@ -165,6 +165,31 @@ async function sendEmail(env: Env, doFetch: Fetch, msg: { to: string; subject: s
   }
 }
 
+/** Reads the body, stopping as soon as it passes `max` bytes (null = too large). */
+async function readCapped(request: Request, max: number): Promise<Uint8Array | null> {
+  const reader = request.body?.getReader();
+  if (!reader) return new Uint8Array();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > max) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+  const out = new Uint8Array(size);
+  let at = 0;
+  for (const c of chunks) {
+    out.set(c, at);
+    at += c.byteLength;
+  }
+  return out;
+}
+
 const json = (status: number, body: Record<string, unknown>) =>
   new Response(JSON.stringify(body), {
     status,
@@ -181,8 +206,8 @@ export async function handlePrivacyRequest(request: Request, env: Env, doFetch: 
 
   let form: FormData;
   try {
-    const raw = await request.arrayBuffer();
-    if (raw.byteLength > MAX_BODY_BYTES) return json(413, { error: 'too_large' });
+    const raw = await readCapped(request, MAX_BODY_BYTES);
+    if (!raw) return json(413, { error: 'too_large' });
     form = await new Response(raw, { headers: { 'Content-Type': request.headers.get('Content-Type') ?? '' } }).formData();
   } catch {
     return json(400, { error: 'invalid', field: 'form' });
