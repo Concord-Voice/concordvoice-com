@@ -23,6 +23,10 @@ const label = 'block text-sm font-semibold';
       <p>You can also email <a href="mailto:privacy@concordvoice.com" class="text-coral hover:text-gold">privacy@concordvoice.com</a>.</p>
     </div>
 
+    <noscript>
+      <p class="mt-8 rounded-lg border border-coral/40 p-4 text-paper">This form needs JavaScript for its security check. With JavaScript off, email your request to <a href="mailto:privacy@concordvoice.com" class="text-coral hover:text-gold">privacy@concordvoice.com</a>.</p>
+    </noscript>
+
     <form id="privacy-request" method="post" action="/api/privacy-request" class="mt-10 space-y-6" novalidate>
       <div>
         <label for="pr-name" class={label}>Full name</label>
