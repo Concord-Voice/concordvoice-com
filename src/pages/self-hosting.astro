@@ -5,9 +5,10 @@ import Footer from '@components/Footer.astro';
 import '@styles/marketing.css';
 
 const REPO = 'https://github.com/Concord-Voice/Self-Hosted';
-const LATEST = `${REPO}/releases/latest`;
+const RELEASE = `${REPO}/releases/tag/v0.4.0`;
+const OPERATOR_GUIDE = `${REPO}/blob/main/docs/runbooks/selfhost-quickstart.md`;
 const WIKI = `${REPO}/wiki`;
-const ACCEPTANCE = `${REPO}/issues/74`;
+const ACCEPTANCE = `${REPO}/issues/74#issuecomment-7362976816`;
 
 const why = [
   { t: 'The same server we run', d: 'Self-Hosted is the server code behind our hosted service. There is no separate community edition and no better version kept behind a paywall.' },
@@ -18,27 +19,25 @@ const why = [
 const steps = [
   {
     t: 'Check your host',
-    d: 'A Debian 12 or Ubuntu 24.04 machine with at least 2 vCPU, 2 GiB of RAM and 10 GiB of free disk, with Docker Engine and its Compose plugin, Python 3 and nginx installed. You also need a domain name that points at it and the voice ports open in your firewall.',
+    d: 'The fresh-host test used Ubuntu 24.04 amd64 with Docker Engine, its Compose plugin, Python 3, nginx and logrotate. The release preflight checks the host before writing any configuration.',
   },
   {
     t: 'Download and verify the release',
-    d: 'Each release on GitHub ships the server bundle, a manifest that lists the SHA-256 of every file, and a SHA256SUMS file. Download all three into one folder and check them. GitHub build attestations prove that each file came from our release build; checking them needs the GitHub CLI, signed in. Then unpack the bundle and run the preflight, which checks your host and changes nothing.',
-    code: 'sha256sum -c SHA256SUMS\ngh attestation verify concord-selfhost-<version>.tar.gz --repo Concord-Voice/Self-Hosted\ntar -xzf concord-selfhost-<version>.tar.gz && cd concord-selfhost-<version>\n./infrastructure/deploy/install-selfhost.sh --preflight-only',
+    d: 'Download the v0.4.0 archive, manifest and SHA256SUMS together. Follow the operator guide to verify their attestations and checksums before unpacking.',
   },
   {
     t: 'Run the installer',
-    d: 'The interactive installer asks for your domain, how to handle TLS and where to keep files, then writes your configuration. For TLS, choose Let’s Encrypt, a certificate you already have, or self-signed for a trusted home network. For files, choose the bundled storage or your own S3-compatible bucket. When it finishes, it prints the firewall, certificate and nginx steps for your setup.',
+    d: 'Use the release installer to set your domain, TLS and storage. The fresh-host test used an answer file, local TLS and bundled storage. Follow the printed host setup steps before starting the server.',
     code: './infrastructure/deploy/install-selfhost.sh',
-    note: 'Pass --env-file answers.env to install without prompts.',
   },
   {
-    t: 'Start it and look after it',
-    d: 'One command starts, stops and checks the whole stack. It also takes and restores backups, which hold the database, bundled storage and your configuration in one checksummed archive.',
-    code: './infrastructure/deploy/concord-selfhost up\n./infrastructure/deploy/concord-selfhost health\n./infrastructure/deploy/concord-selfhost status --json\n./infrastructure/deploy/concord-selfhost logs\n./infrastructure/deploy/concord-selfhost backup',
+    t: 'Start the server and check its health',
+    d: 'Use concord-selfhost from the verified archive to start the stack and check its services before connecting.',
+    code: './infrastructure/deploy/concord-selfhost up\n./infrastructure/deploy/concord-selfhost health',
   },
   {
-    t: 'Invite your people',
-    d: 'In the Concord Voice desktop app, choose Connect to Self-Hosted Server and enter your server’s address. Your community then talks on your hardware.',
+    t: 'Verify your network and client connection',
+    d: 'Check your network and certificate setup before exposing the server. In the Concord Voice desktop app, choose Connect to Self-Hosted Server and enter your server’s address.',
   },
 ];
 
@@ -46,7 +45,7 @@ const soon = [
   { t: 'A Debian package', d: 'A .deb that installs the server and a small host agent with your system’s package manager. An .rpm follows.' },
   { t: 'A setup wizard in your browser', d: 'Finish first-time setup from a web page on your local network, unlocked by a one-time code that only the machine’s administrator can read.' },
   { t: 'A Server area in the Admin Console', d: 'See container status, health checks and logs from the Admin Console. Stop, restart, update and restore from there too, each confirmed with a security key tap and recorded in the audit log.' },
-  { t: 'Signed one-step updates', d: 'Update to a new release with one command or one click. The server checks the release signature first and refuses anything we did not sign. The update command is already in the current release, but it stays locked until we start signing release tags.' },
+  { t: 'Verified archive upgrades', d: 'We still need to verify upgrading from v0.3.0, including how to back up and recover the server.' },
 ];
 
 const later = [
@@ -57,7 +56,7 @@ const later = [
 
 <Layout
   title="Self-Hosting | Concord Voice"
-  description="Run the Concord Voice server on your own hardware. Self-Hosted v0.3.0 is published; supported installation opens once fresh-host install testing passes. Every premium app feature is free on your own server."
+  description="Run Concord Voice on your own hardware. Self-Hosted v0.4.0 is available for fresh installs under its tested scope."
 >
   <Header />
 
@@ -66,16 +65,18 @@ const later = [
       <p class="eyebrow text-gold">Self-Hosting</p>
       <h1 class="display mkt-hero__title">Run Concord Voice on your own server</h1>
       <p class="mkt-lead">
-        Your community talks on your hardware, and your data stays with you. Self-Hosted v0.3.0 is published, and
-        we are finishing the last step before you can install it: testing a full install on a fresh machine.
+        Your community talks on your hardware, and your data stays with you.
+        The signed Self-Hosted v0.4.0 release passed fresh-host installation and startup on Ubuntu 24.04.
       </p>
       <p class="sh-banner" role="note">
-        <strong>Installation is not supported yet.</strong> The v0.3.0 release is there to read and verify. Supported
-        installs open once <a href={ACCEPTANCE} target="_blank" rel="noopener noreferrer">fresh-host install testing</a> passes. Until then, please don’t run a community you care about on it.
+        The <a href={ACCEPTANCE} target="_blank" rel="noopener noreferrer">v0.4.0 acceptance receipt</a> covers local TURN relay and temporary public HTTPS tunnels.
+        Direct internet TURN and media UDP, public ACME issuance and renewal, public SMTP registration,
+        packaged Desktop system-CA trust and a two-client call remain unverified.
+        The migration-bearing v0.3.0 upgrade and its paired backup and recovery also remain unverified.
       </p>
       <div class="mkt-cta-row">
-        <a href={LATEST} target="_blank" rel="noopener noreferrer" class="btn btn-primary">See the published release</a>
-        <a href={WIKI} target="_blank" rel="noopener noreferrer" class="btn border border-white/20 hover:border-coral">Read the operator guides →</a>
+        <a href={RELEASE} target="_blank" rel="noopener noreferrer" class="btn btn-primary">See the v0.4.0 release</a>
+        <a href={OPERATOR_GUIDE} target="_blank" rel="noopener noreferrer" class="btn border border-white/20 hover:border-coral">Read the operator guide →</a>
       </div>
     </section>
 
@@ -92,9 +93,8 @@ const later = [
     </section>
 
     <section class="mkt-section">
-      <p class="mkt-label eyebrow text-gold">How install will work</p>
-      <h2 class="display mkt-section__title">From a fresh machine to your first call.</h2>
-      <p class="mkt-section__sub">These are the steps the supported install will use. They become supported once install testing passes.</p>
+      <p class="mkt-label eyebrow text-gold">Fresh installation</p>
+      <h2 class="display mkt-section__title">Set up a new server.</h2>
       <ol class="sh-steps">
         {steps.map((s, i) => (
           <li class="sh-step reveal">
@@ -103,12 +103,12 @@ const later = [
               <h3 class="sh-step__t">{s.t}</h3>
               <p class="sh-step__d">{s.d}</p>
               {s.code && <pre class="sh-code"><code>{s.code}</code></pre>}
-              {s.note && <p class="sh-step__note">{s.note}</p>}
             </div>
           </li>
         ))}
       </ol>
       <p class="mkt-section__sub">
+        Follow the <a href={OPERATOR_GUIDE} target="_blank" rel="noopener noreferrer">operator guide</a> for the release-specific procedure.
         The <a href={WIKI} target="_blank" rel="noopener noreferrer">Self-Hosted wiki</a> covers planning your server,
         storage, TLS certificates, running the server and security basics in more detail.
       </p>
@@ -160,7 +160,7 @@ const later = [
       <h2 class="display mkt-cta__title">Your server, your people.</h2>
       <p class="mkt-cta__sub">Have a question about running a server? Email contact-us@concordvoice.com. Report security issues privately to security@concordvoice.com.</p>
       <div class="mkt-cta-row">
-        <a href={LATEST} target="_blank" rel="noopener noreferrer" class="btn btn-primary">See the published release</a>
+        <a href={RELEASE} target="_blank" rel="noopener noreferrer" class="btn btn-primary">See the v0.4.0 release</a>
         <a href={REPO} target="_blank" rel="noopener noreferrer" class="btn border border-white/20 hover:border-coral">Browse the source</a>
         <a href="/download" class="btn border border-white/20 hover:border-coral">Download the desktop app</a>
       </div>
@@ -176,7 +176,6 @@ const later = [
     .sh-step__body { min-width: 0; flex: 1; }
     .sh-step__t { font-weight: 700; font-size: 1.1rem; color: var(--color-gold); margin-bottom: .4rem; }
     .sh-step__d { color: var(--color-mist); line-height: 1.6; }
-    .sh-step__note { margin-top: .5rem; font-size: .85rem; color: var(--color-mist); }
     .sh-code { margin-top: .8rem; padding: .8rem 1rem; overflow-x: auto; border-radius: .6rem; background: color-mix(in oklab, var(--color-night) 70%, black); border: 1px solid color-mix(in oklab, var(--color-paper) 10%, transparent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .82rem; line-height: 1.6; color: var(--color-paper); white-space: pre; }
     .sh-later { margin-top: 2rem; }
     .sh-banner { max-width: 46rem; margin: 1.2rem auto 0; padding: 1rem 1.2rem; border: 1px solid color-mix(in oklab, var(--color-gold) 55%, transparent); border-radius: .8rem; background: color-mix(in oklab, var(--color-gold) 8%, transparent); line-height: 1.6; text-align: left; }
