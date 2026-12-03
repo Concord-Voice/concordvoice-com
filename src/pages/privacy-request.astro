@@ -1,0 +1,130 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { REQUEST_TYPES, US_STATES } from '../lib/privacy-request.ts';
+
+// Public widget key, set as a build variable on the Pages project. The fallback
+// is Cloudflare's always-pass test key; production's secret rejects its tokens,
+// so a missing variable fails closed.
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x00000000000000000000AA';
+const input = 'mt-1 block w-full rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-paper focus:border-coral focus:outline-none';
+const label = 'block text-sm font-semibold';
+---
+
+<Layout title="Privacy Request | Concord Voice" description="Ask Concord Voice to access, correct, export or delete your personal data.">
+  <Header />
+  <main class="mx-auto max-w-2xl px-6 py-16">
+    <h1 class="text-3xl font-bold">Privacy request</h1>
+    <div class="mt-4 space-y-3 text-mist">
+      <p>Use this form to ask us to access, correct, export or delete your personal data, to opt out of optional communications, or to appeal a decision on an earlier request.</p>
+      <p>You can erase your account yourself in the app: <strong>Settings › Account › Danger Zone › Erase account</strong>.</p>
+      <p>Before we act on a request, we contact you at your account email to confirm it comes from the account holder or their authorized agent. We never ask for ID documents. We aim to respond within 30 days, and always within the time applicable state law requires. See our <a href="/privacy-policy" class="text-coral hover:text-gold">Privacy Policy</a> for details.</p>
+      <p>You can also email <a href="mailto:privacy@concordvoice.com" class="text-coral hover:text-gold">privacy@concordvoice.com</a>.</p>
+    </div>
+
+    <form id="privacy-request" class="mt-10 space-y-6" novalidate>
+      <div>
+        <label for="pr-name" class={label}>Full name</label>
+        <input id="pr-name" name="name" required maxlength="100" autocomplete="name" class={input} />
+      </div>
+      <div>
+        <label for="pr-email" class={label}>Account email</label>
+        <input id="pr-email" name="email" type="email" required maxlength="254" autocomplete="email" class={input} />
+      </div>
+      <div>
+        <label for="pr-username" class={label}>Username <span class="font-normal text-mist">(optional)</span></label>
+        <input id="pr-username" name="username" maxlength="64" autocomplete="username" class={input} />
+      </div>
+      <div>
+        <label for="pr-type" class={label}>What would you like us to do?</label>
+        <select id="pr-type" name="type" required class={input}>
+          <option value="">Choose one</option>
+          {Object.entries(REQUEST_TYPES).map(([value, text]) => <option value={value}>{text}</option>)}
+        </select>
+      </div>
+      <div>
+        <label for="pr-state" class={label}>US state or territory <span class="font-normal text-mist">(optional)</span></label>
+        <select id="pr-state" name="state" class={input}>
+          <option value="">Prefer not to say</option>
+          {US_STATES.map((s) => <option value={s}>{s}</option>)}
+        </select>
+      </div>
+      <fieldset class="space-y-3">
+        <label class="flex items-start gap-3">
+          <input id="pr-agent" type="checkbox" name="agent" value="yes" class="mt-1" />
+          <span>I am an authorized agent making this request for someone else.</span>
+        </label>
+        <div id="pr-agent-for-wrap" hidden>
+          <label for="pr-agent-for" class={label}>Name of the person you represent</label>
+          <input id="pr-agent-for" name="agent_for" maxlength="100" class={input} />
+        </div>
+      </fieldset>
+      <div>
+        <label for="pr-details" class={label}>Details <span class="font-normal text-mist">(required for "Something else")</span></label>
+        <textarea id="pr-details" name="details" rows="6" maxlength="4000" class={input}></textarea>
+      </div>
+      <!-- Honeypot: hidden from people and assistive tech; bots fill it. -->
+      <div class="hidden" aria-hidden="true">
+        <label>Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+      </div>
+      <label class="flex items-start gap-3">
+        <input type="checkbox" name="declaration" value="yes" required class="mt-1" />
+        <span>I declare that the information I gave is true, and that I am the account holder or their authorized agent.</span>
+      </label>
+      <div class="cf-turnstile" data-sitekey={siteKey} data-action="privacy-request" data-theme="dark"></div>
+      <button type="submit" class="rounded-lg bg-coral px-6 py-3 font-semibold text-ink hover:bg-gold disabled:opacity-50">Send request</button>
+      <p id="pr-status" role="status" aria-live="polite" class="text-sm"></p>
+    </form>
+  </main>
+  <Footer />
+</Layout>
+
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#privacy-request')!;
+  const status = document.querySelector<HTMLParagraphElement>('#pr-status')!;
+  const agent = document.querySelector<HTMLInputElement>('#pr-agent')!;
+  const agentWrap = document.querySelector<HTMLDivElement>('#pr-agent-for-wrap')!;
+  const agentFor = document.querySelector<HTMLInputElement>('#pr-agent-for')!;
+
+  agent.addEventListener('change', () => {
+    agentWrap.hidden = !agent.checked;
+    agentFor.required = agent.checked;
+  });
+
+  const FIELD_LABELS: Record<string, string> = {
+    name: 'your name', email: 'your account email', username: 'the username', type: 'what you would like us to do',
+    state: 'the state', agent_for: 'the name of the person you represent', details: 'the details',
+    declaration: 'the declaration',
+  };
+  const fallback = 'Please try again, or email privacy@concordvoice.com.';
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const button = form.querySelector('button')!;
+    button.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/privacy-request', { method: 'POST', body: new FormData(form) });
+      const out = await res.json().catch(() => ({}));
+      if (res.ok && out.ok) {
+        form.replaceChildren();
+        const done = document.createElement('p');
+        done.textContent = `Thank you. We received your request. Your reference is ${out.ref}. We sent a copy to your email.`;
+        form.append(done);
+        return;
+      }
+      status.textContent = out.error === 'invalid' && FIELD_LABELS[out.field]
+        ? `Please check ${FIELD_LABELS[out.field]}.`
+        : out.error === 'challenge'
+          ? 'The security check failed or expired. Complete it again and resend.'
+          : `We could not send your request. ${fallback}`;
+    } catch {
+      status.textContent = `We could not send your request. ${fallback}`;
+    }
+    button.disabled = false;
+    (window as any).turnstile?.reset();
+  });
+</script>
