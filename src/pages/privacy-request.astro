@@ -112,7 +112,7 @@ const label = 'block text-sm font-semibold';
       if (res.ok && out.ok) {
         form.replaceChildren();
         const done = document.createElement('p');
-        done.textContent = `Thank you. We received your request. Your reference is ${out.ref}. We sent a copy to your email.`;
+        done.textContent = `Thank you. We received your request. Your reference is ${out.ref}. Keep it for your records; we will contact you at your account email.`;
         form.append(done);
         return;
       }
