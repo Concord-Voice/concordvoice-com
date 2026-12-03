@@ -70,7 +70,7 @@ Infisical and sync them; do not set them by hand:
 
 | Name | Kind | Purpose |
 |---|---|---|
-| `PUBLIC_TURNSTILE_SITE_KEY` | Build variable | Public Turnstile widget key rendered into the page |
+| `PUBLIC_TURNSTILE_SITE_KEY` | Build variable (optional) | Overrides the production Turnstile site key in `src/pages/privacy-request.astro`; set Cloudflare's test key `1x00000000000000000000AA` for local runs |
 | `TURNSTILE_SECRET_KEY` | Secret | Turnstile token check in the function |
 | `RESEND_API_KEY` | Secret | Sends the request to the privacy inbox and the acknowledgement |
 | `PRIVACY_INBOX`, `PRIVACY_FROM` | Optional variables | Override `privacy@concordvoice.com` as recipient or sender |
