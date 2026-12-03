@@ -666,9 +666,9 @@ functions on our behalf:
 | Service Provider | Purpose | Privacy Policy |
 | --- | --- | --- |
 | **OVHcloud** | Server hosting for the Services in the United States | [us.ovhcloud.com/legal/privacy-policy](https://us.ovhcloud.com/legal/privacy-policy/) |
-| **Cloudflare** | Website delivery, network security, and object storage for end-to-end encrypted attachments and for profile and community images | [cloudflare.com/privacypolicy](https://www.cloudflare.com/privacypolicy/) |
+| **Cloudflare** | Website delivery, network security (including the bot check on our privacy request form), and object storage for end-to-end encrypted attachments and for profile and community images | [cloudflare.com/privacypolicy](https://www.cloudflare.com/privacypolicy/) |
 | **Stripe** | Payment processing for paid subscriptions (receives your payment details directly, plus your email address and an account reference from us) | [stripe.com/privacy](https://stripe.com/privacy) |
-| **Resend** | Transactional email delivery (account verification, password reset, security alerts) | [resend.com/legal/privacy-policy](https://resend.com/legal/privacy-policy) |
+| **Resend** | Transactional email delivery (account verification, password reset, security alerts), and delivery of requests sent through our privacy request form to our privacy team, with an acknowledgement to the requester | [resend.com/legal/privacy-policy](https://resend.com/legal/privacy-policy) |
 | **KLIPY** | GIF search and delivery through our privacy proxy. KLIPY receives your search terms from our servers, not from your device, so it does not receive your IP address. If you turn on GIF personalization, KLIPY also receives a pseudonymous identifier that we derive for that purpose | [KLIPY privacy policy](https://klipy.com/support/privacy-policy) |
 | **GitHub** | Hosts application downloads and updates (GitHub receives your IP address when the application checks for or downloads an update) and our feedback issue tracker | [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) |
 | **Google** | Single Sign-On, if you use Google to sign in | [policies.google.com/privacy](https://policies.google.com/privacy) |
