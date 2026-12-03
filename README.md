@@ -41,7 +41,8 @@ site and fold the public face into the same Git/CI discipline as the rest of Con
 
 ### Stack
 
-- **[Astro](https://astro.build)** — static site generator (no server, no runtime)
+- **[Astro](https://astro.build)** — static site generator (no server adapter)
+- **One Pages Function** — `functions/api/privacy-request.ts`, the backend of the `/privacy-request` form (logic in `src/lib/privacy-request.ts`)
 - **[Tailwind CSS v4](https://tailwindcss.com)** — utility styling + bespoke design tokens
 - **Cloudflare Pages** — edge hosting (free tier; unlimited bandwidth)
 
@@ -63,6 +64,18 @@ npm run preview    # serve the build locally
 
 Pushes to `main` build and deploy automatically (Cloudflare Pages Git integration; build
 command `npm run build`, output directory `dist`). Pull requests get their own preview URL.
+
+The privacy request form needs these settings on the Pages project. Keep the secrets in
+Infisical and sync them; do not set them by hand:
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `PUBLIC_TURNSTILE_SITE_KEY` | Build variable | Public Turnstile widget key rendered into the page |
+| `TURNSTILE_SECRET_KEY` | Secret | Turnstile token check in the function |
+| `RESEND_API_KEY` | Secret | Sends the request to the privacy inbox and the acknowledgement |
+| `PRIVACY_INBOX`, `PRIVACY_FROM` | Optional variables | Override `privacy@concordvoice.com` as recipient or sender |
+
+Without the two secrets the endpoint answers 503 and sends nothing.
 
 Manual deploy (fallback):
 
