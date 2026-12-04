@@ -8,7 +8,7 @@ readingTime: 12
 slug: "founders-pricing"
 ---
 
-> **Update: November 1, 2026**
+> **Update: November 1, 2026 (grace wording revised December 4, 2026)**
 >
 > Founders signup is open until **July 1, 2027**. Once you obtain a founders subscription, that price is locked forever while your subscription remains active and your account stays in good standing. The signup deadline does not end an existing founders price lock.
 >
