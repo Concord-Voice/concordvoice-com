@@ -8,8 +8,8 @@ export const foundersOffer = {
 
 export const foundersTerms = {
   priceLock: 'Once you obtain a founders subscription, that price is locked forever while your subscription remains active and your account stays in good standing.',
-  grace: `If a payment fails, you have a ${foundersOffer.failedPaymentGraceDays}-day grace period to resolve it and keep your price lock.`,
-  ends: 'Your price lock ends if you cancel, a failed payment remains unresolved after the grace period, or your account is deleted or banned.',
+  grace: `If a payment fails, you have a grace period of at least ${foundersOffer.failedPaymentGraceDays} days to resolve it and keep your price lock.`,
+  ends: 'Your price lock ends if you cancel, a failed payment remains unresolved after the grace period, or your account is deleted.',
 };
 
 export const cents = (amount: number) => Math.round(amount * 100);
