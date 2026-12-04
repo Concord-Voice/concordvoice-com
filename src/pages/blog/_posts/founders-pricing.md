@@ -12,7 +12,7 @@ slug: "founders-pricing"
 >
 > Founders signup is open until **July 1, 2027**. Once you obtain a founders subscription, that price is locked forever while your subscription remains active and your account stays in good standing. The signup deadline does not end an existing founders price lock.
 >
-> If a payment fails, you have a **grace period of at least 28 days** to resolve it and keep your price lock. Your price lock ends if you cancel, a failed payment remains unresolved after the grace period, or your account is deleted.
+> If a payment fails, you have a **grace period of at least 28 days** to resolve it and keep your price lock. Your price lock ends if you cancel, a failed payment remains unresolved after the grace period, or your account is deleted or banned.
 >
 > This update replaces the signup-window and payment-grace statements in the original September 21 post below, which we have preserved as published. See [personal pricing](/pricing/) and [groups and communities pricing](/teams/) for current plan availability and prices.
 

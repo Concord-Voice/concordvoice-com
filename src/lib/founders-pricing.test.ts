@@ -8,8 +8,7 @@ test('founders terms preserve the signup deadline and 28-day payment recovery pr
   assert.match(foundersTerms.grace, /grace period of at least 28 days to resolve it and keep your price lock/);
   assert.match(foundersTerms.ends, /failed payment remains unresolved after the grace period/);
   assert.match(foundersTerms.ends, /cancel/);
-  assert.match(foundersTerms.ends, /account is deleted\.$/);
-  assert.doesNotMatch(foundersTerms.ends, /banned/);
+  assert.match(foundersTerms.ends, /deleted or banned/);
 });
 
 test('founders prices use the same whole-cent rounding as the billing catalog', () => {
