@@ -5,7 +5,7 @@ import { cents, foundersOffer, foundersPrice, foundersTerms, money, selectedPric
 test('founders terms preserve the signup deadline and 28-day payment recovery protection', () => {
   assert.equal(foundersOffer.signupDeadline, 'July 1, 2027');
   assert.match(foundersTerms.priceLock, /price is locked forever/);
-  assert.match(foundersTerms.grace, /28-day grace period to resolve it and keep your price lock/);
+  assert.match(foundersTerms.grace, /grace period of at least 28 days to resolve it and keep your price lock/);
   assert.match(foundersTerms.ends, /failed payment remains unresolved after the grace period/);
   assert.match(foundersTerms.ends, /cancel/);
   assert.match(foundersTerms.ends, /deleted or banned/);
