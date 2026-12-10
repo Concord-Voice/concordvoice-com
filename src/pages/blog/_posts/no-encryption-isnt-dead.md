@@ -21,13 +21,13 @@ And capping it all off, the CEO of Cloudflare posting four words on X: "Do not i
 
 No, no, nope, no. We're not doing this.
 
-This month's devlog is all about how encryption actually works, what actually happened, and what we're doing about it at Concord. Hope you're ready for some math.
+This month's devlog is all about how encryption actually works, what actually happened, and what we're doing about it at Concord Voice. Hope you're ready for some math.
 
 ## The Bottom Line Up Front
 
 Let's get the important part out of the way first, because I know half of you are going to stop reading after two paragraphs (I see you in the analytics, I see all of you).
 
-**Your encryption is fine today.** Your bank is fine. Your Concord messages are fine. Nobody broke AES. Nobody broke RSA. Not publicly, anyway. Two AI labs *did* confirm on December 5th that their models found weaknesses in some of the cryptography that protects the internet, and in the same breath said those weaknesses "aren't an immediate threat to the public." And nobody, and I cannot stress this enough, solved P versus NP.
+**Your encryption is fine today.** Your bank is fine. Your Concord Voice messages are fine. Nobody broke AES. Nobody broke RSA. Not publicly, anyway. Two AI labs *did* confirm on December 5th that their models found weaknesses in some of the cryptography that protects the internet, and in the same breath said those weaknesses "aren't an immediate threat to the public." And nobody, and I cannot stress this enough, solved P versus NP.
 
 But Mark, the NSA literally said "immediately"?
 
@@ -62,7 +62,7 @@ You use it hundreds of times a day without knowing:
 
 - **The lock icon in your browser** - that's TLS, encrypting traffic between you and the website.
 - **Your phone's storage** - encrypted at rest, which is why a stolen phone isn't automatically a stolen life.
-- **Your messages** - in Concord, your channel messages, attachments, and voice and video frames are end-to-end encrypted, meaning our servers move the ciphertext around but can't read it.
+- **Your messages** - in Concord Voice, your channel messages, attachments, and voice and video frames are end-to-end encrypted, meaning our servers move the ciphertext around but can't read it.
 - **Software updates** - not encryption exactly, but its cousin, digital signatures. That's how your computer knows an update actually came from us and not from some guy named Kevin on a compromised Wi-Fi network.
 
 There's one rule from the 1880s that still governs all of this, and it's my favorite rule in the whole field. A Dutch cryptographer named Auguste Kerckhoffs argued that a cryptosystem should stay secure even if the enemy knows everything about it except the key. Claude Shannon, the father of information theory, put it even more bluntly in 1949: assume "the enemy knows the system being used." People shorten that to "the enemy knows the system."
@@ -310,7 +310,7 @@ Now, the order we're doing it in, because it isn't the order you'd guess.
 - **Every client, not just one** - Desktop, iOS, and Android all have to speak the new format before it becomes the default. A conversation stays on the legacy path until everyone in it can upgrade.
 - **Trust the update itself** - we're planning how you'll verify that the update delivering all this new crypto really came from us, which, yes, is a signature problem, which is also a post-quantum problem. It's turtles all the way down. And full honesty: today our Linux updater checks a signature made with Ed25519, an elliptic-curve scheme. It's fast and well respected, it's not on the NSA's approved list, and like every elliptic curve, Shor's algorithm eats it for lunch. So the update path is on the migration plan too.
 
-And because Concord's code is public, source-available, you can go read all of it. The inventory, the plan, the tradeoffs, and the research we're basing it on. Kerckhoffs would be proud. The enemy knows the system, and so do you.
+And because Concord Voice's code is public, source-available, you can go read all of it. The inventory, the plan, the tradeoffs, and the research we're basing it on. Kerckhoffs would be proud. The enemy knows the system, and so do you.
 
 So the next time a headline tells you encryption is dead, do me a favor: ask which algorithm, at what cost, on what hardware, and who said so. Nine times out of ten, the answer falls apart by the second question.
 
