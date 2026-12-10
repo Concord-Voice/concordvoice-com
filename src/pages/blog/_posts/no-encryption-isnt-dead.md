@@ -27,7 +27,7 @@ This month's devlog is all about how encryption actually works, what actually ha
 
 Let's get the important part out of the way first, because I know half of you are going to stop reading after two paragraphs (I see you in the analytics, I see all of you).
 
-**Your encryption is fine today.** Your bank is fine. Your Concord Voice messages are fine. Nobody broke AES. Nobody broke RSA. Not publicly, anyway. Two AI labs *did* confirm on December 5th that their models found weaknesses in some of the cryptography that protects the internet, and in the same breath said those weaknesses "aren't an immediate threat to the public." And nobody, and I cannot stress this enough, solved P versus NP.
+**Your encryption is fine today.** Your bank is fine. Your Concord Voice messages are fine (the quantum-proofing is still ahead of us, and we'll get to that). Nobody broke AES. Nobody broke RSA. Not publicly, anyway. Two AI labs *did* confirm on December 5th that their models found weaknesses in some of the cryptography that protects the internet, and in the same breath said those weaknesses "aren't an immediate threat to the public." And nobody, and I cannot stress this enough, solved P versus NP.
 
 But Mark, the NSA literally said "immediately"?
 
@@ -62,7 +62,7 @@ You use it hundreds of times a day without knowing:
 
 - **The lock icon in your browser** - that's TLS, encrypting traffic between you and the website.
 - **Your phone's storage** - encrypted at rest, which is why a stolen phone isn't automatically a stolen life.
-- **Your messages** - in Concord Voice, your channel messages, attachments, and voice and video frames are end-to-end encrypted, meaning our servers move the ciphertext around but can't read it.
+- **Your messages** - in Concord Voice, your channel messages, attachments, and voice and video frames are end-to-end encrypted, meaning our servers move the ciphertext around but can't read it. That holds for a database copy, a backup, or an honest operator. An operator who tampers with the running server is a harder problem, and our [threat model](https://github.com/Concord-Voice/Self-Hosted/blob/main/docs/threat-model.md) spells out exactly where today's protection stops.
 - **Software updates** - not encryption exactly, but its cousin, digital signatures. That's how your computer knows an update actually came from us and not from some guy named Kevin on a compromised Wi-Fi network.
 
 There's one rule from the 1880s that still governs all of this, and it's my favorite rule in the whole field. A Dutch cryptographer named Auguste Kerckhoffs argued that a cryptosystem should stay secure even if the enemy knows everything about it except the key. Claude Shannon, the father of information theory, put it even more bluntly in 1949: assume "the enemy knows the system being used." People shorten that to "the enemy knows the system."
@@ -295,12 +295,12 @@ For a yardstick, look at the NSA's own list. CNSA 2.0, the algorithm suite for N
 
 Now, the order we're doing it in, because it isn't the order you'd guess.
 
-**First, the wire.** Every message, call, and file you send already travels inside two layers: our end-to-end encryption on the inside, and TLS (the lock icon from earlier) wrapped around it on the way to our servers. Remember harvest now, decrypt later? That attack starts by recording traffic *off the wire*. If the TLS handshake around that traffic is post-quantum, a recording made today stays useless even after a big quantum computer shows up, and the end-to-end layer inside gets a second wall in front of it. It's also the faster win: the TLS libraries already ship the post-quantum math, so most of the work is upgrading servers and turning it on, not inventing anything. So this part is getting expedited:
+**First, the wire.** Every message and file you send already travels inside two layers: our end-to-end encryption on the inside, and TLS (the lock icon from earlier) wrapped around it on the way to our servers. Remember harvest now, decrypt later? That attack starts by recording traffic *off the wire*. If the TLS handshake around that traffic is post-quantum, a recording made today stays useless even after a big quantum computer shows up, and the end-to-end layer inside gets a second wall in front of it. It's also the faster win: the TLS libraries already ship the post-quantum math, so most of the work is upgrading servers and turning it on, not inventing anything. (Live calls take a different road, which I'll get to in a second.) So this part is getting expedited:
 
 - **TLS 1.3 everywhere** - the connections between your apps and our servers, including the relay that carries your voice when a direct connection can't be made, move to TLS 1.3 and nothing older.
 - **Post-quantum key exchange** - those connections negotiate a hybrid called X25519MLKEM768: a classical X25519 key exchange and an ML-KEM-768 one, combined, so the connection holds as long as either one does. Modern browsers and Chromium-based apps already offer it. Our job is making sure every server on our side answers it.
 - **Self-hosters too** - the self-hosted install will check whether your server can speak post-quantum TLS, and walk you through getting there if it can't.
-- **Voice and video come next** - live media rides a cousin of TLS called DTLS, and the post-quantum version of it (DTLS 1.3) isn't supported yet by the media server library we build on. When it is, that layer follows. The audio and video frames inside are already end-to-end encrypted with AES-256 either way.
+- **Voice and video come next** - live media rides a cousin of TLS called DTLS. Making it post-quantum takes DTLS 1.3 *and* a post-quantum key exchange that both ends actually negotiate, and the media server library we build on doesn't support DTLS 1.3 yet. When it does, that layer follows. The audio and video frames inside are already end-to-end encrypted with AES-256 either way.
 
 **Then, the end-to-end layer.** It matters, especially for messages sitting encrypted on our servers. But the realistic threat there is a quantum computer big enough to run Shor's, and nobody has one. (We certainly aren't getting one. We asked. The budget laughed.) So we're taking this part deliberately instead of fast, because it sits on top of a much larger overhaul of our security architecture that has to land first, and that work is long, careful, and not something we're going to rush. When it's our turn, here's the plan:
 
