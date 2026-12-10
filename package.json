@@ -20,6 +20,7 @@
     "sharp": "^0.35.3",
     "tailwindcss": "^4.3.2"
   },
+  "//overrides": "svgo 4.1.0 declares css-select ^6 and css-what ^7; css-what below 8.1.0 is affected by GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4 and GHSA-9j36-46c5-8qff. The override is scoped to svgo, its only consumer. svgo uses selectAll, selectOne and is from css-select and parse and isTraversal from css-what, all present in the new majors. Remove it once svgo declares css-what >=8.1.0.",
   "overrides": {
     "svgo": {
       "css-select": "^7.0.0",
