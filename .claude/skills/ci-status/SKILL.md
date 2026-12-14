@@ -17,10 +17,10 @@ allowed-tools:
 # CI Status
 
 <PRIMITIVE-AVAILABILITY>
-This file is mirrored into `.codex/skills/` and `.github/skills/` and is read by harnesses that
-do not all expose the same tools — and the mirrors are **not** byte-identical, since the
-generator applies mechanical substitutions. So the sentences here avoid naming the owning
-vendor, and the waiting mechanism needs a stated fallback.
+This file may be mirrored into other harnesses' skill directories (e.g. `.codex/skills/`,
+`.github/skills/`) and read by harnesses that do not all expose the same tools — and mirrors
+need not be byte-identical, since a generator may apply mechanical substitutions. So the
+sentences here avoid naming the owning vendor, and the waiting mechanism needs a stated fallback.
 
 **The wait below uses a backgrounded shell command plus the harness re-invoking the session when
 it exits.** Where your harness provides no background session, fall back in this order: any
@@ -91,7 +91,7 @@ checks and report the real state, never the exit code.
 `gh pr checks --json bucket` sorts every check into exactly five values — `pass`, `fail`,
 `pending`, `skipping`, `cancel` — and **only `cancel` is the ambiguous one**. A conditionally
 or path-gated skipped job reports success and does not block a merge even when required, and
-this repo path-skips several deliberately, so `skipping` belongs on the **green** path
+many repos path-skip several deliberately, so `skipping` belongs on the **green** path
 alongside `pass` — which is exactly how `/dev-lifecycle`'s own detection computes it
 (`all(. == "pass" or . == "skipping")`). Do not route it for remediation; doing so would block
 every PR with conditional jobs. `cancel` is the one that is neither green nor red: it stays on
@@ -164,9 +164,8 @@ fi
 # Takes the PR as an explicit argument: inside a function `$0` is the FUNCTION NAME, not this
 # skill's `$0` PR placeholder, so reading `$0` here would query a PR called "probe_checks".
 probe_checks() {  # $1 = PR number; echoes a count, or returns 2
-  ERRF="${TMPDIR:-/tmp}/ci-status-$$.err"
-  v=$(gh pr checks "$1" --json name --jq 'length' 2>"$ERRF")
-  e=$(cat "$ERRF" 2>/dev/null); rm -f "$ERRF"
+  # stderr merged into the capture: no temp file (a predictable /tmp name is a symlink hazard)
+  v=$(gh pr checks "$1" --json name --jq 'length' 2>&1); e="$v"
   case "$v" in
     ''|*[!0-9]*)
       case "$e" in
@@ -227,9 +226,8 @@ If yes:
 # `probe_checks: command not found` and exited 2 before `gh pr ready`, breaking the green-to-ready
 # transition this skill exists to perform. Repeated here deliberately; keep the two in step.
 probe_checks() {  # $1 = PR number; echoes a count, or returns 2
-  ERRF="${TMPDIR:-/tmp}/ci-status-$$.err"
-  v=$(gh pr checks "$1" --json name --jq 'length' 2>"$ERRF")
-  e=$(cat "$ERRF" 2>/dev/null); rm -f "$ERRF"
+  # stderr merged into the capture: no temp file (a predictable /tmp name is a symlink hazard)
+  v=$(gh pr checks "$1" --json name --jq 'length' 2>&1); e="$v"
   case "$v" in
     ''|*[!0-9]*)
       case "$e" in
@@ -317,4 +315,4 @@ gh pr checks $0 --json name,link,bucket --jq '.[] | select(.bucket == "fail" or 
 
 ## Why This Skill Exists
 
-After pushing a PR, the developer currently runs `gh pr checks` manually, parses the output, and figures out what failed. This skill does that in one command with actionable remediation suggestions. It also handles the "all green → mark ready" transition from CI monitoring to review-ready (#585).
+After pushing a PR, the developer currently runs `gh pr checks` manually, parses the output, and figures out what failed. This skill does that in one command with actionable remediation suggestions. It also handles the "all green → mark ready" transition from CI monitoring to review-ready, which is what triggers the review bots (e.g. Copilot) that wait for a ready PR.

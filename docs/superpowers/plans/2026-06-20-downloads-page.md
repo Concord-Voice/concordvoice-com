@@ -127,7 +127,7 @@ Create `src/data/downloads.ts`:
 //
 // Per-release update: bump VERSION + RELEASE_TAG below. Asset filenames are derived
 // from VERSION + arch, so nothing else changes unless the mirror alters the naming
-// scheme. Binaries are mirrored from the private Concord-Voice-Alpha repo to the PUBLIC
+// scheme. Binaries are mirrored from the private app repository to the PUBLIC
 // Concord-Voice/Concord-Voice repo, whose release assets download anonymously.
 
 export const VERSION = '0.2.0';

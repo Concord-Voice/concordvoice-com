@@ -116,7 +116,7 @@ The full copyright and permission notice is in `LICENSE.upstream` beside this fi
 
 ### First use in a new repository
 
-This is Concord Voice policy, not a term of the upstream license.
+This is repository policy, not a term of the upstream license.
 
 `LICENSE.upstream` travels with the skill directory, so a repository that receives the skill by sync already carries the required notice and owes nothing further to hold a copy.
 
@@ -124,6 +124,6 @@ The separate obligation is an entry in that repository's own NOTICE file, and it
 
 The kit is vendored source, not a managed package, so it never appears in a regenerated dependency listing. Add the entry by hand.
 
-Concord-Voice-Alpha has used the skill and carries its entry under "Build-Time and Development Dependencies" in `NOTICE.md`.
+A repository that has invoked the skill carries its entry under a heading such as "Build-Time and Development Dependencies" in `NOTICE.md`.
 
 The author's own cross-model measurement reported the STE skill cutting the linter score by 74% on Claude Sonnet and 50% on gpt-5.5 against an unguided baseline. It was the best of the four conditions on Claude Sonnet. On gpt-5.5 it did not lead: Orwell's six rules scored 1.69 against STE's 1.76, which is why the author's own summary claims only "best or tied-best". Every writing system tested beat the unguided baseline; a banned-words list was the weakest. Those numbers are the author's, measured with this linter, and are not independently reproduced here.

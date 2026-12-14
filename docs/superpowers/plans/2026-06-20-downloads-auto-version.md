@@ -402,7 +402,7 @@ with `{ "name": "release-rebuild", "branch": "main" }` → returns the hook URL.
 
 The hook URL is a secret (anyone with it can trigger a build). Store it, do not commit it.
 
-## Repo wiring (Concord-Voice-Alpha)
+## Repo wiring (private app repository)
 
 1. Add the hook URL as a repo secret: `CF_PAGES_DEPLOY_HOOK`.
 2. In the **mirror-sync** workflow (the one that mirrors a desktop release to the public

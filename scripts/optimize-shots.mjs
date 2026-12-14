@@ -1,12 +1,11 @@
 // One-off image pipeline for the marketing-site concept pages.
 //
 // The client's product screenshots live in a SEPARATE repo
-// (Concord-Voice-Alpha/branding) which a Cloudflare build can't reach, and this
+// (the private app repository's branding/ folder) which a Cloudflare build can't reach, and this
 // site has no astro:assets configured. So we copy the few shots we need and emit
 // optimized AVIF + WebP responsive widths into public/brand/shots/, committed here.
 //
-// Run:  node scripts/optimize-shots.mjs
-// Override source root:  SHOTS_SRC=/path/to/branding/Concord-Voice node scripts/optimize-shots.mjs
+// Run:  SHOTS_SRC=/path/to/branding/Concord-Voice node scripts/optimize-shots.mjs
 //
 // The four `server-*` theme shots are emitted at IDENTICAL dimensions so the
 // concept pages can cross-fade between them with zero layout jump.
@@ -17,11 +16,12 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-// Default assumes the normal checkout layout (concordvoice-com sibling of
-// Concord-Voice-Alpha). In a git worktree the path differs — pass SHOTS_SRC.
-const SRC =
-  process.env.SHOTS_SRC ||
-  resolve(HERE, '../../Concord-Voice-Alpha/branding/Concord-Voice');
+// The source folder is in another repository, so there is no default: pass SHOTS_SRC.
+const SRC = process.env.SHOTS_SRC;
+if (!SRC) {
+  console.error('Set SHOTS_SRC to the branding/Concord-Voice folder of the app repository.');
+  process.exit(1);
+}
 const OUT = resolve(HERE, '../public/brand/shots');
 
 // friendly name -> source file (relative to SRC)

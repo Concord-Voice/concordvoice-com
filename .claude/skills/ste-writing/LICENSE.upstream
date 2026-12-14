@@ -7,10 +7,11 @@ The upstream repository is MIT licensed. Its reserved-rights carve-out applies
 only to `app/(website)/blog` and `public/`; the vendored kit lives under
 `videos/` and is therefore covered by the MIT terms reproduced below.
 
-Concord Voice's local modifications to these files are documented in the files
-themselves and are likewise released under the terms below.
+Local modifications to these files are documented in the files themselves and are
+likewise released under the MIT terms reproduced below, whatever license the
+repository that carries a copy uses for its own code.
 
-Concord Voice's own attribution policy for this kit is repository policy, not a
+This repository's own attribution policy for this kit is repository policy, not a
 term of the license below. It is in SKILL.md, under "Attribution".
 
 ---
