@@ -18,7 +18,7 @@ still listing every platform/arch/format.
   **client-side**.
 - The site makes **zero third-party requests** ("zero cookies, nothing tracked"). The
   downloads page must preserve this — **no `api.github.com` calls at runtime**.
-- The v0.2.0 binaries are built in the **private** `Concord-Voice-Alpha` repo
+- The v0.2.0 binaries are built in the **private** app repository
   (tag `desktop-v0.2.0`). Anonymous downloads from a private repo **404**.
 - **Decided:** a release mirror copies each cut from the private repo to the **public**
   `Concord-Voice/Concord-Voice` repo, **asset names unchanged**. The page links to:

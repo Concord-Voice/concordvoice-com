@@ -1,3 +1,11 @@
+## This repository
+
+- **What it is:** The public marketing site, www.concordvoice.com: Astro, deployed to Cloudflare (`wrangler.toml`, `functions/`).
+- **Visibility:** Public. Never name internal hosts, private repositories or their contents, or another comms product, in code, docs, commits, PR text or review comments.
+- **Checks before a PR:** `npm ci`, `npm run build`, `npm test`.
+- Draft pages under `src/pages/drafts/` are stripped from the production build. Only the seven files already tracked there (the enterprise page and six blog posts) belong in git. `.gitignore` lets every file under `drafts/blog/` through, so check `git status` and never commit any other draft.
+- `.claude/brand-voice-guidelines.md` is a local link to private tooling. Never commit it.
+
 <!-- concord-tooling:begin -->
 ## Concord tooling
 

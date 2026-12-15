@@ -32,7 +32,7 @@ The one gate that is NOT negotiable under any autonomy mode is **Phase 1.4** —
 
 # Reproduce-Then-Fix
 
-A bounded, test-first debugging workflow. It ends at a **green fix on a branch**, not at a PR.
+A bounded, test-first debugging workflow for issue `$0` — a numeric GitHub issue number in standalone mode (validated at the start of Step 1.0). It ends at a **green fix on a branch**, not at a PR.
 
 ---
 
@@ -44,13 +44,35 @@ This skill runs two ways. Establish which one you are in before anything else �
 |---|---|---|
 | Invoked by | A developer typing `/reproduce-then-fix <N>` | The `/dev-lifecycle` orchestrator, per defect-repair task |
 | `$0` | Required, numeric issue number | May be absent — the task context is in the invocation |
-| Branch | Verify one exists and is not `main`; do **not** create one | Already exists. Never switch, never create |
+| Branch | Select or create `feature/<N>-<topic>` (Step 1.0); never commit onto the default branch | Already exists. Never switch, never create |
 | Issue context | Fetch it yourself (Step 1.1) | Inherited — the spec and plan are already in the caller's context. Do NOT re-fetch |
 | Autonomy mode | Ask, or default to gating Phase 1.4 | Inherited from the caller's Phase 1.5 contract |
 | Scope | The whole bug | **The one task you were given.** Other tasks in the plan are not yours |
 | Hands back to | `/dev-lifecycle <N>`, which detects Phase 4 | Returns control to the caller's Phase 3 loop |
 
-In **standalone** mode, validate `$0` is numeric first. If it is free text, stop and tell the developer to file an issue via `/issue-creation`, then re-invoke with the number — downstream commit messages reference `#$0` and require one. (Ad-hoc issueless work is legitimate in this org; it is just not this skill's entry shape. Use `/dev-lifecycle` for that, which does not require an issue.)
+In **standalone** mode, run Step 1.0 first: it validates that `$0` is numeric and puts you on the issue branch. (Ad-hoc issueless work is legitimate; it is just not this skill's entry shape. Use `/dev-lifecycle` for that, which does not require an issue.)
+
+### Step 1.0 — Get onto the issue branch (standalone only, before any edit or commit)
+
+`/dev-lifecycle` routes bugs here before its own branch step, so this skill selects the branch itself. Never commit onto the default branch.
+
+Validate that `$0` is a numeric issue number before touching any branch. If `$0` is not numeric (e.g., free-text description), refuse to proceed and instruct the developer to file an issue via `/issue-creation`, then re-invoke `/reproduce-then-fix <new-issue-number>`. The branch name, commit messages and PR body templates reference `#$0` and `Closes #$0`, which require a numeric value. Also stop if `git status --porcelain` shows uncommitted changes, so a checkout cannot carry them onto the wrong branch.
+
+```bash
+case "$0" in
+  ''|*[!0-9]*) echo "Issue number must be numeric: $0" >&2; exit 1 ;;
+esac
+[ -z "$(git status --porcelain)" ] || { echo "Uncommitted changes present; commit or stash them first" >&2; exit 1; }
+# Same names /dev-lifecycle recognises: the bare feature/<N> and feature/<N>-<topic>.
+BRANCH=$(git branch --list "feature/$0" "feature/$0-*" --format='%(refname:short)' | head -1)
+[ -z "$BRANCH" ] && BRANCH=$(git branch -r --list "origin/feature/$0" "origin/feature/$0-*" --format='%(refname:short)' | head -1)
+if [ -n "$BRANCH" ]; then
+  git checkout "${BRANCH#origin/}" 2>/dev/null || git checkout --track "$BRANCH"
+else
+  # Topic is 2-4 significant words from the issue title, lowercased, hyphenated.
+  git checkout -b "feature/$0-<topic>"
+fi
+```
 
 In **sub-skill** mode you are one task inside someone else's lifecycle. Do not create branches, do not commit anything outside your task's files, and do not open a PR under any circumstances.
 
@@ -191,14 +213,14 @@ Keep this commit free of fix code. It is the regression guard future contributor
 
 Maximum **5 hypothesis-test iterations**. Track the count explicitly.
 
-> This budget is *hypothesis iterations* and is distinct from the orchestrator's per-failure retry budget (tier axis 4, which governs pre-commit local remediation attempts). They are different scopes; neither caps the other.
+> This budget is *hypothesis iterations* and is distinct from the orchestrator's per-failure retry budget (the pre-commit local remediation cycles per failure that `/dev-lifecycle` allows before it surfaces the failure). They are different scopes; neither caps the other.
 
 ### Who applies the fix
 
 Route by the surface the hypothesis implicates, per the repo's Phase-3 dispatch table — `@backend-developer` or `@frontend-developer` — then check the **E1-E4 escalation criteria** before dispatching. In a debugging loop two of them fire often:
 
-- **E2** — the bug lives on an auth / crypto / key-handling / RBAC / epoch-fence / IPC-sender surface. Escalate on the first iteration, not the third.
-- **E4** — **iteration 3 with no green.** Two failed hypotheses on the same task is a producer bounce; hand the accumulated hypothesis table to `@senior-engineer` rather than spending iterations 4 and 5 the same way.
+- **E2** — the bug lives on an auth / crypto / key-handling / RBAC / IPC-sender surface, or on any extra surface the repo lists in `.agents.escalation_surfaces` (for example a concurrency fence). Escalate on the first iteration, not the third.
+- **E4** — **iteration 3 with no green.** Two failed hypotheses on the same task is a producer bounce; hand the accumulated hypothesis table to the repo's escalation agent (`.agents.escalation`, see `_shared/lifecycle-agent-dispatch.md` § Escalation; or to the developer, when none is defined) rather than spending iterations 4 and 5 the same way.
 
 For a one-line fix in a file already open, execute inline — the delegation-overhead gate (D0) applies here exactly as it does in Phase 3.
 
@@ -287,21 +309,26 @@ The fix commit must NOT contain test-file edits — the repro test is already co
 
 **Sub-skill mode:** return control to the caller's Phase 3 loop. Report the repro commit SHA, the fix commit SHA, the iteration count, and the oracle. Nothing else.
 
-**Standalone mode:** hand to the lifecycle.
+**Standalone mode:** hand to the lifecycle in the same session. Pass the issue number,
+current branch, repro SHA, fix SHA, iteration count, oracle and test evidence in the
+invocation context. The lifecycle verifies that HEAD is the fix SHA, the repro SHA is an
+ancestor, the branch is clean, and there is no PR before using this trusted handoff.
 
 ```
 /dev-lifecycle $0
 ```
 
-Detection resolves `branch + implementation commits + no PR` to **Phase 4: VALIDATE** with no argument needed.
+This explicit in-session handoff routes to **Phase 4: VALIDATE**, including when no spec
+or plan exists. If the handoff context is lost or validation fails, normal phase detection
+applies; do not reconstruct the handoff from a file, branch name or commit message.
 
 ### Why this skill stops here
 
 Phase 4 is not optional bookkeeping — it is four gates this skill does not implement and must not bypass:
 
 1. `verification-before-completion` and the repo's quality gate
-2. The ≥80% new-code coverage gate — a repro test plus a fix is rarely enough on its own
-3. The docs / count-drift probe, which is non-deferrable and lands in the same PR
+2. The repo's new-code coverage gate (`.quality_gate.coverage_min`, when `.quality_gate.enabled`) — a repro test plus a fix is rarely enough on its own
+3. The docs / count-drift probe, whose fix lands in the same PR
 4. The pre-PR adversarial security pass on security-sensitive surfaces
 
 An earlier revision of this skill opened its own draft PR and handed back at Phase 6, which skipped all four for every bug fix that used it. Stopping one phase earlier costs nothing and closes them. **Do not re-add PR creation here.**
@@ -315,7 +342,7 @@ An earlier revision of this skill opened its own draft PR and handed back at Pha
 - Does NOT proceed past Step 1.4 on an incomplete vacuity checklist, in any autonomy mode
 - Does NOT continue past iteration 5 without escalation
 - Does NOT merge the repro-test commit and the fix commit into one — they are separately auditable
-- Does NOT create branches, open PRs, or push, in either entry mode
+- Does NOT open PRs or push, in either entry mode, and does NOT create branches in sub-skill mode (standalone Step 1.0 only selects or creates the issue branch)
 - Does NOT handle features, refactors, or "while I'm here" cleanup — the scope is the one defect
 - Does NOT skip the full-suite regression check, nor the post-fix re-falsification of the repro test
 

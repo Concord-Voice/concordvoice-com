@@ -112,7 +112,7 @@ auto-follow. (Astro/Vite resolves a JSON import at build; `resolveJsonModule` is
 
 ### 5. Deploy Hook handoff (deliverable, not code in this repo)
 
-A self-contained message for the DMG chat to add to `Concord-Voice-Alpha`:
+A self-contained message for the DMG chat to add to the private app repository:
 - Create a Cloudflare **Pages Deploy Hook** for the `concordvoice-preview` project (dashboard:
   Workers & Pages → the project → Settings → Builds & deployments → Deploy hooks; or
   `POST /accounts/{account_id}/pages/projects/{project}/deployment_hooks`). Store the
@@ -156,7 +156,7 @@ The page's existing macOS `.zip`-alternate already covers any residual mirror-la
 ## Out of scope
 
 - Creating the Cloudflare Deploy Hook (user action; produces a secret URL).
-- The `Concord-Voice-Alpha` mirror-sync workflow edit (delivered as a handoff message).
+- The private app repository's mirror-sync workflow edit (delivered as a handoff message).
 - Showing a changelog / multiple versions on the page.
 
 ## Per-release maintenance (after this lands)
