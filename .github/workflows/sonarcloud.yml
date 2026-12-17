@@ -85,6 +85,10 @@ jobs:
             --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \
             "src/**/*.test.ts" "scripts/**/*.test.ts"
           sed -i "s|^SF:$GITHUB_WORKSPACE/|SF:|" coverage/lcov.info
+      # CI never built the site before; a broken build now fails Coverage and
+      # so blocks the dispatched scan and its required check.
+      - name: Build the site
+        run: npm run build
       - name: Test the protected SonarCloud bridge
         run: |
           set -euo pipefail
@@ -141,7 +145,7 @@ jobs:
                 echo "::error::Protected SonarCloud run ID did not match the dispatch receipt."
                 exit 1
               fi
-              gh run watch "$child" --exit-status --interval 20
+              gh run watch "$child" --exit-status --interval 5
               exit
             fi
             if [[ "$registered" != *"HTTP 404"* ]] || (( registration_attempt == 10 )); then
@@ -155,6 +159,7 @@ jobs:
     name: Reject non-main dispatch
     if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 1
     permissions: {}
     steps:
       - name: Reject non-main protected dispatch

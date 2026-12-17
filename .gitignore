@@ -37,3 +37,4 @@ src/pages/drafts/blog/_HANDOFF.md
 
 # os
 .DS_Store
+__pycache__/
