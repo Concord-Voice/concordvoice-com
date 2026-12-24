@@ -1,14 +1,14 @@
 # Mobile Verification Terms
 
-> **DRAFT. Not final.** This document has no effective date and is not in use.
-> It does not apply to anyone. The final version will be published with an
-> effective date before it takes effect.
-
 **Program:** Concord Voice Verification Codes
 
-**Effective Date:** None (draft)
+**Effective Date:** December 24, 2026
 
-**Version:** Draft
+**Last Updated:** December 24, 2026
+
+**Version:** 1.0
+
+---
 
 These Mobile Verification Terms apply to one-time verification codes that
 Concord Voice LLC ("Concord Voice", "we", "us") sends to your phone number
