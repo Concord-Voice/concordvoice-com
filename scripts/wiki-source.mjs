@@ -52,7 +52,8 @@ async function git(args, options = {}) {
       maxBuffer: MAX_WIKI_TOTAL_BYTES * 2,
     });
     return stdout;
-  } catch (error) {
+  } catch {
+    // Discard Git's output. A transport error can include local paths or proxy details.
     throw new Error('wiki Git command failed');
   }
 }

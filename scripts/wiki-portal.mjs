@@ -15,7 +15,7 @@ const decoder = new TextDecoder('utf-8', { fatal: true });
 function listPages(wiki, routes) {
   const source = 'https://github.com/Concord-Voice/' + wiki.name + '/wiki';
   const pages = [];
-  for (const file of [...wiki.files.keys()].sort()) {
+  for (const file of [...wiki.files.keys()].sort((a, b) => a.localeCompare(b, 'en'))) {
     if (!/\.md$/i.test(file) || /^_(Sidebar|Footer)\.md$/i.test(file)) continue;
     const name = file.slice(0, -3);
     if (/[/\\\p{Cc}]/u.test(name)) throw new Error('Unsupported wiki page path');
@@ -27,7 +27,7 @@ function listPages(wiki, routes) {
     routes.set(route, url);
     pages.push({
       file, slug, url, source: source + '/' + encodeURIComponent(name),
-      title: slug ? name.replace(/-‐-/g, ' — ').replaceAll('-', ' ') : wiki.name,
+      title: slug ? name.replaceAll('-‐-', ' — ').replaceAll('-', ' ') : wiki.name,
     });
   }
   if (!wiki.files.has('Home.md')) throw new Error('Missing Home.md for ' + wiki.name);

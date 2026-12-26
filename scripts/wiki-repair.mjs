@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
 import { appendFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
@@ -36,13 +37,15 @@ export function repairDecision(attempts, now, manual = false) {
   return attempts.length >= 2 ? 'failed' : 'request';
 }
 
+// This workflow runs on GitHub's Ubuntu image. Use the system packages
+// directly and keep the repository token out of the anonymous Git process.
 function readHeads() {
   return Object.fromEntries(products.map((name) => {
-    const output = execFileSync('git', [
+    const output = execFileSync('/usr/bin/git', [
       '-c', 'credential.helper=', 'ls-remote', '--exit-code',
       'https://github.com/Concord-Voice/' + name + '.wiki.git', 'HEAD',
     ], {
-      env: { PATH: process.env.PATH, HOME: '/var/empty', GIT_CONFIG_NOSYSTEM: '1',
+      env: { PATH: '/usr/bin:/bin', HOME: '/var/empty', GIT_CONFIG_NOSYSTEM: '1',
         GIT_CONFIG_GLOBAL: '/dev/null', GIT_TERMINAL_PROMPT: '0' },
       timeout: 20_000, encoding: 'utf8',
     });
@@ -52,8 +55,10 @@ function readHeads() {
 
 function previousAttempts(name) {
   const repo = 'Concord-Voice/concordvoice-com';
-  const raw = execFileSync('gh', ['api', '--paginate', '--slurp',
+  const gh = existsSync('/usr/bin/gh') ? '/usr/bin/gh' : '/usr/local/bin/gh';
+  const raw = execFileSync(gh, ['api', '--paginate', '--slurp',
     'repos/' + repo + '/actions/artifacts?per_page=100&name=' + name], {
+    env: { PATH: '/usr/bin:/bin', GH_TOKEN: process.env.GH_TOKEN, HOME: '/var/empty' },
     timeout: 15_000, encoding: 'utf8',
   });
   return attemptDates(JSON.parse(raw), name, process.env.GITHUB_REPOSITORY_ID);

@@ -90,14 +90,18 @@
 .docs-search__list {
   display: grid;
   gap: 0.65rem;
+  max-height: min(55vh, 30rem);
+  overflow: auto;
+  overscroll-behavior: contain;
   margin: 0.8rem 0 0;
-  padding: 0;
+  padding: 5px;
   list-style: none;
 }
 .docs-search__list a {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 0.2rem 0.8rem;
+  overflow-wrap: anywhere;
   padding: 0.85rem 1rem;
   border: 1px solid color-mix(in oklab, var(--color-paper) 14%, transparent);
   border-radius: 0.75rem;
@@ -215,6 +219,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
+  overflow-wrap: anywhere;
   color: var(--color-mist);
   font-size: 0.94rem;
 }
@@ -308,10 +313,12 @@
   padding-bottom: 3rem;
 }
 .docs-article > h1 {
-  margin: 0 0 0.7rem;
+  margin: 0 0 0.4rem;
+  overflow-wrap: anywhere;
   font-family: Droidiga, var(--font-body);
-  font-size: clamp(2.35rem, 5vw, 3.5rem);
-  line-height: 1;
+  font-weight: 700;
+  font-size: clamp(2.15rem, 4vw, 2.78rem);
+  line-height: 1.1;
 }
 .docs-article__provenance {
   margin-bottom: 1.4rem;
@@ -334,13 +341,6 @@
 }
 .docs-article__body > :first-child {
   margin-top: 0;
-}
-.docs-article > h1 {
-  margin: 0 0 0.4rem;
-  font-size: clamp(2.15rem, 4vw, 2.78rem);
-  line-height: 1.1;
-  font-weight: 700;
-  overflow-wrap: anywhere;
 }
 .docs-article__body :is(h2, h3, h4) {
   scroll-margin-top: 1rem;
@@ -399,6 +399,8 @@
 }
 .docs-article__body pre {
   padding: 1rem;
+  overflow-wrap: normal;
+  white-space: pre;
   color: var(--color-paper);
 }
 .docs-article__body code {
@@ -441,6 +443,9 @@
 }
 .docs-product-index h2 {
   margin-top: 0;
+  margin-bottom: 0.9rem;
+  font-weight: 700;
+  font-size: 1.35rem;
 }
 .docs-product-index ul {
   columns: 2;
@@ -453,6 +458,9 @@
 .docs-product-index a {
   display: block;
   padding: 0.35rem 0;
+  text-decoration: underline;
+  text-decoration-color: var(--color-coral);
+  text-underline-offset: 3px;
 }
 .docs-missing {
   max-width: 44rem;
@@ -566,15 +574,6 @@
   outline: 2px solid var(--color-gold);
   outline-offset: 3px;
 }
-.docs-search__list {
-  max-height: min(55vh, 30rem);
-  overflow: auto;
-  overscroll-behavior: contain;
-  padding: 5px;
-}
-.docs-search__list a {
-  overflow-wrap: anywhere;
-}
 .docs-switcher summary {
   cursor: pointer;
 }
@@ -601,25 +600,11 @@
 .docs-sidebar__content strong a {
   font-weight: 600;
 }
-.docs-product-index h2 {
-  font-size: 1.35rem;
-  font-weight: 700;
-  margin-bottom: 0.9rem;
-}
-.docs-product-index a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: var(--color-coral);
-}
 .docs-article__body :is(h3, h4) {
   font-weight: 700;
 }
 .docs-article__body .table-wrap {
   margin: 1.2rem 0;
-}
-.docs-article__body pre {
-  white-space: pre;
-  overflow-wrap: normal;
 }
 .docs-page__topline:has(.docs-search__list) {
   align-items: start;
@@ -628,9 +613,6 @@
 .docs-sidebar,
 .docs-page__topline > * {
   min-width: 0;
-}
-.docs-breadcrumbs {
-  overflow-wrap: anywhere;
 }
 @media (max-width: 520px) {
   .docs-hub__hero h1 {

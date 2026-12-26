@@ -55,13 +55,13 @@ export function productUrl(product: DocsProduct): string {
 }
 
 export function pageUrl(product: DocsProduct, page: DocsPage): string {
-  return page.url || `${productUrl(product)}${page.slug ? `${page.slug}/` : ''}`;
+  return page.url || productUrl(product) + (page.slug ? page.slug + '/' : '');
 }
 
 export function sidebarForPage(product: DocsProduct, currentUrl: string): string {
   if (!product.sidebarHtml.trim()) return '';
-  const escapedUrl = currentUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const expression = new RegExp(`(<a\\b[^>]*\\bhref=(['"])${escapedUrl}\\2[^>]*)(>)`, 'g');
+  const escapedUrl = currentUrl.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
+  const expression = new RegExp(String.raw`(<a\b[^>]*\bhref=(['"])${escapedUrl}\2[^>]*)(>)`, 'g');
   return product.sidebarHtml.replace(expression, (_, opening: string, quote: string, closing: string) =>
     /\baria-current=/.test(opening)
       ? `${opening}${closing}`
