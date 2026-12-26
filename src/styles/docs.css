@@ -397,6 +397,10 @@
   border-radius: 0.65rem;
   background: color-mix(in oklab, var(--color-paper) 6%, transparent);
 }
+.docs-article__body :is(pre, .table-wrap):focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
 .docs-article__body pre {
   padding: 1rem;
   overflow-wrap: normal;

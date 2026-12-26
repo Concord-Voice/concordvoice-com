@@ -4,7 +4,7 @@
 |---|---|
 | Repository | Concord-Voice/concordvoice-com |
 | Visibility | Public |
-| Last reviewed | 2026-12-26 at commit `ad8e50b` |
+| Last reviewed | 2026-12-26 at commit `7b8bd17` |
 | Owner | Concord Voice maintainers |
 | Review when | A change to authentication, a trust boundary, or exposed surface; and at each release |
 

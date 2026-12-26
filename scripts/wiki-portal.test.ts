@@ -102,6 +102,54 @@ test('buildSnapshot sanitizes content and rewrites recognized wiki links locally
   assert.match(data.products.find((product: any) => product.id === 'desktop').sidebarHtml, /\/docs\/desktop\/settings-about-updates\//);
 });
 
+test('explicit anchors and repeated footnotes keep unique local destinations across wiki links', async (t) => {
+  const wikis = fixture();
+  wikis[0].files.set('Home.md', Buffer.from('[Setup](https://github.com/Concord-Voice/Desktop/wiki/Home#setup)'));
+  wikis[1].files.set('Home.md', Buffer.from([
+    '# Setup',
+    '<a id="setup"></a>',
+    '<a name="Old-Setup"></a>',
+    '[Jump](#setup) [Legacy](#Old-Setup)',
+    'See note[^1] and again[^1].',
+    '[^1]: This is a footnote.',
+  ].join('\n\n')));
+  wikis[1].files.set('_Sidebar.md', Buffer.from('<a id="setup"></a>\n\n[Setup](#setup)'));
+
+  const { result } = await snapshot(t, wikis);
+  const [hosted, desktop] = result.products;
+  const { html } = desktop.pages.find((page: { slug: string }) => !page.slug);
+  const targets = Array.from(html.matchAll(/ id="([^"]+)"/g), (match: RegExpMatchArray) => match[1]);
+  assert.equal(new Set(targets).size, targets.length);
+  assert.ok(targets.every((id) => id.startsWith('wiki-')));
+  assert.match(html, /<a id="wiki-setup"><\/a>/);
+  assert.match(html, /<a id="wiki-Old-Setup"><\/a>/);
+  assert.match(html, /<h2 id="wiki-setup-1">Setup<\/h2>/);
+  assert.doesNotMatch(html, / name="/);
+  assert.doesNotMatch(desktop.sidebarHtml, / id="/);
+  const referringPages = [html, desktop.sidebarHtml, hosted.pages.find((page: { slug: string }) => !page.slug).html];
+  for (const content of referringPages) {
+    assert.ok(content.includes('href="/docs/desktop/#wiki-setup"'));
+    for (const [, fragment] of content.matchAll(/href="\/docs\/desktop\/#([^"]+)"/g)) {
+      assert.ok(targets.includes(fragment), 'Missing target ' + fragment);
+    }
+  }
+  assert.equal(html.match(/href="[^"]*#wiki-user-content-fn-1"/g)?.length, 2);
+  assert.equal(html.match(/href="[^"]*#wiki-user-content-fnref-1[^"]*"/g)?.length, 2);
+});
+
+test('code blocks are labeled keyboard regions while inline code remains in the reading flow', async (t) => {
+  const wikis = fixture();
+  wikis[2].files.set('Home.md', Buffer.from('Use `help`.\n\n```sh\n' + 'command '.repeat(32) + '\n```'));
+  const { result } = await snapshot(t, wikis);
+  const { html } = result.products[2].pages.find((page: { slug: string }) => !page.slug);
+  const pre = html.match(/<pre[^>]*>/)?.[0] ?? '';
+  assert.match(pre, /tabindex="0"/);
+  assert.match(pre, /role="region"/);
+  assert.match(pre, /aria-label="Code block"/);
+  assert.match(html, /<code>help<\/code>/);
+  assert.match(html, /<code class="language-sh">/);
+});
+
 test('buildSnapshot rejects incomplete and ambiguous source trees before publishing', async (t) => {
   const withoutHome = fixture().map((item) => ({ ...item, files: new Map(item.files) }));
   withoutHome[2].files.delete('Home.md');

@@ -15,7 +15,7 @@
 
 The source of the public Concord Voice website.
 
-**Website:** [concordvoice.com](https://concordvoice.com) | **Wiki:** [concordvoice-com wiki](https://github.com/Concord-Voice/concordvoice-com/wiki) | **Security:** security@concordvoice.com
+**Website:** [concordvoice.com](https://concordvoice.com) | **User documentation:** [concordvoice.com/docs](https://concordvoice.com/docs/) | **Project wiki:** [concordvoice-com wiki](https://github.com/Concord-Voice/concordvoice-com/wiki) | **Security:** security@concordvoice.com
 
 ---
 

@@ -19,12 +19,22 @@ function outputDirectory(t: TestContext) {
 
 test('mirrorImage writes a supported local wiki raster under a content-addressed local docs path', async (t) => {
   const output = outputDirectory(t);
-  const url = await mirrorImage('assets/example.png', { files: new Map([['assets/example.png', onePixelPng]]) }, output);
+  const wiki = {
+    files: new Map([
+      ['assets/example.png', onePixelPng],
+      ['assets/guide image.png', onePixelPng],
+    ]),
+  };
+  const url = await mirrorImage('./assets/example.png', wiki, output);
 
   assert.match(url!, /^\/docs\/media\/[0-9a-f]{64}\.png$/);
   assert.deepEqual(readFileSync(path.join(output, path.basename(url!))), onePixelPng);
+  assert.equal(await mirrorImage('assets/example.png', wiki, output), url);
+  assert.equal(await mirrorImage('./assets/guide%20image.png', wiki, output), url);
+  assert.equal(await mirrorImage('./assets/%ZZ.png', wiki, output), null);
   assert.equal(await mirrorImage('assets/example.svg', { files: new Map() }, output), null);
   assert.equal(await mirrorImage('../outside.png', { files: new Map() }, output), null);
+  assert.equal(await mirrorImage('./assets/%2e%2e/assets/example.png', wiki, output), null);
 });
 
 test('mirrorImage follows only an approved attachment redirect and never calls fetch for unsupported URLs', async (t) => {

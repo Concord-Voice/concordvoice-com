@@ -56,6 +56,7 @@ async function generate(wikis, root) {
     const wiki = wikis.find((w) => w.id === product.id);
     const render = (file, page) => renderPage({
       body: decoder.decode(wiki.files.get(file)), page, wiki, routes, mediaDir, images,
+      isSidebar: file === '_Sidebar.md',
     });
     for (const page of product.pages) {
       const { html, text } = await render(page.file, page);

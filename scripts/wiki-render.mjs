@@ -23,8 +23,11 @@ const markdown = unified()
       'code', 'kbd', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'li', 'img',
       'table', 'thead', 'tbody', 'tfoot', 'tr', 'th', 'td', 'details', 'summary', 'sup', 'sub',
     ],
+    // Prefix IDs and legacy named anchors exactly as resolveLink prefixes hashes.
+    clobberPrefix: 'wiki-',
     attributes: {
-      a: ['href', 'title'], img: ['src', 'alt', 'title'], ol: ['start'],
+      '*': ['id'],
+      a: ['href', 'title', 'name'], img: ['src', 'alt', 'title'], ol: ['start'],
       th: ['align'], td: ['align'], code: [['className', /^language-[\w-]+$/]],
     },
     protocols: { href: ['https', 'http', 'mailto'], src: ['https'] },
@@ -73,6 +76,7 @@ function localImage(node, wiki, mediaDir, images) {
     images.set(key, src ? mirrorImage(src, wiki, mediaDir) : Promise.resolve(null));
   }
   return images.get(key).then((local) => {
+    const { id } = node.properties;
     if (local) {
       node.properties = { src: local, alt: alt || '', loading: 'lazy', decoding: 'async' };
     } else {
@@ -83,20 +87,49 @@ function localImage(node, wiki, mediaDir, images) {
       node.properties = node.tagName === 'a' ? { href: dest.href } : {};
       node.children = [{ type: 'text', value: label }];
     }
+    if (id) node.properties.id = id;
   });
 }
 
-export async function renderPage({ body, page, wiki, routes, mediaDir, images }) {
-  const tree = await markdown.run(markdown.parse(body));
+// Keep explicit targets ahead of generated slugs, even if a heading appears
+// first. The responsive sidebar is rendered twice and must never own guide IDs.
+function assignTargets(tree, isSidebar) {
+  const reserved = new Set();
+  const headings = [];
+  visit(tree, 'element', (node) => {
+    const { id, name } = node.properties;
+    delete node.properties.name;
+    delete node.properties.id;
+    const target = id || name;
+    if (!isSidebar && target && !/\s/u.test(target) && !reserved.has(target)) {
+      node.properties.id = target;
+      reserved.add(target);
+    }
+    if (/^h[1-6]$/.test(node.tagName)) {
+      if (node.tagName === 'h1') node.tagName = 'h2';
+      if (!isSidebar && !node.properties.id) headings.push(node);
+    }
+  });
+
   const slugger = new GithubSlugger();
+  for (const heading of headings) {
+    const text = toString(heading);
+    let id = 'wiki-' + slugger.slug(text);
+    while (reserved.has(id)) id = 'wiki-' + slugger.slug(text);
+    heading.properties.id = id;
+  }
+}
+
+export async function renderPage({ body, page, wiki, routes, mediaDir, images, isSidebar = false }) {
+  const tree = await markdown.run(markdown.parse(body));
+  assignTargets(tree, isSidebar);
   const pictures = [];
   const parts = [];
   visit(tree, (node) => {
     if (node.type === 'text') parts.push(node.value);
     if (node.type !== 'element') return;
-    if (/^h[1-6]$/.test(node.tagName)) {
-      node.properties.id = 'wiki-' + slugger.slug(toString(node));
-      if (node.tagName === 'h1') node.tagName = 'h2';
+    if (node.tagName === 'pre') {
+      Object.assign(node.properties, { role: 'region', ariaLabel: 'Code block', tabIndex: 0 });
     }
     if (node.tagName === 'a') {
       const href = resolveLink(node.properties.href, page, routes);

@@ -211,7 +211,13 @@ async function retry(operation, attempts = 2) {
 }
 
 function localWikiImage(source, wiki) {
-  const safePath = safeRelativePath(source);
+  let decoded;
+  try {
+    decoded = decodeURIComponent(source);
+  } catch {
+    return null;
+  }
+  const safePath = safeRelativePath(decoded.startsWith('./') ? decoded.slice(2) : decoded);
   if (!safePath || !isSupportedWikiFile(safePath)) return null;
   return wiki?.files instanceof Map ? wiki.files.get(safePath) ?? null : null;
 }
