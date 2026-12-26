@@ -1,5 +1,5 @@
 // @ts-check
-import { rm } from 'node:fs/promises';
+import { rename, rmdir, rm } from 'node:fs/promises';
 import { defineConfig } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
@@ -26,9 +26,24 @@ function excludeDraftsFromBuild() {
   };
 }
 
+// Pages looks for the closest 404.html. Keep this fallback inside /docs/
+// so removed wiki pages cannot resolve to the marketing home page.
+/** @returns {import('astro').AstroIntegration} */
+function docsNotFound() {
+  return {
+    name: 'docs-not-found',
+    hooks: {
+      'astro:build:done': async ({ dir }) => {
+        await rename(new URL('./docs/missing/index.html', dir), new URL('./docs/404.html', dir));
+        await rmdir(new URL('./docs/missing/', dir));
+      },
+    },
+  };
+}
+
 export default defineConfig({
   site: 'https://concordvoice.com',
-  integrations: [excludeDraftsFromBuild()],
+  integrations: [excludeDraftsFromBuild(), docsNotFound()],
 
   vite: {
     plugins: [tailwindcss()]

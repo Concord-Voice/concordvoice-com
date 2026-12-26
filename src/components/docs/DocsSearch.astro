@@ -1,0 +1,123 @@
+---
+interface Props {
+  searchUrl: string;
+  productName?: string;
+}
+
+const { searchUrl, productName } = Astro.props;
+const label = productName ? `Search ${productName} documentation` : 'Search documentation';
+---
+
+<section
+  class="docs-search"
+  hidden
+  data-docs-search
+  data-search-url={searchUrl}
+  data-product={productName ?? ''}
+  aria-label={label}
+>
+  <form class="docs-search__form" data-search-form>
+    <label class="sr-only" for="docs-search-input">{label}</label>
+    <svg class="docs-search__icon" viewBox="0 0 24 24" aria-hidden="true"
+      ><circle cx="10.8" cy="10.8" r="7.5"></circle><path d="m16.1 16.1 5 5"></path></svg
+    >
+    <input id="docs-search-input" type="search" autocomplete="off" placeholder={productName ? `Search ${productName}` : label} data-search-input />
+    <button type="submit">Search</button>
+  </form>
+  <p class="sr-only" aria-live="polite" data-search-status></p>
+  <div class="docs-search__results" data-search-results tabindex="-1"></div>
+</section>
+
+<script>
+  type SearchEntry = { product: string; title: string; url: string; text: string };
+
+  const shorten = (text: string, query: string) => {
+    const normalized = text.replace(/\s+/g, ' ').trim();
+    const position = normalized.toLocaleLowerCase().indexOf(query.toLocaleLowerCase());
+    if (position < 0) return normalized.slice(0, 160);
+    const start = Math.max(0, position - 55);
+    return `${start ? '…' : ''}${normalized.slice(start, start + 180)}${start + 180 < normalized.length ? '…' : ''}`;
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-docs-search]').forEach((container) => {
+    const form = container.querySelector<HTMLFormElement>('[data-search-form]');
+    const input = container.querySelector<HTMLInputElement>('[data-search-input]');
+    const results = container.querySelector<HTMLElement>('[data-search-results]');
+    const status = container.querySelector<HTMLElement>('[data-search-status]');
+    const searchUrl = container.dataset.searchUrl;
+    const product = container.dataset.product;
+    let index: SearchEntry[] | undefined;
+
+    if (!form || !input || !results || !status || !searchUrl) return;
+
+    container.hidden = false;
+    input.addEventListener('input', () => {
+      results.replaceChildren();
+      status.textContent = '';
+    });
+
+    const render = (entries: SearchEntry[], query: string) => {
+      if (!query) {
+        results.replaceChildren();
+        status.textContent = '';
+        return;
+      }
+      if (!entries.length) {
+        results.innerHTML =
+          '<p class="docs-search__empty">No guides matched that search. Try a shorter search or clear the field.</p>';
+        status.textContent = 'No guides matched that search.';
+        results.focus();
+        return;
+      }
+      const list = document.createElement('ol');
+      list.className = 'docs-search__list';
+      for (const entry of entries) {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = entry.url;
+        const name = document.createElement('span');
+        name.className = 'docs-search__title';
+        name.textContent = entry.title;
+        const productLabel = document.createElement('span');
+        productLabel.className = 'docs-search__product';
+        productLabel.textContent = entry.product;
+        const excerpt = document.createElement('span');
+        excerpt.className = 'docs-search__excerpt';
+        excerpt.textContent = shorten(entry.text, query);
+        link.append(name, productLabel, excerpt);
+        item.append(link);
+        list.append(item);
+      }
+      results.replaceChildren(list);
+      status.textContent = `${entries.length} ${entries.length === 1 ? 'guide' : 'guides'} matched ${query}.`;
+      results.focus();
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const query = input.value.trim();
+      if (!query) return render([], '');
+      try {
+        index ??= await fetch(searchUrl, { credentials: 'same-origin' }).then(async (response) => {
+          if (!response.ok) throw new Error('Search index unavailable');
+          return response.json() as Promise<SearchEntry[]>;
+        });
+        if (query !== input.value.trim()) return;
+        const needle = query.toLocaleLowerCase();
+        const matches = index
+          .filter((entry) => !product || entry.product === product)
+          .filter((entry) => `${entry.title} ${entry.text}`.toLocaleLowerCase().includes(needle))
+          .sort(
+            (a, b) =>
+              Number(b.title.toLocaleLowerCase().includes(needle)) -
+              Number(a.title.toLocaleLowerCase().includes(needle)),
+          );
+        render(matches, query);
+      } catch {
+        results.innerHTML =
+          '<p class="docs-search__empty">Search is unavailable right now. Browse the product guides below.</p>';
+        status.textContent = 'Search is unavailable. Browse the product guides below.';
+      }
+    });
+  });
+</script>

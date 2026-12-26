@@ -1,0 +1,18 @@
+---
+import DocsShell from '../../../components/docs/DocsShell.astro';
+import { listDocsProducts, pageUrl, type DocsPage, type DocsProduct } from '../../../lib/docs';
+import '../../../styles/docs.css';
+
+export function getStaticPaths() {
+  return listDocsProducts().flatMap((product) =>
+    product.pages
+      .filter((page) => page.slug)
+      .map((page) => ({ params: { product: product.id, slug: page.slug }, props: { product, page } })),
+  );
+}
+
+const { product, page: rawPage } = Astro.props as { product: DocsProduct; page: DocsPage };
+const page = { ...rawPage, url: rawPage.url || pageUrl(product, rawPage) };
+---
+
+<DocsShell product={product} page={page} />

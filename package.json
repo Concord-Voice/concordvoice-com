@@ -4,8 +4,9 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
+    "predev": "node scripts/wiki-portal.mjs",
     "dev": "astro dev",
-    "prebuild": "node scripts/resolve-release.mjs",
+    "prebuild": "node scripts/resolve-release.mjs && node scripts/wiki-portal.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "optimize:shots": "node scripts/optimize-shots.mjs",
@@ -13,7 +14,17 @@
   },
   "dependencies": {
     "@fontsource/source-sans-3": "^5.3.2",
-    "astro": "^7.5.1"
+    "astro": "^7.5.1",
+    "github-slugger": "^2.0.0",
+    "hast-util-to-string": "^3.0.1",
+    "rehype-raw": "^7.0.0",
+    "rehype-sanitize": "^6.0.0",
+    "rehype-stringify": "^10.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.2.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",

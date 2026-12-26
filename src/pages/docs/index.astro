@@ -1,0 +1,39 @@
+---
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import DocsCards from '../../components/docs/DocsCards.astro';
+import DocsSearch from '../../components/docs/DocsSearch.astro';
+import Layout from '../../layouts/Layout.astro';
+import { docsSearchUrl, listDocsProducts } from '../../lib/docs';
+import '../../styles/docs.css';
+
+const products = listDocsProducts();
+---
+
+<Layout
+  title="Documentation | Concord Voice"
+  description="Guides for running a Concord Voice server and using its apps."
+>
+  <Header />
+  <main class="docs-hub">
+    <header class="docs-hub__hero">
+      <h1 class="display">Documentation</h1>
+      <p>Guides for running a server and using Concord Voice.</p>
+      <DocsSearch searchUrl={docsSearchUrl} />
+    </header>
+    <DocsCards products={products} />
+    <p class="docs-hub__provenance">
+      Mirrored from GitHub · {
+        products.map((product, index) => (
+          <>
+            <a href={product.source} target="_blank" rel="noopener noreferrer">
+              {product.name} <span aria-hidden="true">↗</span>
+            </a>
+            {index < products.length - 1 && <span aria-hidden="true"> · </span>}
+          </>
+        ))
+      }
+    </p>
+  </main>
+  <Footer />
+</Layout>
