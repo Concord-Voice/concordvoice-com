@@ -38,3 +38,8 @@ src/pages/drafts/blog/_HANDOFF.md
 # os
 .DS_Store
 __pycache__/
+
+# Generated from the three GitHub wikis on dev/build
+/.wiki-portal/
+/.wiki-portal.tmp-*/
+/public/docs/

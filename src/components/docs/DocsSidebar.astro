@@ -1,0 +1,67 @@
+---
+import type { DocsProduct } from '../../lib/docs';
+import { listDocsProducts, pageUrl, productUrl, sidebarForPage } from '../../lib/docs';
+
+interface Props {
+  product: DocsProduct;
+  currentUrl: string;
+}
+const { product, currentUrl } = Astro.props;
+const sidebar = sidebarForPage(product, currentUrl);
+const fallbackPages = [...product.pages].sort((a, b) => a.title.localeCompare(b.title));
+---
+
+<aside class="docs-sidebar" aria-label={`${product.name} documentation`}>
+  <div class="docs-sidebar__desktop">
+    <details class="docs-switcher">
+      <summary>{product.name}</summary>
+      {listDocsProducts().map((item) => <a href={productUrl(item)}>{item.name}</a>)}
+    </details>
+    <nav aria-label={product.name + ' guides'}>
+      {
+        sidebar ? (
+          <div class="docs-sidebar__content" set:html={sidebar} />
+        ) : (
+          <ul class="docs-sidebar__fallback">
+            {fallbackPages.map((page) => (
+              <li>
+                <a
+                  href={pageUrl(product, page)}
+                  aria-current={pageUrl(product, page) === currentUrl ? 'page' : undefined}
+                >
+                  {page.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </nav>
+  </div>
+  <details class="docs-sidebar__mobile">
+    <summary>{product.name} guides</summary>
+    <nav class="docs-products" aria-label="Switch product">
+      {listDocsProducts().map((item) => <a href={productUrl(item)}>{item.name}</a>)}
+    </nav>
+    <nav>
+      {
+        sidebar ? (
+          <div class="docs-sidebar__content" set:html={sidebar} />
+        ) : (
+          <ul class="docs-sidebar__fallback">
+            {fallbackPages.map((page) => (
+              <li>
+                <a
+                  href={pageUrl(product, page)}
+                  aria-current={pageUrl(product, page) === currentUrl ? 'page' : undefined}
+                >
+                  {page.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </nav>
+  </details>
+</aside>
