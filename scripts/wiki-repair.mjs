@@ -5,7 +5,7 @@ import { appendFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
 const products = ['Self-Hosted', 'Desktop', 'Mobile'];
-const manifestUrl = 'https://concordvoice.com/docs/manifest.json';
+const manifestUrl = 'https://concordvoice-preview.pages.dev/docs/manifest.json';
 const sha = /^[a-f0-9]{40}$/;
 
 export function revisionKey(manifest, heads) {

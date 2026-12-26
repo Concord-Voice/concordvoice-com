@@ -96,8 +96,10 @@ the source of truth. The website reads it anonymously during its build and hosts
 images locally, so readers do not need a GitHub request to use the portal.
 
 A normal wiki create or edit starts that product's `gollum` workflow. The workflow compares the
-wiki revision to `https://concordvoice.com/docs/manifest.json` and requests a Pages rebuild only
-when the portal is behind. Each product repository uses its own
+wiki revision to the production manifest at
+`https://concordvoice-preview.pages.dev/docs/manifest.json` and requests a rebuild only when
+the portal is behind. The Pages hostname serves the same production build as the public site
+and allows automated readers to fetch JSON without a browser challenge. Each product repository uses its own
 `CF_PAGES_WIKI_DEPLOY_HOOK` secret. The URL is a secret and never belongs in source, output,
 logs, or a pull request.
 

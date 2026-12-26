@@ -4,6 +4,17 @@ The public Documentation portal at `/docs/` mirrors the Self-Hosted, Desktop, an
 GitHub wikis. The wikis are the editable source. The repository stores the renderer and tests. The build generates
 `.wiki-portal/` and `public/docs/` locally and excludes both from Git.
 
+## Production manifest
+
+Readers use [concordvoice.com/docs/](https://concordvoice.com/docs/). The workflows read
+[the production manifest](https://concordvoice-preview.pages.dev/docs/manifest.json)
+from the stable hostname of the `concordvoice-preview` Pages project. Despite the project
+name, this hostname serves the active production deployment of `main`. Both domains must
+remain on the same project. Never use an individual preview URL for synchronization.
+
+Bot Fight Mode can challenge automation on the custom domain. Keep it enabled. Validate the
+JSON on the stable Pages hostname and check the rendered guides separately on the public site.
+
 ## What publishes a wiki change
 
 Each product repository has a protected `.github/workflows/wiki-portal.yml` workflow. A GitHub
