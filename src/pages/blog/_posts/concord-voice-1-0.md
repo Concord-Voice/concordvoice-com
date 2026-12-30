@@ -42,7 +42,9 @@ Thank you. You found the weird stuff, you reported it, and you put up with an un
 
 One thing to do today: **update every device.** Once your account moves to the new sign-in, app versions before 0.7.0 can't sign in to it.
 
-Founders Pricing is still 50% off, and signup is open until July 1, 2027. The price stays locked forever while your subscription stays active and your account stays in good standing. Paid plans need a US billing address, and here's the honest reason: every place has its own rules for handling people's data, and most of them want it done their way. We're a small company, so we built Concord Voice for the US, and we'd rather do one country right than a dozen halfway.
+Founders Pricing is still 50% off, and signup is open until July 1, 2027. The price stays locked forever while your subscription stays active and your account stays in good standing. Paid plans need a US billing address, and here's why:
+
+Every place has its own rules for handling people's data, and most of them want it done their way. We probably could meet most of the controls GDPR requires if an auditor walked in today, but there's things like having agents/representatives and taxes and data segmentation etc etc that we can't do just yet. We're a small (2-person) company, so we built Concord Voice for the US, and we'd rather do one country right than a dozen half-assed (we really don't have the money to pay for agents, servers in Europe, etc right now, please forgive me lol). We will support more global users as we build out our platform, should y'all accept us as worthy of your time, disk space, and a subscription.
 
 [Download Concord Voice](/download), or [run your own server](/self-hosting). If something breaks, tell us in [Feedback](https://github.com/Concord-Voice/Feedback). We read it.
 
