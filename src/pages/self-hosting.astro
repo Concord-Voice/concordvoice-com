@@ -5,10 +5,10 @@ import Footer from '@components/Footer.astro';
 import '@styles/marketing.css';
 
 const REPO = 'https://github.com/Concord-Voice/Self-Hosted';
-const RELEASE = `${REPO}/releases/tag/v0.4.0`;
+const RELEASE = `${REPO}/releases/tag/v1.0.0`;
 const OPERATOR_GUIDE = `${REPO}/blob/main/docs/runbooks/selfhost-quickstart.md`;
 const WIKI = `${REPO}/wiki`;
-const ACCEPTANCE = `${REPO}/issues/74#issuecomment-7362976816`;
+const ACCEPTANCE = `${REPO}/blob/main/docs/runbooks/selfhost-release.md#v100-acceptance`;
 
 const why = [
   { t: 'The same server we run', d: 'Self-Hosted is the server code behind our hosted service. There is no separate community edition and no better version kept behind a paywall.' },
@@ -23,7 +23,7 @@ const steps = [
   },
   {
     t: 'Download and verify the release',
-    d: 'Download the v0.4.0 archive, manifest and SHA256SUMS together. Follow the operator guide to verify their attestations and checksums before unpacking.',
+    d: 'Download the v1.0.0 archive, manifest and SHA256SUMS together. Follow the operator guide to verify their attestations and checksums before unpacking.',
   },
   {
     t: 'Run the installer',
@@ -45,7 +45,6 @@ const soon = [
   { t: 'A Debian package', d: 'A .deb that installs the server and a small host agent with your system’s package manager. An .rpm follows.' },
   { t: 'A setup wizard in your browser', d: 'Finish first-time setup from a web page on your local network, unlocked by a one-time code that only the machine’s administrator can read.' },
   { t: 'A Server area in the Admin Console', d: 'See container status, health checks and logs from the Admin Console. Stop, restart, update and restore from there too, each confirmed with a security key tap and recorded in the audit log.' },
-  { t: 'Verified archive upgrades', d: 'We still need to verify upgrading from v0.3.0, including how to back up and recover the server.' },
 ];
 
 const later = [
@@ -56,7 +55,7 @@ const later = [
 
 <Layout
   title="Self-Hosting | Concord Voice"
-  description="Run Concord Voice on your own hardware. Self-Hosted v0.4.0 is available for fresh installs under its tested scope."
+  description="Run Concord Voice on your own hardware. Self-Hosted v1.0.0 is available for new installs and updates under its tested scope."
 >
   <Header />
 
@@ -66,16 +65,16 @@ const later = [
       <h1 class="display mkt-hero__title">Run Concord Voice on your own server</h1>
       <p class="mkt-lead">
         Your community talks on your hardware, and your data stays with you.
-        The signed Self-Hosted v0.4.0 release passed fresh-host installation and startup on Ubuntu 24.04.
+        The signed Self-Hosted v1.0.0 release passed fresh-host installation, startup and the update from v0.7.1 on Ubuntu 24.04.
       </p>
       <p class="sh-banner" role="note">
-        The <a href={ACCEPTANCE} target="_blank" rel="noopener noreferrer">v0.4.0 acceptance receipt</a> covers local TURN relay and temporary public HTTPS tunnels.
-        Direct internet TURN and media UDP, public ACME issuance and renewal, public SMTP registration,
+        The <a href={ACCEPTANCE} target="_blank" rel="noopener noreferrer">v1.0.0 acceptance record</a> covers a test server on its own local network.
+        Public HTTPS access, direct internet TURN and media UDP, public ACME issuance and renewal, public SMTP registration,
         packaged Desktop system-CA trust and a two-client call remain unverified.
-        The migration-bearing v0.3.0 upgrade and its paired backup and recovery also remain unverified.
+        Updates from versions before v0.7.1 straight to v1.0.0 also remain unverified.
       </p>
       <div class="mkt-cta-row">
-        <a href={RELEASE} target="_blank" rel="noopener noreferrer" class="btn btn-primary">See the v0.4.0 release</a>
+        <a href={RELEASE} target="_blank" rel="noopener noreferrer" class="btn btn-primary">See the v1.0.0 release</a>
         <a href={OPERATOR_GUIDE} target="_blank" rel="noopener noreferrer" class="btn border border-white/20 hover:border-coral">Read the operator guide →</a>
       </div>
     </section>
@@ -160,7 +159,7 @@ const later = [
       <h2 class="display mkt-cta__title">Your server, your people.</h2>
       <p class="mkt-cta__sub">Have a question about running a server? Email contact-us@concordvoice.com. Report security issues privately to security@concordvoice.com.</p>
       <div class="mkt-cta-row">
-        <a href={RELEASE} target="_blank" rel="noopener noreferrer" class="btn btn-primary">See the v0.4.0 release</a>
+        <a href={RELEASE} target="_blank" rel="noopener noreferrer" class="btn btn-primary">See the v1.0.0 release</a>
         <a href={REPO} target="_blank" rel="noopener noreferrer" class="btn border border-white/20 hover:border-coral">Browse the source</a>
         <a href="/download" class="btn border border-white/20 hover:border-coral">Download the desktop app</a>
       </div>
