@@ -32,7 +32,7 @@ No.
 
 The phone apps are still in a very rough beta. They do messages. They don't do voice calls or push notifications yet, which is a funny thing to admit when "voice" is in our name, so we'd rather you read it here than find out on the bus. They aren't in the App Store or Google Play yet either, and we'll give you a date when we have one we believe.
 
-We wanted to push these out sooner and be part of our v1.0 release but complications and the disarray of reprioritizations that happen when there's a new security disclosure somewhere in the software world every other day made it so we pushed this off. The biggest hurdles and challenges are the native codebases that must be built from scratch to run on mobile devices, and if you've ever worked in Swift and Kotlin, you know how much of a pain in the ass that can be to build.
+We wanted to push these out sooner and be part of our v1.0 release but complications and the disarray of reprioritizations that happen when there's a new security disclosure somewhere in the software world every other day made it so we pushed this off. The biggest hurdles and challenges are the native codebases that must be built from scratch to run on mobile devices, and if you've ever worked in C++ or Rust, you know how much of a pain in the ass that can be to build.
 
 There will be bugs, too. Until this week, changing your password in Settings failed with a mostly quiet error before it sent anything anywhere. Tho, if you want to be technical about it, that was the most private password change we've ever shipped. It works now.
 
