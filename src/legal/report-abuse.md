@@ -14,11 +14,12 @@ If someone is in immediate danger, call 911 or your local emergency number first
 - The username of each person involved. In the Member List you can also copy a
   person's user ID.
 - Where it happened: the server and channel, or that it was a direct message.
-- Your own words or a screenshot of the messages. The two sections below
+- Your own words or a screenshot of the messages. Leave out people and private
+  details that have nothing to do with the report. The two sections below
   describe what you must not send.
 
-We can't open encrypted messages, files or calls. We only see what you send us,
-so a report without these details may be impossible to act on.
+We can't open encrypted messages, files or calls, so we see their content only if
+you send it to us. A report without these details may be impossible to act on.
 
 Please don't use the feedback form in the app or our public issue tracker for
 abuse reports. Those reports can be public.
@@ -45,7 +46,8 @@ with "Intimate image removal" in the subject line, and include:
 2. Where the image is: the server and channel or the direct message, who posted
    it, and the date and time.
 3. A short statement that you believe in good faith that it was shared without
-   your consent, and anything that helps us confirm this.
+   your consent, and any short details that help us confirm this. Don't send ID
+   documents.
 4. How we can reach you.
 
 After we get a complete request, we remove the image as soon as possible and
@@ -55,10 +57,10 @@ we know of. We tell you what we did.
 ## What we can do
 
 We read each report. Depending on what we find, we can suspend or close an
-account, remove a server from Airspace, or report a crime to the authorities. We
-don't tell the person you report who
-reported them, unless the law requires it. Reports that are knowingly false break
-our Terms.
+account, or remove a server from Airspace. We report to the authorities when the
+law requires it, or as our [Privacy Policy](/privacy-policy) allows. We don't tell
+the person you report who reported them, unless the law requires it. Reports that
+are knowingly false break our Terms.
 
 You can also act yourself: block the person, leave the server, or tell its owner
 or moderators.

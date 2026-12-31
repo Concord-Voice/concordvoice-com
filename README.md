@@ -124,7 +124,8 @@ npx wrangler pages deploy dist
 ### Legal docs are rendered from canonical Markdown
 
 The legal pages (`/terms`, `/privacy-policy`, `/license`, `/contributor-agreement`,
-`/add-on-permission`, `/mobile-terms` and `/transparency`) are generated from
+`/add-on-permission`, `/mobile-terms`, `/report-abuse` and `/transparency`) are
+generated from
 `src/legal/*.md`, and `/license` from `src/legal/license.txt`. In the canonical
 setup these are the same Markdown files maintained in the Concord repo (synced or
 symlinked), so the published pages can never drift from source — no copy-paste, no Termly.
