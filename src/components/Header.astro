@@ -65,7 +65,13 @@ const showNav = productItems.length > 0 || linkItems.length > 0;
   )}
 
   <nav class="header-actions flex items-center justify-self-end gap-3 sm:gap-4" aria-label="Quick links">
-    <span class="beta-status"><span class="beta-status__dot" aria-hidden="true"></span><span class="beta-status__long">Open Beta Live</span><span class="beta-status__short">Beta Live</span></span>
+    <span class="v1-status" aria-label="Concord Voice version 1.0 is live">
+      <svg class="v1-status__star" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path d="M8 0.5 9.8 6.2 15.5 8 9.8 9.8 8 15.5 6.2 9.8 0.5 8 6.2 6.2Z" />
+      </svg>
+      <span class="v1-status__long">v1.0 Is Live</span>
+      <span class="v1-status__short">v1.0 Live</span>
+    </span>
     <a href="/download" class="dl-cta" aria-label="Download Concord Voice">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 3v12" /><path d="m7 11 5 5 5-5" /><path d="M5 21h14" />
@@ -222,17 +228,25 @@ const showNav = productItems.length > 0 || linkItems.length > 0;
     .nav-caret { transition: none !important; }
   }
 
-  /* Header Download CTA: compact primary button (replaces the old "Coming Soon" label).
-     Icon-only below sm so it stays usable on mobile; label appears from sm up. */
-  .beta-status {
-    display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.5rem; box-sizing: border-box;
-    padding: 0.42rem 0.58rem; border: 1px solid color-mix(in oklab, var(--color-coral) 48%, transparent);
-    border-radius: 0.42rem; color: var(--color-coral); background: color-mix(in oklab, var(--color-coral) 9%, var(--color-night));
-    box-shadow: 0 0 20px -10px var(--color-coral), inset 0 0 0 1px color-mix(in oklab, var(--color-coral) 12%, transparent);
-    font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; line-height: 1; text-transform: uppercase; white-space: nowrap;
+  /* Header v1.0 status pill and Download CTA.
+     Icon-only Download below sm so the action row stays usable on mobile. */
+  .v1-status {
+    display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.5rem; box-sizing: border-box;
+    padding: 0.45rem 0.85rem; border: 1px solid color-mix(in oklab, var(--color-gold) 52%, transparent);
+    border-radius: 9999px; color: var(--color-gold);
+    background: linear-gradient(120deg, color-mix(in oklab, var(--color-gold) 14%, var(--color-night)), color-mix(in oklab, var(--color-coral) 12%, var(--color-night)));
+    box-shadow: 0 0 22px -10px var(--color-gold), inset 0 0 0 1px color-mix(in oklab, var(--color-gold) 12%, transparent);
+    font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; line-height: 1; text-transform: uppercase; white-space: nowrap;
   }
-  .beta-status__dot { width: 0.42rem; height: 0.42rem; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px currentColor; }
-  .beta-status__short { display: none; }
+  .v1-status__star { width: 0.72rem; height: 0.72rem; flex: none; color: var(--color-gold); }
+  .v1-status__short { display: none; }
+  @keyframes v1-star-pulse {
+    0%, 100% { opacity: 0.82; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.16); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .v1-status__star { animation: v1-star-pulse 3.8s ease-in-out infinite; }
+  }
   .dl-cta {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
     /* Match the 2.5rem height of the adjacent .gh-btn / .ks-icon so the action row aligns
@@ -251,11 +265,11 @@ const showNav = productItems.length > 0 || linkItems.length > 0;
   .dl-cta__label { display: none; }
   @media (min-width: 640px) { .dl-cta__label { display: inline; } }
   @media (max-width: 639px) {
-    .beta-status { min-height: 2.15rem; padding: 0.32rem 0.38rem; font-size: 0.52rem; letter-spacing: 0.05em; }
-    .beta-status__long { display: none; }
-    .beta-status__short { display: inline; }
+    .v1-status { min-height: 2.2rem; padding: 0.35rem 0.65rem; font-size: 0.72rem; letter-spacing: 0.05em; }
+    .v1-status__long { display: none; }
+    .v1-status__short { display: inline; }
   }
-  @media (max-width: 479px) { .beta-status { display: none; } }
+  @media (max-width: 479px) { .v1-status { display: none; } }
 </style>
 
 <script>
