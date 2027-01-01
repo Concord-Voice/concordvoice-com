@@ -32,7 +32,7 @@ const compare = [
   { plan: 'Mach 2 (hosted server)', price: '$14.99/mo', yearly: '$164.89/yr', avg: '~$20–$70/mo (boost-gated)', vs: '1440p60 video, custom invite links, 512 MB files, 350 emoji/100 stickers/40 soundboards, 1 TB storage, searchable server tag', notes: 'Mid-tier sweet spot, custom invite links and 1440p60 for the whole community.' },
   { plan: 'Mach 3 (hosted server)', price: '$34.99/mo', yearly: '$384.89/yr', avg: '~$20–$70/mo (boost-gated)', vs: '4K60 video, 1 GB files, 500 emoji/150 stickers/55 soundboards, 2.5 TB storage', notes: 'Top tier for large or media-heavy communities, 4K60 and 2.5 TB server storage.' },
   { plan: 'Squadron 4 / 8 / 12', price: '$42.99 / $72.99 / $104.99/mo', yearly: '$472.89 / $802.89 / $1,154.89/yr', avg: '~$4–$18 per user/mo', vs: 'Per-member Supersonic that travels, plus one Mach boost (captain picks the tier, Mach 2 default), one bill', notes: 'Roughly $9–$11/member; portable Supersonic for everyone + one Mach boost. Extra servers a-la-carte at ladder price.' },
-  { plan: 'Afterburner: shared pledge pool', price: 'from ~$5/mo each', yearly: 'Not billed annually', avg: 'No flat equivalent', vs: 'Crowd-fund a Mach 2 or Mach 3 boost across friends, transparently', notes: 'Nobody is charged until pledges reach the tier price. Mach 2/3 only; about $5 minimum per share.' },
+  { plan: 'Afterburner: shared pledge pool', price: 'from $5.46/mo each', yearly: 'Not billed annually', avg: 'No flat equivalent', vs: 'Crowd-fund a Mach 2 or Mach 3 boost across friends, transparently', notes: 'Nobody is charged until net pledges reach the tier target. Mach 2/3 only; $5.00 regular ($2.50 Founders) minimum net pledge plus card processing fees (2.9% + $0.30).' },
 ];
 ---
 <Layout
@@ -115,7 +115,7 @@ const compare = [
     <section class="mkt-section" id="pricing-faq">
       <p class="mkt-label eyebrow text-gold">Pricing FAQ</p>
       <div class="faq">
-        <details class="faq__item"><summary class="faq__q">Which paid plans are available?</summary><p class="faq__a">Supersonic and Wing are available now. Hypersonic, Mach subscriptions and Wing Mach add-ons, Squadron, and Afterburner are coming later. Their prices are non-final preview estimates. See <a href="/pricing/">personal pricing</a> and <a href="/teams/">groups and communities pricing</a> for current prices and availability.</p></details>
+        <details class="faq__item"><summary class="faq__q">Which paid plans are available?</summary><p class="faq__a">Every plan listed here is live now: Supersonic, Wing (with or without a Mach boost), Hypersonic, Mach 1–3 hosted server subscriptions, Squadron (4, 8, or 12 seats), and Afterburner crowd-funded server boosts. See <a href="/pricing/">personal pricing</a> and <a href="/teams/">groups and communities pricing</a> for current Founders-50 pricing.</p></details>
         <details class="faq__item"><summary class="faq__q">How long does my founders price stay locked?</summary><p class="faq__a">Founders signup is open until {foundersOffer.signupDeadline}. {foundersTerms.priceLock} {foundersTerms.grace} {foundersTerms.ends}</p></details>
       </div>
     </section>

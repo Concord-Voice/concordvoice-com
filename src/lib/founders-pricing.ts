@@ -16,11 +16,32 @@ export const cents = (amount: number) => Math.round(amount * 100);
 export const money = (amount: number) => amount === 0 ? '$0' :
   (amount / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
 
-// Match Hosted's catalog.go foundersUnitAmount: round the discounted price down
-// to a whole cent. Live-plan catalog and coupon verified; pending prices and
-// combined add-on totals are preview estimates, not verified invoice amounts.
+// Round the discounted price down to a whole cent to match live checkout billing.
 export function foundersPrice(regular: number): number {
   return foundersOffer.enabled ? regular - Math.round(regular * foundersOffer.percentOff / 100) : regular;
+}
+
+// Smallest gross charge (in USD cents) that nets at least netCents after
+// standard US card processing fees (2.9% + $0.30, rounded half-up).
+export function afterburnerGrossCharge(netCents: number): number {
+  if (netCents <= 0) return 0;
+  let gross = Math.max(netCents + 30, Math.floor(((netCents + 30) * 1000 - 500) / 971));
+  while (gross - (Math.floor((gross * 29 + 500) / 1000) + 30) < netCents) {
+    gross++;
+  }
+  return gross;
+}
+
+export function afterburnerSplit(targetNetCents: number, contributors: number, minPledgeCents: number) {
+  if (targetNetCents <= 0 || contributors <= 0) return { perContributor: 0, pool: 0 };
+  const baseNet = Math.floor(targetNetCents / contributors);
+  const remainder = targetNetCents % contributors;
+  let pool = 0;
+  for (let i = 0; i < contributors; i++) {
+    const shareNet = Math.max(minPledgeCents, baseNet + (i < remainder ? 1 : 0));
+    pool += afterburnerGrossCharge(shareNet);
+  }
+  return { perContributor: Math.round(pool / contributors), pool };
 }
 
 export function selectedPrice(monthly: number, yearly: number, monthlyAdjustment: number, yearlyAdjustment: number, annual: boolean) {
@@ -42,7 +63,4 @@ export function updateFoundersPrice(price: HTMLElement, annual: boolean) {
   price.querySelectorAll<HTMLElement>('[data-period]').forEach(element => { element.textContent = selected.period; });
   const members = Number(price.dataset.members || 0);
   if (members) set('[data-per-member]', `About ${money(Math.round(selected.founders / members))}${selected.period} per member at ${members} members`);
-  const status = price.querySelector<HTMLElement>('[data-availability]');
-  if (status) status.textContent = price.dataset.pending === 'true' || Number(price.dataset.monthlyAdjustment || 0) !== 0
-    ? 'Coming later · non-final estimate' : 'Available now';
 }
