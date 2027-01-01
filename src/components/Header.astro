@@ -66,7 +66,7 @@ const showNav = productItems.length > 0 || linkItems.length > 0;
   )}
 
   <nav class="header-actions flex items-center justify-self-end gap-3 sm:gap-4" aria-label="Quick links">
-    <span class="beta-status"><span class="beta-status__dot" aria-hidden="true"></span><span class="beta-status__long">Open Beta Live</span><span class="beta-status__short">Beta Live</span></span>
+    <span class="release-status"><span class="release-status__dot" aria-hidden="true"></span><span class="release-status__long">Version 1.0 Is Here</span><span class="release-status__short">1.0 Is Here</span></span>
     <a href="/download" class="dl-cta" aria-label="Download Concord Voice">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 3v12" /><path d="m7 11 5 5 5-5" /><path d="M5 21h14" />
@@ -225,15 +225,15 @@ const showNav = productItems.length > 0 || linkItems.length > 0;
 
   /* Header Download CTA: compact primary button (replaces the old "Coming Soon" label).
      Icon-only below sm so it stays usable on mobile; label appears from sm up. */
-  .beta-status {
+  .release-status {
     display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.5rem; box-sizing: border-box;
     padding: 0.42rem 0.58rem; border: 1px solid color-mix(in oklab, var(--color-coral) 48%, transparent);
     border-radius: 0.42rem; color: var(--color-coral); background: color-mix(in oklab, var(--color-coral) 9%, var(--color-night));
     box-shadow: 0 0 20px -10px var(--color-coral), inset 0 0 0 1px color-mix(in oklab, var(--color-coral) 12%, transparent);
     font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; line-height: 1; text-transform: uppercase; white-space: nowrap;
   }
-  .beta-status__dot { width: 0.42rem; height: 0.42rem; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px currentColor; }
-  .beta-status__short { display: none; }
+  .release-status__dot { width: 0.42rem; height: 0.42rem; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px currentColor; }
+  .release-status__short { display: none; }
   .dl-cta {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
     /* Match the 2.5rem height of the adjacent .gh-btn / .ks-icon so the action row aligns
@@ -252,11 +252,11 @@ const showNav = productItems.length > 0 || linkItems.length > 0;
   .dl-cta__label { display: none; }
   @media (min-width: 640px) { .dl-cta__label { display: inline; } }
   @media (max-width: 639px) {
-    .beta-status { min-height: 2.15rem; padding: 0.32rem 0.38rem; font-size: 0.52rem; letter-spacing: 0.05em; }
-    .beta-status__long { display: none; }
-    .beta-status__short { display: inline; }
+    .release-status { min-height: 2.15rem; padding: 0.32rem 0.38rem; font-size: 0.52rem; letter-spacing: 0.05em; }
+    .release-status__long { display: none; }
+    .release-status__short { display: inline; }
   }
-  @media (max-width: 479px) { .beta-status { display: none; } }
+  @media (max-width: 479px) { .release-status { display: none; } }
 </style>
 
 <script>

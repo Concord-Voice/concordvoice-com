@@ -29,8 +29,8 @@ const flowPanels = [
     title: 'From a desktop sign-in to a live connection.',
     summary: 'A password sign-in establishes a session. The desktop then asks for a ticket to open its event stream.',
     steps: [
-      ['Desktop client', 'Sends sign-in credentials to the control plane over TLS.'],
-      ['Control plane', 'Verifies the password with Argon2id and checks the second factor when required.'],
+      ['Desktop client', 'Derives a proof from the password and sends the proof to the control plane over TLS. The password stays on the device.'],
+      ['Control plane', 'Checks the proof against an Argon2id hash, and checks the second factor when required.'],
       ['Session', 'The desktop keeps the access token in memory. Remember Me protects the saved refresh token with the OS key store.'],
       ['WebSocket', 'The client opens the connection with a single-use ticket. The ticket expires within 30 seconds.'],
     ],
@@ -206,10 +206,8 @@ Desktop calls ────── Socket.IO / WebRTC ──&gt; Media plane ─�
           the bundled object store or their own S3-compatible storage.
         </p>
         <p>
-          The <a href="https://github.com/Concord-Voice/Self-Hosted/releases/tag/v0.4.0">published v0.4.0 archive</a>
-          passed fresh-host installation and startup. The earlier v0.4.0 draft was a different archive whose
-          startup checks failed, as recorded in the
-          <a href="https://github.com/Concord-Voice/Self-Hosted/blob/main/docs/runbooks/selfhost-release.md#historical-v040-draft-hold">release history</a>.
+          The <a href="https://github.com/Concord-Voice/Self-Hosted/releases/tag/v1.0.1">published v1.0.1 archive</a>
+          passed fresh-host installation and startup, and the update from v0.7.2.
           See the <a href="/self-hosting">self-hosting overview</a> for the scope of the release tests.
           Commercial self-hosting requires a <a href="/commercial-license">Concord Voice commercial license</a>.
         </p>
@@ -220,9 +218,9 @@ Desktop calls ────── Socket.IO / WebRTC ──&gt; Media plane ─�
       <p class="mkt-label eyebrow text-gold">Client availability</p>
       <h2 class="display mkt-section__title">Where you can use Concord.</h2>
       <ul class="checklist checklist--arrow mkt-prose" style="max-width:46rem;">
-        <li>Desktop beta builds are available for macOS, Windows, and Linux.</li>
-        <li>The <a href="https://github.com/Concord-Voice/Mobile">iOS and Android app</a> can open existing direct messages, read replies, and send encrypted text. It is in development.</li>
-        <li>Calls and community channels are available on desktop. The mobile app has no public App Store or Google Play release yet.</li>
+        <li>The desktop app is available for macOS, Windows, and Linux.</li>
+        <li>The <a href="https://github.com/Concord-Voice/Mobile">iOS and Android app</a> is in beta. It can send and receive encrypted direct messages and server text messages. It has no voice calls or push notifications yet.</li>
+        <li>The mobile app has no public App Store or Google Play release yet.</li>
       </ul>
     </section>
 
@@ -233,7 +231,7 @@ Desktop calls ────── Socket.IO / WebRTC ──&gt; Media plane ─�
       <div class="mkt-cta-row">
         <a href="https://github.com/Concord-Voice/.github/blob/main/docs/architecture.md" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Read the full architecture</a>
         <a href="https://github.com/Concord-Voice" target="_blank" rel="noopener noreferrer" class="btn border border-white/20 hover:border-coral">Browse GitHub</a>
-        <a href="/download" class="btn border border-white/20 hover:border-coral">Download the Beta</a>
+        <a href="/download" class="btn border border-white/20 hover:border-coral">Download Concord Voice</a>
       </div>
     </section>
   </main>
