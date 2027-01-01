@@ -1,0 +1,60 @@
+name: Wiki portal repair
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: wiki-portal-repair
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    if: >-
+      github.repository == 'Concord-Voice/concordvoice-com' &&
+      github.ref == 'refs/heads/main' &&
+      vars.WIKI_PORTAL_REPAIR_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/wiki-repair.mjs
+          sparse-checkout-cone-mode: false
+      - name: Compare published and upstream revisions
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/wiki-repair.mjs
+      - name: Request a new production snapshot
+        if: steps.check.outputs.attempt != ''
+        env:
+          HOOK: ${{ secrets.CF_PAGES_WIKI_DEPLOY_HOOK }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$HOOK" != https://api.cloudflare.com/client/v4/pages/webhooks/deploy_hooks/* ]]; then
+            echo "::error::Configure the dedicated Pages wiki deploy hook"
+            exit 1
+          fi
+          status=$(curl -q --silent --output /dev/null --write-out '%{http_code}' \
+            --max-time 20 --request POST "$HOOK") || {
+              echo "::error::The Pages request failed"
+              exit 1
+            }
+          [[ "$status" == 2?? ]] || { echo "::error::Pages returned HTTP $status"; exit 1; }
+          echo "Rebuild requested. Publication is confirmed by the deployed manifest."
+      - name: Record accepted request for this revision difference
+        if: steps.check.outputs.attempt != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.check.outputs.attempt }}
+          path: wiki-request.txt
+          if-no-files-found: error
+          retention-days: 7

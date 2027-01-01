@@ -15,7 +15,7 @@
 
 The source of the public Concord Voice website.
 
-**Website:** [concordvoice.com](https://concordvoice.com) | **Wiki:** [concordvoice-com wiki](https://github.com/Concord-Voice/concordvoice-com/wiki) | **Security:** security@concordvoice.com
+**Website:** [concordvoice.com](https://concordvoice.com) | **User documentation:** [concordvoice.com/docs](https://concordvoice.com/docs/) | **Project wiki:** [concordvoice-com wiki](https://github.com/Concord-Voice/concordvoice-com/wiki) | **Security:** security@concordvoice.com
 
 ---
 
@@ -29,7 +29,12 @@ The site is static, and it has no third-party trackers, so a visit stays between
 The terms of service and the privacy policy on the site come from the same Markdown files that we keep in source control.
 What you read on the site is what we wrote, word for word.
 
-For guides and background, see the [concordvoice-com wiki](https://github.com/Concord-Voice/concordvoice-com/wiki).
+Read product guides in the [Documentation portal](https://concordvoice.com/docs/). It mirrors the
+public [Self-Hosted](https://github.com/Concord-Voice/Self-Hosted/wiki),
+[Desktop](https://github.com/Concord-Voice/Desktop/wiki), and
+[Mobile](https://github.com/Concord-Voice/Mobile/wiki) wikis. Edit those wikis to update a guide;
+the portal rebuilds from their current revisions. See [the operational runbook](docs/wiki-portal.md)
+for publication and recovery checks.
 
 ---
 
@@ -45,6 +50,8 @@ site and fold the public face into the same Git/CI discipline as the rest of Con
 - **One Pages Function** — `functions/api/privacy-request.ts`, the backend of the `/privacy-request` form (logic in `src/lib/privacy-request.ts`)
 - **[Tailwind CSS v4](https://tailwindcss.com)** — utility styling + bespoke design tokens
 - **Cloudflare Pages** — edge hosting (free tier; unlimited bandwidth)
+- **Documentation portal** — static Astro pages generated from the three public product wikis;
+  its search index and copied guide images are built locally with the pages
 
 ### Develop
 
@@ -59,6 +66,11 @@ npm run dev        # http://localhost:4321
 npm run build      # → ./dist (static)
 npm run preview    # serve the build locally
 ```
+
+`npm run dev` and `npm run build` prepare `.wiki-portal/` first. It is generated input that
+contains the current public wiki snapshot and local guide images. Do not edit or commit it.
+The build stops when it cannot make one complete, validated documentation snapshot, leaving the
+last successful Pages deployment in place.
 
 ### Deploy (Cloudflare Pages)
 
@@ -77,6 +89,30 @@ Infisical and sync them; do not set them by hand:
 
 Without the two secrets the endpoint answers 503 and sends nothing.
 
+### Documentation portal updates
+
+The portal publishes `/docs/` from the Self-Hosted, Desktop, and Mobile wikis. Wiki content is
+the source of truth. The website reads it anonymously during its build and hosts allowed guide
+images locally, so readers do not need a GitHub request to use the portal.
+
+A normal wiki create or edit starts that product's `gollum` workflow. The workflow compares the
+wiki revision to the production manifest at
+`https://concordvoice-preview.pages.dev/docs/manifest.json` and requests a rebuild only when
+the portal is behind. The Pages hostname serves the same production build as the public site
+and allows automated readers to fetch JSON without a browser challenge. Each product repository uses its own
+`CF_PAGES_WIKI_DEPLOY_HOOK` secret. The URL is a secret and never belongs in source, output,
+logs, or a pull request.
+
+The site workflow `.github/workflows/wiki-portal.yml` also compares the three wiki heads every
+15 minutes, plus on a manual dispatch from `main`. It is enabled only when the repository variable
+`WIKI_PORTAL_REPAIR_ENABLED` is `true`. This repair path catches renames, deletions, direct wiki
+Git pushes, and missed `gollum` deliveries. It makes one additional request after 30 minutes for
+the same difference, then reports persistent drift. A requested build is not proof that a revision
+reached production.
+
+See [docs/wiki-portal.md](docs/wiki-portal.md) for setup, live verification, failure handling,
+and the protected workflow review requirements.
+
 Manual deploy (fallback):
 
 ```bash
@@ -88,7 +124,8 @@ npx wrangler pages deploy dist
 ### Legal docs are rendered from canonical Markdown
 
 The legal pages (`/terms`, `/privacy-policy`, `/license`, `/contributor-agreement`,
-`/add-on-permission`, `/mobile-terms` and `/transparency`) are generated from
+`/add-on-permission`, `/mobile-terms`, `/report-abuse` and `/transparency`) are
+generated from
 `src/legal/*.md`, and `/license` from `src/legal/license.txt`. In the canonical
 setup these are the same Markdown files maintained in the Concord repo (synced or
 symlinked), so the published pages can never drift from source — no copy-paste, no Termly.
@@ -101,11 +138,13 @@ src/
   components/Header.astro    # symbol + wordmark + CTA
   components/Footer.astro    # contact, legal, social row + WebGL "dusk fog" canvas
   pages/index.astro          # the landing page
+  pages/docs/                # static Documentation hub, product indexes and guides
   pages/terms.astro          # renders src/legal/terms-of-service.md
   pages/privacy-policy.astro # renders src/legal/privacy-policy.md
   pages/<legal page>.astro   # one per legal page, each renders its src/legal file
   legal/*.md, license.txt    # canonical legal source
   styles/global.css          # design system (brand tokens, components, motion)
+  scripts/wiki-portal.mjs    # prepares the three-wiki snapshot before development and builds
 public/brand/                # logos + moon-and-two-stars symbol
 public/fonts/Droidiga.otf    # display font (freeware, commercial-OK)
 ```

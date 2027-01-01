@@ -1,0 +1,65 @@
+---
+import type { DocsProduct } from '../../lib/docs';
+
+interface Props {
+  products: DocsProduct[];
+}
+const { products } = Astro.props;
+const descriptions: Record<string, string> = {
+  'self-hosted': 'Plan your server, set up a community, and keep it running.',
+  desktop: 'Install the app, join calls, and share your screen.',
+  mobile: 'Sign in, find your messages, and manage your account.',
+};
+---
+
+<div class="docs-cards">
+  {
+    products.map((product) => (
+      <article class="docs-card">
+        <div class="docs-card__meta">
+          <>
+            <svg
+              aria-hidden="true"
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.6"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              {product.id === 'self-hosted' && (
+                <>
+                  <rect x="2" y="3" width="20" height="7" rx="2" />
+                  <rect x="2" y="14" width="20" height="7" rx="2" />
+                  <path d="M5.5 6.5h.01M5.5 17.5h.01m9.49-11h3m-3 11h3" />
+                </>
+              )}
+              {product.id === 'desktop' && (
+                <>
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <path d="M8 21h8m-4-4v4M2 13h20" />
+                </>
+              )}
+              {product.id === 'mobile' && (
+                <>
+                  <rect x="6" y="1.8" width="12" height="20.4" rx="2" />
+                  <path d="M11 18.8h2M10 5h4" />
+                </>
+              )}
+            </svg>
+            <span>
+              {product.pages.length} {product.pages.length === 1 ? 'page' : 'pages'}
+            </span>
+          </>
+        </div>
+        <h2>{product.name}</h2>
+        <p>{descriptions[product.id] ?? `Guides for ${product.name}.`}</p>
+        <a class="docs-card__action" href={`/docs/${product.id}/`}>
+          Browse {product.name} <span aria-hidden="true">→</span>
+        </a>
+      </article>
+    ))
+  }
+</div>

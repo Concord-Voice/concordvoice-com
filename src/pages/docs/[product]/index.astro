@@ -1,0 +1,16 @@
+---
+import DocsShell from '../../../components/docs/DocsShell.astro';
+import { findDocsPage, listDocsProducts, productUrl, type DocsProduct } from '../../../lib/docs';
+import '../../../styles/docs.css';
+
+export function getStaticPaths() {
+  return listDocsProducts().map((product) => ({ params: { product: product.id }, props: { product } }));
+}
+
+const { product } = Astro.props as { product: DocsProduct };
+const home = findDocsPage(product, '');
+if (!home) throw new Error(`The ${product.id} documentation snapshot has no Home page.`);
+const page = { ...home, url: home.url || productUrl(product) };
+---
+
+<DocsShell product={product} page={page} />
