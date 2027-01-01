@@ -29,8 +29,8 @@ const flowPanels = [
     title: 'From a desktop sign-in to a live connection.',
     summary: 'A password sign-in establishes a session. The desktop then asks for a ticket to open its event stream.',
     steps: [
-      ['Desktop client', 'Sends sign-in credentials to the control plane over TLS.'],
-      ['Control plane', 'Verifies the password with Argon2id and checks the second factor when required.'],
+      ['Desktop client', 'Derives a proof from the password and sends the proof to the control plane over TLS. The password stays on the device.'],
+      ['Control plane', 'Checks the proof against an Argon2id hash, and checks the second factor when required.'],
       ['Session', 'The desktop keeps the access token in memory. Remember Me protects the saved refresh token with the OS key store.'],
       ['WebSocket', 'The client opens the connection with a single-use ticket. The ticket expires within 30 seconds.'],
     ],
