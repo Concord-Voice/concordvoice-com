@@ -27,6 +27,13 @@ const stats = [
   <main id="home">
     <!-- ============ HERO, copy left / device right ============ -->
     <section class="pd-hero mx-auto max-w-6xl px-6 pb-10 pt-6">
+      <div class="v1-flourish" aria-hidden="true">
+        <svg class="v1-star v1-star--1" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0.5 9.8 6.2 15.5 8 9.8 9.8 8 15.5 6.2 9.8 0.5 8 6.2 6.2Z" /></svg>
+        <svg class="v1-star v1-star--2" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0.5 9.8 6.2 15.5 8 9.8 9.8 8 15.5 6.2 9.8 0.5 8 6.2 6.2Z" /></svg>
+        <svg class="v1-star v1-star--3" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0.5 9.8 6.2 15.5 8 9.8 9.8 8 15.5 6.2 9.8 0.5 8 6.2 6.2Z" /></svg>
+        <svg class="v1-star v1-star--4" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0.5 9.8 6.2 15.5 8 9.8 9.8 8 15.5 6.2 9.8 0.5 8 6.2 6.2Z" /></svg>
+        <svg class="v1-star v1-star--5" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0.5 9.8 6.2 15.5 8 9.8 9.8 8 15.5 6.2 9.8 0.5 8 6.2 6.2Z" /></svg>
+      </div>
       <div class="pd-hero__copy">
         <div class="pd-lockup rise" style="--d:0s">
           <div class="pd-lockup__copy">
@@ -37,7 +44,7 @@ const stats = [
           A private place for <span class="text-gradient">your people.</span>
         </h1>
         <p class="rise pd-sub text-mist" style="--d:.24s">
-          Drop in, hang out, and make the space yours. Concord brings voice, video, and chat
+          Concord Voice 1.0 is live. Drop in, hang out, and make the space yours &mdash; voice, video, and chat
           together, with privacy by design instead of a setting you have to hunt down.
         </p>
         <div class="rise pd-cta-row" style="--d:.36s">
@@ -68,6 +75,27 @@ const stats = [
             <div class="eyebrow text-mist pd-stat__lab">{s.label}</div>
           </div>
         ))}
+      </div>
+    </section>
+
+    <!-- ============ V1.0 MILESTONE ============ -->
+    <section class="v1-milestone reveal mx-auto max-w-4xl px-6 pb-8" aria-labelledby="v1-milestone-title">
+      <div class="v1-milestone__card">
+        <svg class="v1-milestone__stars" viewBox="0 0 36 20" fill="currentColor" aria-hidden="true">
+          <path d="M12 1 14 7.5 20.5 9.5 14 11.5 12 18 10 11.5 3.5 9.5 10 7.5Z" />
+          <path d="M27.5 2.5 28.7 6.3 32.5 7.5 28.7 8.7 27.5 12.5 26.3 8.7 22.5 7.5 26.3 6.3Z" />
+        </svg>
+        <p class="eyebrow text-gold">Milestone &middot; Version 1.0</p>
+        <h2 id="v1-milestone-title" class="display v1-milestone__h">We made it to 1.0.</h2>
+        <p class="text-mist v1-milestone__p">
+          From early test builds to our first full release, thank you to everyone who hopped into voice,
+          reported bugs, kicked the tires, and helped shape Concord Voice into a place worth gathering.
+          The doors are wide open &mdash; pull up a chair.
+        </p>
+        <div class="v1-milestone__links">
+          <a href="/download" class="v1-milestone__link">Get Concord Voice 1.0 &rarr;</a>
+          <a href="/about-us" class="v1-milestone__link">Meet the people behind it &rarr;</a>
+        </div>
       </div>
     </section>
 
@@ -155,11 +183,11 @@ const stats = [
         <Shot name="dms-hero" alt="" sizes="60vw" />
       </div>
       <div class="pd-cta__inner mx-auto max-w-2xl px-6 py-24 text-center">
-        <p class="eyebrow text-gold">Version 1.0 is here</p>
+        <p class="eyebrow text-gold">Version 1.0 is live</p>
         <h2 class="display pd-cta__h">Open the door for your people.</h2>
         <p class="text-mist pd-cta__p">
-          Download Concord Voice for macOS, Windows, or Linux and bring your people into a place
-          that is private by design, welcoming to shape, and not funded by watching the people inside it.
+          Concord Voice 1.0 is ready for macOS, Windows, and Linux. Bring your people into a place
+          that is private by design, welcoming to shape, and never funded by watching the people inside it.
         </p>
         <a href="/download" class="btn btn-primary pd-cta__btn">Download Concord Voice</a>
       </div>
@@ -211,11 +239,62 @@ const stats = [
     #home .shot-chip--float { left: auto; right: 14px; bottom: 14px; }
 
     /* ---- Hero layout ---- */
-    #home .pd-hero { display: grid; gap: 2.5rem; align-items: center; }
+    #home .pd-hero { position: relative; display: grid; gap: 2.5rem; align-items: center; }
     @media (min-width: 900px) { #home .pd-hero { grid-template-columns: 1fr 1.05fr; gap: 3rem; } }
+    #home .pd-hero__copy, #home .pd-hero__device { position: relative; z-index: 1; }
     #home .pd-lockup { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1.1rem; }
     #home .pd-lockup img { height: 2.2rem; width: auto; filter: drop-shadow(0 0 18px color-mix(in oklab, var(--color-coral) 50%, transparent)); }
     #home .pd-lockup__copy { display: grid; gap: 0.28rem; }
+    /* Sparse celestial starlight flourish (echoing the Moon-with-Two-Stars mark). */
+    #home .v1-flourish {
+      position: absolute; inset: -0.5rem 0 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    #home .v1-star { position: absolute; color: var(--color-gold); opacity: 0.72; }
+    #home .v1-star--1 { top: 2%; left: 32%; width: 1rem; height: 1rem; }
+    #home .v1-star--2 { top: 14%; left: 44%; width: 0.72rem; height: 0.72rem; color: var(--color-coral); opacity: 0.65; }
+    #home .v1-star--3 { top: 2%; right: 6%; width: 1.05rem; height: 1.05rem; }
+    #home .v1-star--4 { bottom: 16%; left: 48%; width: 0.72rem; height: 0.72rem; opacity: 0.55; }
+    #home .v1-star--5 { bottom: 6%; right: 2%; width: 0.8rem; height: 0.8rem; color: var(--color-coral); opacity: 0.6; }
+    @media (max-width: 899px) {
+      #home .v1-star--2, #home .v1-star--4 { display: none; }
+      #home .v1-star--1 { top: 0.5%; left: auto; right: 14%; width: 0.8rem; height: 0.8rem; }
+      #home .v1-star--3 { top: 3%; right: 3%; width: 0.95rem; height: 0.95rem; }
+    }
+    @keyframes v1-twinkle {
+      0%, 100% { opacity: 0.48; transform: translateY(0) scale(0.95); }
+      50% { opacity: 0.96; transform: translateY(-2px) scale(1.12); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      #home .v1-star { animation: v1-twinkle 4.6s ease-in-out infinite; }
+      #home .v1-star--2 { animation-delay: 0.9s; }
+      #home .v1-star--3 { animation-delay: 1.7s; }
+      #home .v1-star--4 { animation-delay: 2.5s; }
+      #home .v1-star--5 { animation-delay: 3.1s; }
+    }
+
+    /* ---- v1.0 Milestone band ---- */
+    #home .v1-milestone__card {
+      position: relative; overflow: hidden; text-align: center;
+      padding: clamp(1.8rem, 4vw, 2.6rem);
+      border-radius: 1.2rem;
+      border: 1px solid color-mix(in oklab, var(--color-gold) 36%, transparent);
+      background: linear-gradient(155deg, color-mix(in oklab, var(--color-gold) 8%, var(--color-night)), color-mix(in oklab, var(--color-coral) 9%, var(--color-night)));
+      box-shadow: 0 28px 64px -38px color-mix(in oklab, var(--color-coral) 55%, transparent);
+    }
+    #home .v1-milestone__card::before {
+      content: ""; position: absolute; left: 10%; right: 10%; top: 0; height: 2px;
+      background: linear-gradient(100deg, var(--color-gold), var(--color-coral));
+      opacity: 0.78; border-radius: 9999px; pointer-events: none;
+    }
+    #home .v1-milestone__stars { width: 2.25rem; height: 1.25rem; margin: 0 auto 0.85rem; color: var(--color-gold); opacity: 0.92; }
+    #home .v1-milestone__h { font-size: clamp(1.8rem, 3.8vw, 2.7rem); margin-top: 0.55rem; }
+    #home .v1-milestone__p { margin: 1rem auto 0; max-width: 38rem; font-size: 1.05rem; line-height: 1.65; }
+    #home .v1-milestone__links { margin-top: 1.4rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.5rem; }
+    #home .v1-milestone__link {
+      font-size: 0.95rem; font-weight: 700; color: var(--color-gold);
+      text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--color-gold) 45%, transparent); text-underline-offset: 4px;
+    }
+    #home .v1-milestone__link:hover, #home .v1-milestone__link:focus-visible { color: var(--color-paper); text-decoration-color: var(--color-coral); }
     #home .pd-h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); }
     #home .pd-sub { margin-top: 1.4rem; max-width: 34rem; font-size: 1.075rem; line-height: 1.6; }
     #home .pd-cta-row { margin-top: 1.8rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
