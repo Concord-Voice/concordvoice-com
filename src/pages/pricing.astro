@@ -109,11 +109,10 @@ const wing = { monthly: 14.99, yearly: 164.89 };
     <section class="mkt-section" id="hypersonic">
       <p class="mkt-label eyebrow text-gold">Hypersonic</p>
       <h2 class="display mkt-section__title">Everything, in one plan</h2>
-      <p class="plan-status">Coming later · not available to purchase</p>
       <p class="mkt-section__sub">
-        The complete experience: a Supersonic account <em>and</em> a bundled server boost. The feature list below shows the Mach 2 example
-        (1440p/60 video, up to 510 kbps audio, server-wide). The selector previews prices for other Mach tiers; their server features differ.
-        One account, one bill when Hypersonic launches.
+        The complete experience: a Supersonic account <em>and</em> a bundled server boost. The feature list below shows the Mach 2 tier
+        (1440p/60 video, up to 510 kbps audio, server-wide). Pick another Mach tier below to see its price; server perks follow that Mach tier.
+        One account, one bill.
       </p>
       <div class="bill-wrap bill-wrap--inline">
         <div class="bill-toggle" role="group" aria-label="Billing period">
@@ -123,7 +122,7 @@ const wing = { monthly: 14.99, yearly: 164.89 };
       </div>
       <div class="hyper-band reveal">
         <div class="hyper-band__head"><div class="plan-config">
-          <FoundersPrice monthly={hyper.monthly} yearly={hyper.yearly} pending class="hyper-price__big display" /><div class="mach-card-picker" data-mach-picker><p class="fineprint" style="margin:0 0 .55rem">Included Mach boost</p><div class="bill-toggle" role="group" aria-label="Choose Mach tier"><button type="button" class="bill-toggle__btn" data-mach-option data-monthly="-10" data-yearly="-110">Mach 1</button><button type="button" class="bill-toggle__btn is-active" data-mach-option data-monthly="0" data-yearly="0" aria-pressed="true">Mach 2</button><button type="button" class="bill-toggle__btn" data-mach-option data-monthly="20" data-yearly="220">Mach 3</button></div></div>
+          <FoundersPrice monthly={hyper.monthly} yearly={hyper.yearly} class="hyper-price__big display" /><div class="mach-card-picker" data-mach-picker><p class="fineprint" style="margin:0 0 .55rem">Included Mach boost</p><div class="bill-toggle" role="group" aria-label="Choose Mach tier"><button type="button" class="bill-toggle__btn" data-mach-option data-monthly="-10" data-yearly="-110">Mach 1</button><button type="button" class="bill-toggle__btn is-active" data-mach-option data-monthly="0" data-yearly="0" aria-pressed="true">Mach 2</button><button type="button" class="bill-toggle__btn" data-mach-option data-monthly="20" data-yearly="220">Mach 3</button></div></div>
         </div>
         </div>
         <div class="hyper-band__lists">
@@ -154,8 +153,7 @@ const wing = { monthly: 14.99, yearly: 164.89 };
         </div>
       </div>
       <div class="wing-band reveal"><div class="plan-config">
-        <FoundersPrice monthly={wing.monthly} yearly={wing.yearly} members={2} class="hyper-price__big display" /><div class="mach-card-picker" data-mach-picker><p class="fineprint" style="margin:0 0 .55rem">Preview a server boost · Mach add-ons coming later</p><div class="bill-toggle" role="group" aria-label="Choose Wing server boost"><button type="button" class="bill-toggle__btn is-active" data-mach-option data-monthly="0" data-yearly="0" aria-pressed="true">No boost</button><button type="button" class="bill-toggle__btn" data-mach-option data-monthly="4.99" data-yearly="54.89">Mach 1</button><button type="button" class="bill-toggle__btn" data-mach-option data-monthly="14.99" data-yearly="164.89">Mach 2</button><button type="button" class="bill-toggle__btn" data-mach-option data-monthly="34.99" data-yearly="384.89">Mach 3</button></div></div></div>
-        <p class="fineprint">Wing with a Mach add-on is a non-final combined-price estimate. Final charges and rounding may differ at launch.</p>
+        <FoundersPrice monthly={wing.monthly} yearly={wing.yearly} members={2} class="hyper-price__big display" /><div class="mach-card-picker" data-mach-picker><p class="fineprint" style="margin:0 0 .55rem">Optional Mach server boost</p><div class="bill-toggle" role="group" aria-label="Choose Wing server boost"><button type="button" class="bill-toggle__btn is-active" data-mach-option data-monthly="0" data-yearly="0" aria-pressed="true">No boost</button><button type="button" class="bill-toggle__btn" data-mach-option data-monthly="4.99" data-yearly="54.89">Mach 1</button><button type="button" class="bill-toggle__btn" data-mach-option data-monthly="14.99" data-yearly="164.89">Mach 2</button><button type="button" class="bill-toggle__btn" data-mach-option data-monthly="34.99" data-yearly="384.89">Mach 3</button></div></div></div>
         <div class="wing-seats">
           <div><p class="hyper-list__t eyebrow text-gold">You</p><p class="wing-seat__d">Full <strong data-wing-primary-plan>Supersonic</strong>: portable premium across every server and DM<span data-wing-boost-copy></span>.</p></div>
           <div><p class="hyper-list__t eyebrow text-gold">Your +1</p><p class="wing-seat__d">Full <strong>Supersonic</strong>: portable premium across every server and DM.</p></div>
@@ -181,7 +179,7 @@ const wing = { monthly: 14.99, yearly: 164.89 };
       <p class="mkt-label eyebrow text-gold">Pricing FAQ</p>
       <div class="faq">
         <details class="faq__item"><summary class="faq__q">So, why offer subscriptions?</summary><div class="faq__a mkt-prose"><p>We want subscriptions to fund a few things without ever limiting the platform for everyone else:</p><ul class="checklist" style="margin:1rem 0 1.2rem;"><li>An enhanced experience for those who want it, without gating the general platform for non-subscribers. <em>(Marketing calls it "maximizing value," or something like that.)</em></li><li>The infrastructure to grow and scale as our user base does. More servers for all you beautiful people, and the talented humans to keep it running. <em>(Ever tried to run Kubernetes? It's a special kind of pain.)</em></li><li>Ongoing development: new features, security improvements, and testing. <em>(The cost of compliance alone is miserable. Who likes lawyers anyway?)</em></li></ul><p>Want to know where your money would go? Read the <a href="/about-us">About</a> page to meet the people behind the app.</p></div></details>
-        <details class="faq__item"><summary class="faq__q">Which paid plans are available?</summary><p class="faq__a">Supersonic and Wing are available now. Hypersonic, Mach subscriptions and Wing Mach add-ons, Squadron, and Afterburner are coming later. Prices for pending plans are non-final preview estimates and may change before launch. They are not an offer to subscribe today or a reservation of founders pricing.</p></details>
+        <details class="faq__item"><summary class="faq__q">Which paid plans are available?</summary><p class="faq__a">Every plan shown on our pricing pages is live now: Supersonic, Wing (with or without a Mach boost), Hypersonic, Mach 1–3 hosted server subscriptions, Squadron (4, 8, or 12 seats), and Afterburner crowd-funded server boosts. Paid plans currently require a US billing address.</p></details>
         <details class="faq__item"><summary class="faq__q">How long does my founders price stay locked?</summary><p class="faq__a">Founders signup is open until {foundersOffer.signupDeadline}. {foundersTerms.priceLock} {foundersTerms.grace} {foundersTerms.ends}</p></details>
         <details class="faq__item"><summary class="faq__q">What stays free?</summary><p class="faq__a">Sonic accounts and personal-use basics stay free. Paid plans add optional upgraded features.</p></details>
       </div>

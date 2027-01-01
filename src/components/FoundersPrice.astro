@@ -3,20 +3,18 @@ import { cents, foundersOffer, foundersPrice, money } from '../lib/founders-pric
 interface Props {
   monthly: number;
   yearly?: number;
-  pending?: boolean;
   members?: number;
   class?: string;
 }
-const { monthly, yearly = 0, pending = false, members, class: className } = Astro.props;
+const { monthly, yearly = 0, members, class: className } = Astro.props;
 const regular = cents(monthly);
 const discounted = foundersPrice(regular);
 ---
 <div class:list={['tier__price', 'founders-price', className]} data-founders-price
-  data-monthly={regular} data-yearly={cents(yearly)} data-pending={pending} data-members={members} aria-live="polite" aria-atomic="true">
+  data-monthly={regular} data-yearly={cents(yearly)} data-members={members} aria-live="polite" aria-atomic="true">
   {regular > 0 && foundersOffer.enabled && <span class="founders-price__regular">Regular <s><span data-regular>{money(regular)}</span><span data-period>/month</span></s></span>}
   {regular > 0 && foundersOffer.enabled && <span class="founders-price__label">Founders · 50% off</span>}
   <span class="tier__amt" data-founders>{money(discounted)}</span><small data-period>{regular > 0 ? '/month' : ''}</small>
-  {regular > 0 && <span class="founders-price__status" data-availability>{pending ? 'Coming later · non-final estimate' : 'Available now'}</span>}
   {members && <span class="founders-price__members" data-per-member>About {money(Math.round(discounted / members))}/month per member at {members} members</span>}
 </div>
 
@@ -43,7 +41,7 @@ const discounted = foundersPrice(regular);
           updateFoundersPrice(price, annual());
         });
         const boostCopy = scope.querySelector<HTMLElement>('[data-wing-boost-copy]');
-        if (boostCopy) boostCopy.textContent = Number(button.dataset.monthly) ? ' + a Mach server boost (coming later)' : '';
+        if (boostCopy) boostCopy.textContent = Number(button.dataset.monthly) ? ` + a ${button.textContent?.trim() ?? 'Mach'} server boost` : '';
       });
     });
   });

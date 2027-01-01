@@ -4,12 +4,11 @@ import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
 import FoundersOffer from '@components/FoundersOffer.astro';
 import FoundersPrice from '@components/FoundersPrice.astro';
-import { cents, foundersOffer, foundersPrice, foundersTerms, money as centsMoney } from '../lib/founders-pricing';
+import { afterburnerSplit, foundersOffer, foundersPrice, foundersTerms, money as centsMoney } from '../lib/founders-pricing';
 import '@styles/marketing.css';
 
 // Cloud pricing for COMMUNITIES & TEAMS. Split out of
 // the old personal-use page (individual plans are on /pricing, the comparison on /compare).
-const money = (n: number) => (n === 0 ? '$0' : `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
 
 const serverTiers = [
   { name: 'Groundspeed', monthly: 0, desc: 'For friends, family, clans, guilds, and small communities',
@@ -21,16 +20,23 @@ const serverTiers = [
   { name: 'Mach 3', monthly: 34.99, yearly: 384.89, desc: 'Maximum quality for large, media-rich communities',
     items: ['Everything in Mach 2', '4K/60 video, server-wide*', '1 GB per-file uploads, server-wide', '2.5 TB server storage', '500 custom emoji / 150 stickers / 55 soundboards'] },
 ];
-// Pending group-plan catalog; prices are previews, not purchase offers.
+// Group-plan catalog.
 const squadron = [
   { name: 'Squadron-4', members: 4, slots: 1, monthly: 42.99, yearly: 472.89 },
   { name: 'Squadron-8', members: 8, slots: 1, monthly: 72.99, yearly: 802.89, featured: true },
   { name: 'Squadron-12', members: 12, slots: 1, monthly: 104.99, yearly: 1154.89 },
 ];
-const afterburner = [
-  { tier: 'Mach 2', n: 2, per: 8.03, pool: 16.05 }, { tier: 'Mach 2', n: 3, per: 5.45, pool: 16.36 },
-  { tier: 'Mach 3', n: 5, per: 7.52, pool: 37.58 }, { tier: 'Mach 3', n: 7, per: 5.46, pool: 38.20 },
+const afterburnerTiers = [
+  { tier: 'Mach 2', regularNet: 1499, n: 2, featured: false },
+  { tier: 'Mach 2', regularNet: 1499, n: 3, featured: true },
+  { tier: 'Mach 3', regularNet: 3499, n: 5, featured: false },
+  { tier: 'Mach 3', regularNet: 3499, n: 7, featured: false },
 ];
+const afterburner = afterburnerTiers.map((a) => ({
+  ...a,
+  regular: afterburnerSplit(a.regularNet, a.n, 500),
+  founders: afterburnerSplit(foundersPrice(a.regularNet), a.n, 250),
+}));
 ---
 <Layout
   title="Groups & Communities | Concord Voice"
@@ -55,7 +61,6 @@ const afterburner = [
     <section class="mkt-section" id="servers">
       <p class="mkt-label eyebrow text-gold">Hosted Server Pricing</p>
       <h2 class="display mkt-section__title">Boost the whole server</h2>
-      <p class="plan-status">Mach subscriptions are coming later · Groundspeed stays free</p>
       <p class="mkt-section__sub">
         Servers come in two flavors, hosted by us, or run by you. Either way, the basics are always free; a Mach
         boost lifts quality and unlocks extras for <em>every</em> member, not just the person who pays. Audio quality is the
@@ -72,20 +77,19 @@ const afterburner = [
         {serverTiers.map((t) => (
           <div class:list={['tier', 'reveal', t.featured && 'tier--featured']}>
             <p class="tier__name eyebrow text-gold">{t.name}</p>
-            <FoundersPrice monthly={t.monthly} yearly={t.yearly} pending={t.monthly > 0} />
+            <FoundersPrice monthly={t.monthly} yearly={t.yearly} />
             <p class="tier__desc">{t.desc}</p>
             <ul class="checklist">{t.items.map((i) => <li>{i}</li>)}</ul>
           </div>
         ))}
       </div>
       <p class="fineprint">
-        Extra-server options are planned for a later release.
+        Running multiple servers? Each server can hold its own Mach boost.
         Need something bigger? Reach out at <a href="mailto:contact-us@concordvoice.com">contact-us@concordvoice.com</a>. &nbsp;<br />
         * Requires devices and networks that support the necessary encoding and bitrates; otherwise expect
         degraded quality. &nbsp;<br />
         † Screen-share and camera limits are separate, not a shared pool. Concurrency is the same across the Mach
-        ladder: Mach 1, 2, and 3 all unlock 16 screen shares and 25 cameras per channel, for every member. Server
-        plans activate in a later release; until then every channel uses the free caps (8 screen shares and 8 cameras).
+        ladder: Mach 1, 2, and 3 all unlock 16 screen shares and 25 cameras per channel, for every member (up from 8 screen shares and 8 cameras on Groundspeed).
       </p>
     </section>
 
@@ -93,11 +97,10 @@ const afterburner = [
     <section class="mkt-section" id="squadron">
       <p class="mkt-label eyebrow text-gold">Squadron</p>
       <h2 class="display mkt-section__title">One subscription for your whole crew</h2>
-      <p class="plan-status">Coming later · not available to purchase</p>
       <p class="mkt-section__sub">
         Mach boosts your server; Squadron boosts your <em>people</em>. One bill, one Captain, every member gets
         Supersonic that travels with them to every server, boosted or not. The Captain picks the Mach tier (Mach 2 default)
-        for the included boost. Extra-server options are planned for a later release.
+        for the included boost. Additional servers can be boosted separately with standalone Mach subscriptions.
       </p>
       <div class="bill-wrap bill-wrap--inline">
         <div class="bill-toggle" role="group" aria-label="Billing period">
@@ -109,13 +112,13 @@ const afterburner = [
         {squadron.map((s) => (
           <div class:list={['tier', 'reveal', s.featured && 'tier--featured']}>
             <p class="tier__name eyebrow text-gold">{s.name}</p>
-            <FoundersPrice monthly={s.monthly} yearly={s.yearly} pending members={s.members} /><div class="mach-card-picker" data-mach-picker><p class="fineprint" style="margin:0 0 .55rem">Included Mach boost</p><div class="bill-toggle" role="group" aria-label="Choose Mach tier"><button type="button" class="bill-toggle__btn" data-mach-option data-monthly="-10" data-yearly="-110">Mach 1</button><button type="button" class="bill-toggle__btn is-active" data-mach-option data-monthly="0" data-yearly="0" aria-pressed="true">Mach 2</button><button type="button" class="bill-toggle__btn" data-mach-option data-monthly="20" data-yearly="220">Mach 3</button></div></div>
+            <FoundersPrice monthly={s.monthly} yearly={s.yearly} members={s.members} /><div class="mach-card-picker" data-mach-picker><p class="fineprint" style="margin:0 0 .55rem">Included Mach boost</p><div class="bill-toggle" role="group" aria-label="Choose Mach tier"><button type="button" class="bill-toggle__btn" data-mach-option data-monthly="-10" data-yearly="-110">Mach 1</button><button type="button" class="bill-toggle__btn is-active" data-mach-option data-monthly="0" data-yearly="0" aria-pressed="true">Mach 2</button><button type="button" class="bill-toggle__btn" data-mach-option data-monthly="20" data-yearly="220">Mach 3</button></div></div>
             <p class="tier__desc">Up to {s.members} members · 1 Mach boost (Captain picks Mach 1, Mach 2, or Mach 3)</p>
             <ul class="checklist">
               <li>Supersonic for up to {s.members} members, portable across DMs &amp; every server</li>
               <li>1 Mach boost, Captain picks Mach 1, Mach 2 (default), or Mach 3</li>
               <li>The Captain manages the roster and one bill</li>
-              <li>Extra-server options planned for a later release</li>
+              <li>Boost additional servers separately at standard Mach pricing</li>
             </ul>
           </div>
         ))}
@@ -127,24 +130,41 @@ const afterburner = [
     <section class="mkt-section" id="afterburner">
       <p class="mkt-label eyebrow text-gold">Afterburner</p>
       <h2 class="display mkt-section__title">Crowd-fund a server boost</h2>
-      <p class="plan-status">Coming later · non-final estimates</p>
       <p class="mkt-section__sub">
-        A fair pledge-to-unlock pool, nobody is charged until pledges reach the Mach tier price. Pick Mach 2 or Mach 3;
-        contributors share the cost. This feature is not available yet.
-        The examples below show the existing estimated pool totals with a 50% founders reduction. Final split-billing prices and fees are pending.
+        A fair pledge-to-unlock pool: nobody is charged until net pledges reach the Mach tier target. Pick Mach 2 or Mach 3,
+        and contributors split the cost. Each pledge includes standard US card processing fees (2.9% + $0.30 per contributor),
+        with a {foundersOffer.enabled ? '$2.50 Founders ($5.00 regular)' : '$5.00'} minimum net pledge.
       </p>
       <div class="mkt-grid">
         {afterburner.map((a) => (
           <div class:list={['tier', 'ab-card', 'reveal', (a.tier === 'Mach 2' && a.n === 3) && 'tier--featured']}>
             <p class="tier__name eyebrow text-gold">{a.tier} · {a.n} contributors</p>
-            <p class="ab-price"><span class="founders-price__regular">Regular <s>{money(a.per)}/month each</s></span><span class="founders-price__label">Founders · 50% off estimate</span><span class="ab-amt display">~{centsMoney(Math.round(foundersPrice(cents(a.pool)) / a.n))}</span><small>/month each</small></p>
-            <p class="tier__desc">Estimated pool: <s>{money(a.pool)}</s> {centsMoney(foundersPrice(cents(a.pool)))}/month</p>
+            <p class="ab-price">
+              {foundersOffer.enabled ? (
+                <>
+                  <span class="founders-price__regular">Regular <s>{centsMoney(a.regular.perContributor)}/month each</s></span>
+                  <span class="founders-price__label">Founders · 50% off</span>
+                  <span class="ab-amt display">{centsMoney(a.founders.perContributor)}</span><small>/month each</small>
+                </>
+              ) : (
+                <>
+                  <span class="ab-amt display">{centsMoney(a.regular.perContributor)}</span><small>/month each</small>
+                </>
+              )}
+            </p>
+            <p class="tier__desc">
+              {foundersOffer.enabled ? (
+                <>Pool total: <s>{centsMoney(a.regular.pool)}</s> {centsMoney(a.founders.pool)}/month</>
+              ) : (
+                <>Pool total: {centsMoney(a.regular.pool)}/month</>
+              )}
+            </p>
           </div>
         ))}
       </div>
       <details class="faq__item ab-detail">
         <summary class="faq__q">How is Afterburner priced?</summary>
-        <p class="faq__a">Afterburner is a planned pledge-to-unlock pool for a Mach 2 or Mach 3 boost. It is not available yet. The pool and per-contributor amounts above are illustrative estimates showing a 50% founders reduction; final fees and billing details are pending. Per-contributor estimates are rounded and may not add up exactly to the displayed pool total.</p>
+        <p class="faq__a">Afterburner is a pledge-to-unlock pool for a Mach 2 ($14.99 regular / $7.49 Founders) or Mach 3 ($34.99 regular / $17.49 Founders) server boost. Nobody is charged until total net pledges reach the tier target. Each contributor’s gross charge adds standard US card processing fees (2.9% + $0.30) on top of their net pledge, with a $5.00 regular ($2.50 Founders) minimum net pledge. When a pool splits unevenly, individual shares can differ by 1¢.</p>
       </details>
     </section>
 
@@ -161,7 +181,7 @@ const afterburner = [
     <section class="mkt-section" id="pricing-faq">
       <p class="mkt-label eyebrow text-gold">Pricing FAQ</p>
       <div class="faq">
-        <details class="faq__item"><summary class="faq__q">Which paid plans are available?</summary><p class="faq__a">Supersonic and Wing are available now. Hypersonic, Mach subscriptions and Wing Mach add-ons, Squadron, and Afterburner are coming later. Prices for pending plans are non-final preview estimates and may change before launch. They are not an offer to subscribe today or a reservation of founders pricing.</p></details>
+        <details class="faq__item"><summary class="faq__q">Which paid plans are available?</summary><p class="faq__a">Every plan shown on our pricing pages is live now: Supersonic, Wing (with or without a Mach boost), Hypersonic, Mach 1–3 hosted server subscriptions, Squadron (4, 8, or 12 seats), and Afterburner crowd-funded server boosts. Paid plans currently require a US billing address.</p></details>
         <details class="faq__item"><summary class="faq__q">How long does my founders price stay locked?</summary><p class="faq__a">Founders signup is open until {foundersOffer.signupDeadline}. {foundersTerms.priceLock} {foundersTerms.grace} {foundersTerms.ends}</p></details>
         <details class="faq__item"><summary class="faq__q">What stays free?</summary><p class="faq__a">Groundspeed hosted servers and the core community experience stay free. Paid plans add optional upgrades.</p></details>
       </div>
