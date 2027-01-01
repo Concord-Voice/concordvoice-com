@@ -5,10 +5,10 @@ import Footer from '@components/Footer.astro';
 import '@styles/marketing.css';
 
 const REPO = 'https://github.com/Concord-Voice/Self-Hosted';
-const RELEASE = `${REPO}/releases/tag/v1.0.0`;
+const RELEASE = `${REPO}/releases/tag/v1.0.1`;
 const OPERATOR_GUIDE = `${REPO}/blob/main/docs/runbooks/selfhost-quickstart.md`;
 const WIKI = `${REPO}/wiki`;
-const ACCEPTANCE = `${REPO}/blob/main/docs/runbooks/selfhost-release.md#v100-acceptance`;
+const ACCEPTANCE = `${REPO}/blob/main/docs/runbooks/selfhost-release.md#v101-acceptance`;
 
 const why = [
   { t: 'The same server we run', d: 'Self-Hosted is the server code behind our hosted service. There is no separate community edition and no better version kept behind a paywall.' },
@@ -23,7 +23,7 @@ const steps = [
   },
   {
     t: 'Download and verify the release',
-    d: 'Download the v1.0.0 archive, manifest and SHA256SUMS together. Follow the operator guide to verify their attestations and checksums before unpacking.',
+    d: 'Download the v1.0.1 archive, manifest and SHA256SUMS together. Follow the operator guide to verify their attestations and checksums before unpacking.',
   },
   {
     t: 'Run the installer',
@@ -55,7 +55,7 @@ const later = [
 
 <Layout
   title="Self-Hosting | Concord Voice"
-  description="Run Concord Voice on your own hardware. Self-Hosted v1.0.0 is available for new installs and updates under its tested scope."
+  description="Run Concord Voice on your own hardware. Self-Hosted v1.0.1 is available for new installs and updates under its tested scope."
 >
   <Header />
 
@@ -65,16 +65,16 @@ const later = [
       <h1 class="display mkt-hero__title">Run Concord Voice on your own server</h1>
       <p class="mkt-lead">
         Your community talks on your hardware, and your data stays with you.
-        The signed Self-Hosted v1.0.0 release passed fresh-host installation, startup and the update from v0.7.2 on Ubuntu 24.04.
+        The signed Self-Hosted v1.0.1 release passed fresh-host installation, startup and the update from v0.7.2 on Ubuntu 24.04.
       </p>
       <p class="sh-banner" role="note">
-        The <a href={ACCEPTANCE} target="_blank" rel="noopener noreferrer">v1.0.0 acceptance record</a> covers a test server on its own local network.
+        The <a href={ACCEPTANCE} target="_blank" rel="noopener noreferrer">v1.0.1 acceptance record</a> covers a test server on its own local network.
         Public HTTPS access, direct internet TURN and media UDP, public ACME issuance and renewal, public SMTP registration,
         packaged Desktop system-CA trust and a two-client call remain unverified.
-        Updates from versions before v0.7.2 straight to v1.0.0 also remain unverified.
+        Updates from versions before v0.7.2 straight to v1.0.1 also remain unverified.
       </p>
       <div class="mkt-cta-row">
-        <a href={RELEASE} target="_blank" rel="noopener noreferrer" class="btn btn-primary">See the v1.0.0 release</a>
+        <a href={RELEASE} target="_blank" rel="noopener noreferrer" class="btn btn-primary">See the v1.0.1 release</a>
         <a href={OPERATOR_GUIDE} target="_blank" rel="noopener noreferrer" class="btn border border-white/20 hover:border-coral">Read the operator guide →</a>
       </div>
     </section>
@@ -159,7 +159,7 @@ const later = [
       <h2 class="display mkt-cta__title">Your server, your people.</h2>
       <p class="mkt-cta__sub">Have a question about running a server? Email contact-us@concordvoice.com. Report security issues privately to security@concordvoice.com.</p>
       <div class="mkt-cta-row">
-        <a href={RELEASE} target="_blank" rel="noopener noreferrer" class="btn btn-primary">See the v1.0.0 release</a>
+        <a href={RELEASE} target="_blank" rel="noopener noreferrer" class="btn btn-primary">See the v1.0.1 release</a>
         <a href={REPO} target="_blank" rel="noopener noreferrer" class="btn border border-white/20 hover:border-coral">Browse the source</a>
         <a href="/download" class="btn border border-white/20 hover:border-coral">Download the desktop app</a>
       </div>
