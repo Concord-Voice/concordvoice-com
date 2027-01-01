@@ -37,12 +37,6 @@ const stats = [
       <div class="pd-hero__copy">
         <div class="pd-lockup rise" style="--d:0s">
           <div class="pd-lockup__copy">
-            <span class="v1-hero-badge">
-              <svg class="v1-hero-badge__star" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                <path d="M8 0.5 9.8 6.2 15.5 8 9.8 9.8 8 15.5 6.2 9.8 0.5 8 6.2 6.2Z" />
-              </svg>
-              Version 1.0 is here
-            </span>
             <span class="eyebrow text-gold">Voice, video &amp; chat</span>
           </div>
         </div>
@@ -250,24 +244,13 @@ const stats = [
     #home .pd-hero__copy, #home .pd-hero__device { position: relative; z-index: 1; }
     #home .pd-lockup { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1.1rem; }
     #home .pd-lockup img { height: 2.2rem; width: auto; filter: drop-shadow(0 0 18px color-mix(in oklab, var(--color-coral) 50%, transparent)); }
-    #home .pd-lockup__copy { display: grid; gap: 0.55rem; justify-items: start; }
-    #home .v1-hero-badge {
-      display: inline-flex; align-items: center; gap: 0.45rem;
-      padding: 0.4rem 0.85rem; border-radius: 9999px;
-      border: 1px solid color-mix(in oklab, var(--color-gold) 48%, transparent);
-      background: linear-gradient(120deg, color-mix(in oklab, var(--color-gold) 14%, var(--color-night)), color-mix(in oklab, var(--color-coral) 12%, var(--color-night)));
-      color: var(--color-gold);
-      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; line-height: 1; text-transform: uppercase;
-      box-shadow: 0 0 24px -10px color-mix(in oklab, var(--color-gold) 70%, transparent);
-    }
-    #home .v1-hero-badge__star { width: 0.72rem; height: 0.72rem; flex: none; }
+    #home .pd-lockup__copy { display: grid; gap: 0.28rem; }
     /* Sparse celestial starlight flourish (echoing the Moon-with-Two-Stars mark). */
     #home .v1-flourish {
       position: absolute; inset: -0.5rem 0 0; pointer-events: none; z-index: 0; overflow: hidden;
-      background: radial-gradient(28rem 18rem at 20% 24%, color-mix(in oklab, var(--color-gold) 9%, transparent), transparent 72%);
     }
     #home .v1-star { position: absolute; color: var(--color-gold); opacity: 0.72; }
-    #home .v1-star--1 { top: 4%; left: 3%; width: 1rem; height: 1rem; }
+    #home .v1-star--1 { top: 2%; left: 32%; width: 1rem; height: 1rem; }
     #home .v1-star--2 { top: 14%; left: 44%; width: 0.72rem; height: 0.72rem; color: var(--color-coral); opacity: 0.65; }
     #home .v1-star--3 { top: 2%; right: 6%; width: 1.05rem; height: 1.05rem; }
     #home .v1-star--4 { bottom: 16%; left: 48%; width: 0.72rem; height: 0.72rem; opacity: 0.55; }
