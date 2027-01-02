@@ -1,7 +1,13 @@
 # Report abuse
 
-Use this page to tell us about people or content on the Concord Voice service
-that break our [Terms of Service](/terms) or the law. You don't need an account.
+Use this page to tell us about people or content on the Concord Voice Network
+that break our [Community Policy](/community-policy),
+[Terms of Service](/terms), or the law. You don't need an account.
+
+If you are signed in to the Concord Voice Network, you can also report
+messages, users, or servers directly inside the Official Client, where your
+device voluntarily submits only the messages you select under our
+[Community Policy](/community-policy#6-how-reporting-and-enforcement-work).
 
 **Email [contact-us@concordvoice.com](mailto:contact-us@concordvoice.com?subject=Abuse%20report)
 with "Abuse report" in the subject line.**
@@ -67,9 +73,10 @@ or moderators.
 
 ## Servers that other people run
 
-Anyone can run their own server with our Self-Hosted software. We don't run
-those servers and we can't see or remove anything on them. Contact the person
-who runs the server.
+Anyone can run their own server with our Self-Hosted software. Our
+[Community Policy](/community-policy) and in-app reporting apply only to the
+Concord Voice Network. We don't run standalone self-hosted servers and we
+can't see or remove anything on them. Contact the person who runs the server.
 
 ## Other reports
 
