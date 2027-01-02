@@ -123,7 +123,7 @@ npx wrangler pages deploy dist
 
 ### Legal docs are rendered from canonical Markdown
 
-The legal pages (`/terms`, `/privacy-policy`, `/license`, `/contributor-agreement`,
+The legal pages (`/terms`, `/community-policy`, `/privacy-policy`, `/license`, `/contributor-agreement`,
 `/add-on-permission`, `/mobile-terms`, `/report-abuse` and `/transparency`) are
 generated from
 `src/legal/*.md`, and `/license` from `src/legal/license.txt`. In the canonical
